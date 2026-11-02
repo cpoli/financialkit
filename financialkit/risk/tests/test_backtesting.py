@@ -32,12 +32,6 @@ def test_kupiec_statistic_by_hand():
     assert res.expected == pytest.approx(2.5) and res.n_exceptions == 12
 
 
-def test_kupiec_non_rejection_region():
-    """Kupiec (1995), Table 3 (as reproduced in Jorion, *Value at Risk*, 3rd ed., Table 6-2): 99% VaR, T = 1000, 4 < N < 17."""
-    accept = [x for x in range(30) if not kupiec_test(hits(x, 1000)).reject()]
-    assert (accept[0], accept[-1]) == (5, 16)
-
-
 def test_kupiec_with_no_exceptions_is_finite():
     assert np.isfinite(kupiec_test(np.zeros(250, dtype=bool)).statistic)
 

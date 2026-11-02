@@ -102,58 +102,22 @@ At a glance (all can start now except G3):
 
 | Item | What | Who |
 |---|---|---|
-| A1 | Commit or revert the pending working tree | author decides |
-| B5 | Test the dependency floors and Windows | |
-| B7 | Textbook reference tests, one domain per session | |
 | B8 | Property tests for the pricers | |
 | F1 | Exercises, one domain per session | |
 | F2 | Two tutorials: two-curve swaps, counterparty risk | |
 | F3 | A calibration tutorial | |
 | G2-G3 | conda-forge, 1.0 | author |
 
-Sections D (curriculum gaps) and E (data) have nothing open.
+Sections A (hygiene), D (curriculum gaps) and E (data) have nothing
+open.
 `time_value`, `exotic_options` and `monte_carlo` have no pressing
 curriculum gaps.
 
 ### A. Hygiene and bugs
 
-**A1. Commit or revert the pending working tree.**
-
-- **Problem:** `README.md`, `docs/source/conf.py`,
-  `docs/source/index.rst` and `pyproject.toml` hold uncommitted SEO work
-  (sitemap, OpenGraph, a "Related toolkits" rubric). They also put
-  shields.io badges back after commits `df90ed0`, `c210460` and
-  `6ffbd6f` moved them to badgen.
-- **To do:**
-  - decide which badge host wins;
-  - check that `sphinx-sitemap` and `sphinxext-opengraph` are in the
-    `docs` extra;
-  - commit or drop the work.
-- **Done when** `git status` is clean and the docs build passes.
+Nothing open: A1-A4 are done.
 
 ### B. Quality gates
-
-**B5. Test the supported dependency range and Windows.**
-
-- **Problem:** `pyproject.toml` promises numpy 1.24, scipy 1.10 and
-  matplotlib 3.6, but CI installs the latest versions.
-- **To do:**
-  - add a Python 3.10 job with those floors pinned;
-  - add a `windows-latest` row;
-  - fix what fails, or raise the floors.
-- **Done when** both jobs pass.
-
-**B7. Textbook reference tests, one domain per session.**
-
-- **Problem:** only 29 of 104 test files cite Hull or Haug.
-- **To do:** for the domain named in the prompt, add
-  `tests/test_reference_values.py` with at least five published numbers
-  from Hull, Haug, Glasserman, Brigo-Mercurio, Tsay,
-  McNeil-Frey-Embrechts or the original paper. Cite the edition and the
-  table or example number.
-- **Done when** the domain has five such tests and each fails if the
-  model is perturbed.
-- **Domains done:** `options`.
 
 **B8. Property tests for pricers.**
 
@@ -235,6 +199,30 @@ done.
     underinvestment (1977).
 
 ## Done
+
+### Since 0.2.0
+
+- B7 (2026-11-02): every domain has a `tests/test_reference_values.py`
+  with at least five published values, each held to half a unit in its
+  last printed digit (or a stated grid or Monte Carlo error). The 13 new
+  files cite Hull, Haug, Fabozzi, Bodie-Kane-Marcus, Brealey-Myers,
+  Glasserman, McNeil-Frey-Embrechts, Jorion, Cochrane, Thorp, MacKinnon,
+  KPSS, Fang-Oosterlee, Lewis and in 't Hout-Foulon. For
+  `interest_rate_models`, `risk` and `asset_pricing`, the existing Hull,
+  Kupiec, Mehra-Prescott and Campbell-Cochrane tests moved into the new
+  file. `market_microstructure` papers print few numbers, so four of its
+  five tests pin each paper's closed form (Kyle, Glosten-Milgrom,
+  Bertsimas-Lo, Obizhaeva-Wang) at hand-checkable inputs.
+- B5 (2026-10-30): CI runs the test matrix on `windows-latest` for every
+  Python from 3.10 to 3.15, and a Python 3.10 job pins numpy 1.24,
+  scipy 1.11, matplotlib 3.6 and numba 0.58 (`11d5a8e`, in 0.2.0).
+  scipy 1.10 warns on overflow in its non-central chi-squared and
+  binomial functions, so the floor rose to 1.11; old scipy's Halton
+  ignored a Generator seed's state, so `qmc_engine` now draws an integer
+  seed. Making both jobs pass took four round-off fixes, one of them
+  user-visible: `implied_volatility` now raises on every platform for a
+  price within 16 ulps of a positive lower bound. Both jobs have been
+  green on `main` since `f9b33e8`.
 
 ### 0.2.0 (2026-10-30)
 
@@ -503,6 +491,10 @@ done.
   which exists only in the html build, and GitHub's JavaScript heading
   anchors). No publisher refused the checker, so `linkcheck_ignore`
   names none yet.
+- A1 (2026-10-21): the SEO work is committed (`03d6614`): sitemap,
+  OpenGraph metadata and a "Related toolkits" rubric, with
+  `sphinx-sitemap` and `sphinxext-opengraph` in the `docs` extra. The
+  README badges stay on badgen. The working tree is clean.
 - B10 (2026-10-21): `benchmarks/bench_njit.py` times the CRR and
   trinomial trees, PSOR, Brennan-Schwartz, Longstaff-Schwartz and the
   Euler and Milstein SDE kernels with numba and in a child process where

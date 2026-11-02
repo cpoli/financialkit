@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `tests/test_reference_values.py` in the 13 remaining domains (ROADMAP
+  B7): published values from Hull, Haug, Fabozzi, Bodie-Kane-Marcus,
+  Brealey-Myers, Glasserman, McNeil-Frey-Embrechts, Cochrane, MacKinnon
+  and the original papers, each held to half a unit in the last printed
+  digit or a stated grid or Monte Carlo error.
+
 ### Changed
 
 - Building the documentation runs only the new gallery examples and those that ran code
@@ -17,6 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `implied_volatility` raises the same `ValueError` on every platform for
+  a price within 16 ulps of a positive no-arbitrage lower bound. Linux
+  used to return a meaningless volatility there, where macOS raised.
+  Three doctests and a test that printed or compared round-off (`-0.0`,
+  numpy 1.24's date reprs, the sign of a zero weight) are now platform
+  and version independent, so the Windows and dependency-floor CI jobs
+  pass (ROADMAP B5).
 - The documentation homepage declares the site root, not `/index.html`, as
   its canonical URL, `og:url` and sitemap entry, so search engines can
   index the address that other sites link to.

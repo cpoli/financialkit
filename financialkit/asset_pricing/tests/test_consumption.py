@@ -46,15 +46,6 @@ def test_lucas_moments_match_simulation():
     assert m.sdf_mean * m.risk_free == pytest.approx(1.0)
 
 
-def test_mehra_prescott_calibration():
-    """Mehra and Prescott (1985, Sec. 3): mean growth 1.018, std 0.036, autocorrelation -0.14."""
-    mp = MehraPrescott(0.99, 2.0)
-    G = mp.growth
-    assert mp.stationary @ G == pytest.approx(1.018)
-    assert np.sqrt(mp.stationary @ (G - 1.018) ** 2) == pytest.approx(0.036)
-    assert mp.growth_autocorr == pytest.approx(-0.14)
-
-
 def test_mehra_prescott_iid_case_has_constant_price_dividend():
     mp = MehraPrescott(0.98, 3.0, phi=0.5)
     k = 0.98 * np.mean(mp.growth**-2.0)
@@ -120,14 +111,6 @@ def test_hansen_singleton_recovers_beta_and_gamma():
 def test_hansen_singleton_checks_row_counts():
     with pytest.raises(ValueError, match="same number of rows"):
         hansen_singleton(np.ones(5), np.ones(4))
-
-
-def test_campbell_cochrane_calibration():
-    """S-bar = 0.057 and S_max = 0.094 (Campbell and Cochrane 1999, Table 1)."""
-    cc = CampbellCochrane()
-    assert cc.S_bar == pytest.approx(0.057, abs=5e-4)
-    assert np.exp(cc.s_max) == pytest.approx(0.094, abs=5e-4)
-    assert cc.sensitivity(cc.s_max + 0.1) == 0.0
 
 
 def test_campbell_cochrane_riskless_rate_is_constant():

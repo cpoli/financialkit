@@ -95,13 +95,6 @@ def test_bdt_bond_options():
         tree.zero_coupon_bond(1.234)
 
 
-def test_futures_convexity_hull_example_6_4():
-    """Hull, 10th ed., Example 6.4: sigma = 0.012, t1 = 8, t2 = 8.25 gives 0.475%."""
-    assert futures_convexity_adjustment(8.0, 8.25, 0.012) == pytest.approx(0.004752)
-    assert futures_convexity_adjustment(8.0, 8.25, 0.012, a=1e-8) == pytest.approx(0.004752, rel=1e-6)
-    assert futures_convexity_adjustment(8.0, 8.25, 0.012, a=0.05) < 0.004752
-
-
 @pytest.mark.parametrize("a", [0.0, 0.1])
 def test_futures_rate_is_the_risk_neutral_expected_rate(a):
     """E^Q[R(t1, t2)] - F(0; t1, t2) equals the convexity adjustment (continuous compounding)."""

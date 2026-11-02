@@ -37,13 +37,6 @@ def test_rolling_var_matches_one_window_at_a_time():
         assert roll[t] == historical_var(x[t : t + 250], 0.99).var
 
 
-def test_parametric_var_hull_microsoft():
-    """Hull, 10th ed., Ch. 22: $10m at 2% daily vol, ten-day 99% VaR of $1.47m (= sqrt(10) x one-day)."""
-    one_day = parametric_var(0.0, 200_000.0, 0.99)
-    assert one_day == pytest.approx(465_300, rel=1e-4)
-    assert parametric_var(0.0, 200_000.0, 0.99, horizon=10) == pytest.approx(np.sqrt(10) * one_day, rel=DEFAULT_RTOL)
-
-
 def test_parametric_var_t_and_broadcasting():
     alpha = np.array([0.95, 0.99, 0.999])
     v_n = parametric_var(0.001, 0.02, alpha)

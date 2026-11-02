@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from financialkit.fixed_income import NelsonSiegelCurve, ShiftedCurve, ZeroCurve
+from financialkit.fixed_income import NelsonSiegelCurve, ShiftedCurve
 from financialkit.fixed_income.core.base import coupon_times
 from financialkit.interest_rate_models import (
     HullWhiteModel,
@@ -14,26 +14,6 @@ from financialkit.interest_rate_models import (
 )
 
 CURVE = NelsonSiegelCurve(0.05, -0.02, 0.01, 2.0)
-HULL_CURVE = ZeroCurve([0.5, 1.0, 1.5, 2.0, 2.5, 3.0], [0.0343, 0.03824, 0.04183, 0.04512, 0.04812, 0.05086])
-
-
-def test_hull_three_step_tree():
-    """Hull, *Options, Futures, and Other Derivatives*, 10th ed., Sec. 32.7 (Figures 32.8-32.9).
-
-    a = 0.1, sigma = 0.01, yearly steps: dR = 0.01732, j_max = 2, node A
-    3.824%, nodes B-D 6.937/5.205/3.473%, E and I 9.716/2.788%, the
-    branch probabilities at A and E, and Q at the second level.
-    """
-    tree = hull_white_tree(HULL_CURVE, 0.1, 0.01, 3.0, 3)
-    assert tree.j_max == 2 and tree.dx == pytest.approx(0.01732, abs=5e-6)
-    rates = tree.rates
-    assert rates[0, 2] == pytest.approx(0.03824, abs=5e-6)
-    assert rates[1, 1:4] == pytest.approx([0.03473, 0.05205, 0.06937], abs=5e-6)
-    assert rates[2, [0, 4]] == pytest.approx([0.02788, 0.09716], abs=5e-6)
-    assert np.isnan(rates[0, 0]) and np.isnan(rates[1, 4])
-    assert tree.probabilities[2] == pytest.approx([1 / 6, 2 / 3, 1 / 6])
-    assert tree.probabilities[4] == pytest.approx([0.0867, 0.0267, 0.8867], abs=5e-5)  # E branches to j - 2, j - 1, j
-    assert tree.arrow_debreu[1, 1:4] == pytest.approx([0.1604, 0.6417, 0.1604], abs=5e-5)
 
 
 @pytest.mark.parametrize("a", [0.0, 0.03, 0.2])

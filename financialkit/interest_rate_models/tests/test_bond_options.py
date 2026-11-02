@@ -86,11 +86,6 @@ def test_jamshidian_needs_a_one_factor_model():
         jamshidian_swaption(G2PlusPlusModel(CURVE, 0.6, 0.012, 0.06, 0.008, -0.7), 1.0, 2.0, 0.05)
 
 
-def test_black_swaption_hull_example_29_5():
-    """Hull, 10th ed., Example 29.5: 5 x 3 payer at 6.2%, flat 6% curve, 20% vol, principal 100: 2.07."""
-    assert black_swaption_price(0.06, 5.0, 3.0, 0.062, 0.2, 2, notional=100.0) == pytest.approx(2.07, abs=5e-3)
-
-
 def test_black_swaption_parity_and_spot_start_swap_rate():
     K = np.array([0.03, 0.05, 0.07])
     pay = black_swaption_price(CURVE, 3.0, 5.0, K, 0.2)
