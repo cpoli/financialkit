@@ -534,8 +534,7 @@ def ssvi_surface(
         x0, lo, hi = [*inc0, -0.3, 0.5, 0.3], [*lo_th, -0.999, 1e-6, 1e-3], [*hi_th, 0.999, 1.0, 0.5]
     else:
         x0, lo, hi = [*inc0, -0.3, 1.0], [*lo_th, -0.999, 0.0], [*hi_th, 0.999, np.inf]
-    x0 = np.clip(x0, lo, hi)
-    sol = least_squares(resid, x0, bounds=(lo, hi), xtol=1e-15, ftol=1e-15, gtol=1e-15)
+    sol = least_squares(resid, np.clip(x0, lo, hi), bounds=(lo, hi), xtol=1e-15, ftol=1e-15, gtol=1e-15)
     fit = build(sol.x)
     fit.rmse = float(np.sqrt(np.mean(sol.fun**2)))
     return fit

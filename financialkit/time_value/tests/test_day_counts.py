@@ -46,7 +46,7 @@ def test_thirty_360_us_vs_european(start, end, us, euro):
 @pytest.mark.parametrize("convention", list(DayCount))
 def test_every_convention_vectorised_and_about_one_per_year(convention):
     starts = np.array(["2020-01-15", "2021-06-30", "2023-12-31"], dtype="datetime64[D]")
-    ends = starts + np.array([365, 366, 365])
+    ends = starts + np.array([365, 366, 365], dtype="timedelta64[D]")
     yf = year_fraction(starts, ends, convention)
     assert yf.shape == (3,)
     np.testing.assert_allclose(yf, 1.0, atol=0.02)

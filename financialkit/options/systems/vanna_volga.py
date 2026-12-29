@@ -202,7 +202,7 @@ def vanna_volga_smile(
     positive(strikes=strikes, S=S, T=T)
     forward = float(S * np.exp((r_d - r_f) * T))
     y = _log_weights(strikes, pillars)
-    first = sum(yi * vi for yi, vi in zip(y, vols, strict=True))
+    first = np.asarray(sum(yi * vi for yi, vi in zip(y, vols, strict=True)), dtype=np.float64)
     if method == "price":
         out = np.empty(strikes.shape)
         for option_type, mask in (("put", strikes < forward), ("call", strikes >= forward)):

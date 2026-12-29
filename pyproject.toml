@@ -119,7 +119,11 @@ testpaths = [
 ]
 # Any warning fails the run; fix the cause instead of filtering it. Only
 # third-party deprecations we cannot fix belong here, each with a comment.
-filterwarnings = ["error"]
+filterwarnings = [
+    "error",
+    # scipy.linalg.norm still calls np.isfortran, deprecated in NumPy 2.6.
+    "ignore:numpy.isfortran is deprecated:DeprecationWarning",
+]
 
 [tool.ruff]
 line-length = 160

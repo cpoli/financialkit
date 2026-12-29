@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The documentation homepage declares the site root, not `/index.html`, as
   its canonical URL, `og:url` and sitemap entry, so search engines can
   index the address that other sites link to.
+- `financialkit.datasets` no longer triggers NumPy 2.6's `timedelta` deprecation warning.
 
 ## [0.2.0] - 2026-10-30
 

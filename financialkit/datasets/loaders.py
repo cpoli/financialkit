@@ -47,7 +47,7 @@ def _months(yyyymm: np.ndarray) -> np.ndarray:
 
 def _days(yyyymmdd: np.ndarray) -> np.ndarray:
     d = yyyymmdd.astype(np.int64)
-    return _months(d // 100).astype("datetime64[D]") + (d % 100 - 1)
+    return _months(d // 100).astype("datetime64[D]") + (d % 100 - 1).astype("timedelta64[D]")
 
 
 @dataclass(frozen=True)
