@@ -56,7 +56,7 @@ two-regime mixture reveal a bimodal market view.
 Black-Scholes prices recover the lognormal density
 --------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-41
+.. GENERATED FROM PYTHON SOURCE LINES 29-42
 
 .. code-block:: Python
 
@@ -66,6 +66,7 @@ Black-Scholes prices recover the lognormal density
     res = breeden_litzenberger_density(K, black_scholes_price(S, K, T, r, sigma), T, r)
     exact = lognorm.pdf(res.strikes, s=sigma * np.sqrt(T), scale=S * np.exp((r - 0.5 * sigma**2) * T))
     print(f"max error against the lognormal: {np.max(np.abs(res.density - exact)):.1e}")
+    assert np.max(np.abs(res.density - exact)) < 1e-5
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     plot_density(res, ax=axes[0])
@@ -87,11 +88,11 @@ Black-Scholes prices recover the lognormal density
 
     max error against the lognormal: 1.7e-06
 
-    <matplotlib.legend.Legend object at 0x1167d17f0>
+    <matplotlib.legend.Legend object at 0x116aa7e30>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-48
+.. GENERATED FROM PYTHON SOURCE LINES 43-49
 
 A bimodal market: an event with two outcomes
 --------------------------------------------
@@ -100,7 +101,7 @@ Mix two lognormals with forwards 85 and 115, the same overall forward,
 as before a binary event. The density from the mixed prices shows both
 modes, which no single Black-Scholes volatility could produce.
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-59
+.. GENERATED FROM PYTHON SOURCE LINES 49-65
 
 .. code-block:: Python
 
@@ -112,6 +113,11 @@ modes, which no single Black-Scholes volatility could produce.
     plot_density(res_mix, ax=axes[1], label="two-regime prices")
     axes[1].axvline(F, color="k", lw=0.5)
     print(f"total probability: {trapezoid(res_mix.density, res_mix.strikes):.4f}")
+    d = res_mix.density
+    modes = res_mix.strikes[1:-1][(d[1:-1] > d[:-2]) & (d[1:-1] > d[2:]) & (d[1:-1] > 1e-3 * d.max())]
+    print("modes near", modes)
+    assert abs(trapezoid(d, res_mix.strikes) - 1.0) < 1e-3
+    assert modes.size == 2 and modes[0] < F < modes[1]
     fig.tight_layout()
 
     plt.show()
@@ -124,6 +130,7 @@ modes, which no single Black-Scholes volatility could produce.
  .. code-block:: none
 
     total probability: 1.0000
+    modes near [ 85.5 116. ]
 
 
 
@@ -131,7 +138,7 @@ modes, which no single Black-Scholes volatility could produce.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.054 seconds)
+   **Total running time of the script:** (0 minutes 0.062 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_implied_vol_plot_02_breeden_litzenberger.py:

@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cpoli.github.io/financialkit/api/gallery/fixed_income/index.html" />
 <meta property="og:site_name" content="financialkit" />
-<meta property="og:description" content="This gallery walks through every public feature of financialkit.fixed_income: bond prices and yields, duration and convexity, yield-curve construction, immunization and swaps. Each script illustrat..." />
+<meta property="og:description" content="This gallery walks through every public feature of financialkit.fixed_income: bond prices and yields, duration and convexity, yield-curve construction, immunization, swaps, Treasury futures and mor..." />
 <meta property="og:image" content="https://cpoli.github.io/financialkit/_static/images/financialkit_logo.png" />
 <meta property="og:image:alt" content="financialkit" />
-<meta name="description" content="This gallery walks through every public feature of financialkit.fixed_income: bond prices and yields, duration and convexity, yield-curve construction, immunization and swaps. Each script illustrat..." />
+<meta name="description" content="This gallery walks through every public feature of financialkit.fixed_income: bond prices and yields, duration and convexity, yield-curve construction, immunization, swaps, Treasury futures and mor..." />
 
     <title>Examples &#8212; financialkit</title>
   
@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/gallery/fixed_income/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/gallery/fixed_income/index.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -399,7 +439,9 @@
 <li class="toctree-l2"><a class="reference internal" href="bonds/index.html">Bonds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="curves/index.html">Yield curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="duration/index.html">Duration and convexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="futures/index.html">Futures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="immunization/index.html">Immunization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mbs/index.html">Mortgage-backed securities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="swaps/index.html">Swaps</a></li>
 </ul>
 </details></li>
@@ -413,6 +455,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../interest_rate_models/index.html">financialkit.interest_rate_models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../interest_rate_models/curve_fitted/index.html">Curve-fitted models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interest_rate_models/hjm/index.html">Heath-Jarrow-Morton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interest_rate_models/mbs/index.html">Mortgage-backed securities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interest_rate_models/options/index.html">Rate options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interest_rate_models/short_rate/index.html">Short-rate models</a></li>
 </ul>
@@ -462,7 +505,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -489,7 +532,7 @@
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
 <p>This gallery walks through every public feature of <code class="docutils literal notranslate"><span class="pre">financialkit.fixed_income</span></code>:
 bond prices and yields, duration and convexity, yield-curve construction,
-immunization and swaps. Each script illustrates one dated breakthrough from
+immunization, swaps, Treasury futures and mortgage pass-throughs. Each script illustrates one dated breakthrough from
 the <a class="reference internal" href="../../../history/fixed_income_breakthroughs.html"><span class="doc">history page</span></a>.</p>
 <p>See also the narrative tutorial:</p>
 <ul class="simple">
@@ -505,12 +548,16 @@ portfolio of STRIPS.</p></li>
 <li><p><strong>duration</strong> – Macaulay, modified and Fisher-Weil duration, convexity,
 and key rate durations.</p></li>
 <li><p><strong>curves</strong> – forward rates, McCulloch splines, bootstrapping,
-Nelson-Siegel and Svensson fits, and the principal components of curve
-moves.</p></li>
+Nelson-Siegel and Svensson fits, the principal components of curve
+moves, and OIS discounting with a separate forecasting curve.</p></li>
 <li><p><strong>immunization</strong> – Redington’s conditions and the Fong-Vasicek
 <span class="math notranslate nohighlight">\(M^2\)</span> bound.</p></li>
-<li><p><strong>swaps</strong> – the IBM-World Bank currency swap and the plain-vanilla
-interest-rate swap.</p></li>
+<li><p><strong>swaps</strong> – the IBM-World Bank currency swap, the plain-vanilla
+interest-rate swap, and SOFR compounded in arrears.</p></li>
+<li><p><strong>futures</strong> – Treasury bond futures: conversion factors and the
+cheapest-to-deliver bond.</p></li>
+<li><p><strong>mbs</strong> – mortgage pass-through cash flows under the PSA prepayment
+benchmark.</p></li>
 </ul>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div></section>
 <section id="bonds">
@@ -539,12 +586,15 @@ that move them.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Nelson and Siegel (1987) described the whole yield curve with four numbers:"><img alt="" src="../../../_images/sphx_glr_plot_04_nelson_siegel_thumb.png" />
 <p><a class="reference internal" href="curves/plot_04_nelson_siegel.html"><span class="doc">Nelson-Siegel</span></a></p>
   <div class="sphx-glr-thumbnail-title">Nelson-Siegel</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Litterman and Scheinkman (1991) ran a principal component analysis of Treasury returns and found that three factors explain almost all of the variation. They named them level, steepness (slope) and curvature. The script repeats the analysis on synthetic daily yield changes and shows the three loadings and their shares of variance."><img alt="" src="../../../_images/sphx_glr_plot_05_litterman_scheinkman_pca_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Litterman and Scheinkman (1991) ran a principal component analysis of Treasury returns and found that three factors explain almost all of the variation. They named them level, steepness (slope) and curvature. The script repeats the analysis on monthly changes in the U.S. Treasury constant-maturity yields from 3 months to 10 years (FRED, H.15) since 1981, and shows the three loadings and their shares of variance."><img alt="" src="../../../_images/sphx_glr_plot_05_litterman_scheinkman_pca_thumb.png" />
 <p><a class="reference internal" href="curves/plot_05_litterman_scheinkman_pca.html"><span class="doc">Litterman-Scheinkman: level, slope, curvature</span></a></p>
   <div class="sphx-glr-thumbnail-title">Litterman-Scheinkman: level, slope, curvature</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Lars Svensson (1994) added a second hump term to Nelson-Siegel, with its own decay \tau_2, to fit forward curves that bend twice. He built it to estimate forward rates at the Swedish Riksbank, and central banks still publish curves fitted with it. On such a curve, Nelson-Siegel misses the second bend and Svensson does not."><img alt="" src="../../../_images/sphx_glr_plot_06_svensson_thumb.png" />
 <p><a class="reference internal" href="curves/plot_06_svensson.html"><span class="doc">Svensson</span></a></p>
   <div class="sphx-glr-thumbnail-title">Svensson</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="When the LIBOR-OIS spread blew out in 2008, it showed that one LIBOR curve could not both project LIBOR coupons and discount every cash flow. Piterbarg (2010) showed that a trade under a collateral agreement grows at the collateral rate, so its cash flows are discounted on the OIS curve. LIBOR coupons come from a separate forecasting curve, which is solved so that every par swap, discounted on OIS, is worth zero."><img alt="" src="../../../_images/sphx_glr_plot_07_ois_multi_curve_thumb.png" />
+<p><a class="reference internal" href="curves/plot_07_ois_multi_curve.html"><span class="doc">Piterbarg: OIS discounting of collateralized trades, with separate forecasting curves</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Piterbarg: OIS discounting of collateralized trades, with separate forecasting curves</div>
 </div></div></section>
 <section id="duration-and-convexity">
 <h2>Duration and convexity<a class="headerlink" href="#duration-and-convexity" title="Link to this heading">#</a></h2>
@@ -565,6 +615,13 @@ that move them.</p>
 <p><a class="reference internal" href="duration/plot_05_ho_key_rate_durations.html"><span class="doc">Ho’s key rate durations</span></a></p>
   <div class="sphx-glr-thumbnail-title">Ho's key rate durations</div>
 </div></div></section>
+<section id="futures">
+<h2>Futures<a class="headerlink" href="#futures" title="Link to this heading">#</a></h2>
+<p>Treasury bond futures: conversion factors and the cheapest-to-deliver bond.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The Chicago Board of Trade&#x27;s Treasury bond future, listed in 1977, lets the short deliver any bond in a basket. The short is paid the futures price times the bond&#x27;s conversion factor, which is the bond&#x27;s price per 1 of face at a 6% yield. If every bond yielded 6%, the factors would make the bonds equally cheap to deliver. At other yields one bond is cheapest, and which bond that is changes as yields move."><img alt="" src="../../../_images/sphx_glr_plot_01_cheapest_to_deliver_thumb.png" />
+<p><a class="reference internal" href="futures/plot_01_cheapest_to_deliver.html"><span class="doc">Treasury bond futures: conversion factor and cheapest to deliver</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Treasury bond futures: conversion factor and cheapest to deliver</div>
+</div></div></section>
 <section id="immunization">
 <h2>Immunization<a class="headerlink" href="#immunization" title="Link to this heading">#</a></h2>
 <p>Protecting a surplus against parallel and non-parallel rate moves.</p>
@@ -575,6 +632,13 @@ that move them.</p>
 <p><a class="reference internal" href="immunization/plot_02_fong_vasicek_m_squared.html"><span class="doc">Fong-Vasicek M-squared</span></a></p>
   <div class="sphx-glr-thumbnail-title">Fong-Vasicek M-squared</div>
 </div></div></section>
+<section id="mortgage-backed-securities">
+<h2>Mortgage-backed securities<a class="headerlink" href="#mortgage-backed-securities" title="Link to this heading">#</a></h2>
+<p>Mortgage pass-through cash flows under a prepayment assumption.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A mortgage pass-through passes the homeowners&#x27; payments on to investors, and homeowners may prepay early. In 1985 the Public Securities Association standardised the prepayment assumption. Under 100 PSA the annual prepayment rate (CPR) rises by 0.2% a month to 6% at month 30 and then stays there. Faster or slower speeds are multiples of that ramp. The speed sets the timing of the principal, and so the security&#x27;s average life and price."><img alt="" src="../../../_images/sphx_glr_plot_01_psa_prepayment_thumb.png" />
+<p><a class="reference internal" href="mbs/plot_01_psa_prepayment.html"><span class="doc">The PSA prepayment benchmark and MBS cash flows</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The PSA prepayment benchmark and MBS cash flows</div>
+</div></div></section>
 <section id="swaps">
 <h2>Swaps<a class="headerlink" href="#swaps" title="Link to this heading">#</a></h2>
 <p>Swaps valued as the difference between two bonds.</p>
@@ -584,6 +648,9 @@ that move them.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="The single-currency swap followed within a year of the IBM-World Bank deal. One side pays a fixed rate and the other pays a floating rate on the same notional. The floating leg is worth par on every reset date, so the swap is worth a floating-rate note minus a fixed-coupon bond. The par swap rate is the coupon that makes the two equal."><img alt="" src="../../../_images/sphx_glr_plot_02_interest_rate_swap_thumb.png" />
 <p><a class="reference internal" href="swaps/plot_02_interest_rate_swap.html"><span class="doc">The plain-vanilla interest-rate swap</span></a></p>
   <div class="sphx-glr-thumbnail-title">The plain-vanilla interest-rate swap</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The New York Fed first published the Secured Overnight Financing Rate on 3 April 2018, as the replacement for US dollar LIBOR. A LIBOR coupon was fixed at the start of its period. A SOFR coupon compounds each business day&#x27;s overnight rate over the period, so it is known only at the end. The ARRC conventions (a lookback, an observation shift, a lockout) move the observation window a few days earlier, so the payment amount is known in time to pay it."><img alt="" src="../../../_images/sphx_glr_plot_03_sofr_compounded_in_arrears_thumb.png" />
+<p><a class="reference internal" href="swaps/plot_03_sofr_compounded_in_arrears.html"><span class="doc">SOFR: compounding in arrears</span></a></p>
+  <div class="sphx-glr-thumbnail-title">SOFR: compounding in arrears</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
@@ -633,7 +700,7 @@ that move them.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -649,7 +716,9 @@ that move them.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bonds">Bonds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#yield-curves">Yield curves</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duration-and-convexity">Duration and convexity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#futures">Futures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#immunization">Immunization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mortgage-backed-securities">Mortgage-backed securities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#swaps">Swaps</a></li>
 </ul>
   </nav></div>
@@ -675,9 +744,9 @@ that move them.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -697,7 +766,7 @@ that move them.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -710,7 +779,7 @@ that move them.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

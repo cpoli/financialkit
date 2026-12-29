@@ -56,7 +56,7 @@ constant fraction of wealth. The Kelly rule is the case :math:`\gamma = 1`.
 The certainty-equivalent return of each constant mix
 ----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-44
+.. GENERATED FROM PYTHON SOURCE LINES 29-45
 
 .. code-block:: Python
 
@@ -65,6 +65,7 @@ The certainty-equivalent return of each constant mix
     fig, ax = plt.subplots(figsize=(7, 4))
     for gamma in [1.0, 2.0, 4.0, 8.0]:
         star = merton_fraction(mu, r, sigma, gamma)
+        assert np.all(merton_certainty_equivalent(pi, mu, r, sigma, gamma) <= merton_certainty_equivalent(star, mu, r, sigma, gamma))
         ax.plot(pi, merton_certainty_equivalent(pi, mu, r, sigma, gamma), label=f"gamma = {gamma:g}: pi* = {star:.2f}")
         ax.plot(star, merton_certainty_equivalent(star, mu, r, sigma, gamma), "ko", ms=4)
     ax.set_ylim(0.0, 0.06)
@@ -94,7 +95,7 @@ The certainty-equivalent return of each constant mix
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-51
+.. GENERATED FROM PYTHON SOURCE LINES 46-52
 
 Monte Carlo check: no other mix gives a higher expected utility
 ---------------------------------------------------------------
@@ -103,7 +104,7 @@ Terminal wealth after 10 years for :math:`\gamma = 4`, simulated
 exactly through :func:`financialkit.integrators.gbm_paths` on common
 random numbers.
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-67
+.. GENERATED FROM PYTHON SOURCE LINES 52-70
 
 .. code-block:: Python
 
@@ -115,6 +116,8 @@ random numbers.
         # The same seed for every mix: common random numbers.
         _, W = merton_wealth_paths(m, mu, r, sigma, T, 1, 100_000, rng=0)
         eu.append(np.mean(W[:, -1] ** (1 - gamma)) / (1 - gamma))
+    # The best simulated mix is the grid point nearest pi* = 0.39.
+    assert np.isclose(mixes[np.argmax(eu)], 0.4)
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.plot(mixes, eu, "o-", label="simulated expected CRRA utility")
     ax.axvline(merton_fraction(mu, r, sigma, gamma), color="C2", ls="--", label="Merton's fraction")
@@ -138,7 +141,7 @@ random numbers.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.098 seconds)
+   **Total running time of the script:** (0 minutes 0.100 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_growth_plot_02_merton_portfolio.py:

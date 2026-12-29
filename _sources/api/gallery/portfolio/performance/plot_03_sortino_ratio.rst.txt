@@ -93,7 +93,7 @@ Return distributions and the two ratios
 The minimum acceptable return matters
 -------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-60
+.. GENERATED FROM PYTHON SOURCE LINES 48-64
 
 .. code-block:: Python
 
@@ -108,6 +108,10 @@ The minimum acceptable return matters
     fig.tight_layout()
     r = funds["symmetric"]
     print(f"symmetric fund: downside deviation about the mean / volatility = {downside_deviation(r, r.mean()) / r.std():.3f} (1/sqrt 2 = 0.707)")
+    assert abs(downside_deviation(r, r.mean()) / r.std() - 1 / np.sqrt(2)) < 0.05
+    # Relative to its Sharpe ratio, Sortino penalizes the crash-prone fund and rewards the right-skewed one.
+    boost = {name: sortino_ratio(f, 0, 12) / sharpe_ratio(f, 0, 12) for name, f in funds.items()}
+    assert boost["short volatility"] < boost["symmetric"] < boost["trend following"]
     plt.show()
 
 
@@ -130,7 +134,7 @@ The minimum acceptable return matters
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.069 seconds)
+   **Total running time of the script:** (0 minutes 0.066 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_performance_plot_03_sortino_ratio.py:

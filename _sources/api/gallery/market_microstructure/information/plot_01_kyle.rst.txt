@@ -35,7 +35,7 @@ so the market's depth :math:`1/\lambda` rises with noise trading, the
 insider earns :math:`\sigma_v\sigma_u/2` at the noise traders' expense,
 and the price reveals exactly half of the insider's information.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-29
+.. GENERATED FROM PYTHON SOURCE LINES 21-31
 
 .. code-block:: Python
 
@@ -46,6 +46,8 @@ and the price reveals exactly half of the insider's information.
 
     eq = kyle_equilibrium(sigma_v=2.0, sigma_u=1.0, p0=50.0)
     print(f"lambda {eq.lam}, beta {eq.beta}, insider profit {eq.insider_profit}, Var(v | p) {eq.posterior_variance}")
+    assert np.isclose(eq.lam, 2.0 / (2 * 1.0)) and np.isclose(eq.beta, 1.0 / 2.0)
+    assert np.isclose(eq.insider_profit, 2.0 * 1.0 / 2) and np.isclose(eq.posterior_variance, 2.0**2 / 2)
 
 
 
@@ -60,7 +62,7 @@ and the price reveals exactly half of the insider's information.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-36
+.. GENERATED FROM PYTHON SOURCE LINES 32-38
 
 Order flow moves the price
 --------------------------
@@ -69,13 +71,14 @@ Regressing the value on order flow across many auctions recovers the
 market maker's lambda: the price is the best linear forecast of the
 value.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-48
+.. GENERATED FROM PYTHON SOURCE LINES 38-51
 
 .. code-block:: Python
 
 
     v, y, p = simulate_kyle(eq, 3000, rng=7)
     fit = kyle_lambda(v - eq.p0, y)
+    assert abs(fit.coef[1] - eq.lam) < 4 * fit.std_errors[1]
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(y, v, ".", ms=2, color="0.6", label="value $v$")
     ax.plot(np.sort(y), eq.p0 + eq.lam * np.sort(y), "C3", label=f"price, $\\lambda$ = {eq.lam}")
@@ -97,7 +100,7 @@ value.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-56
+.. GENERATED FROM PYTHON SOURCE LINES 52-59
 
 The insider's best response
 ---------------------------
@@ -107,13 +110,14 @@ Given lambda, trading :math:`\beta(v - p_0)` earns
 equilibrium :math:`\beta = 1/(2\lambda)`: trading harder moves the price
 against itself.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-68
+.. GENERATED FROM PYTHON SOURCE LINES 59-72
 
 .. code-block:: Python
 
 
     betas = np.linspace(0.05, 1.0, 20)
     sim_profit = [np.mean(b * (vv - eq.p0) * (vv - pp)) for b in betas for vv, _, pp in [simulate_kyle(eq, 4000, beta=b, rng=8)]]
+    assert abs(betas[np.argmax(sim_profit)] - eq.beta) <= betas[1] - betas[0]
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.plot(betas, betas * eq.sigma_v**2 * (1 - eq.lam * betas), "k-", label="expected profit")
     ax.plot(betas, sim_profit, "o", ms=4, color="C0", label="simulated")
@@ -135,12 +139,12 @@ against itself.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-71
+.. GENERATED FROM PYTHON SOURCE LINES 73-75
 
 More noise, deeper market
 -------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-81
+.. GENERATED FROM PYTHON SOURCE LINES 75-85
 
 .. code-block:: Python
 
@@ -169,7 +173,7 @@ More noise, deeper market
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.101 seconds)
+   **Total running time of the script:** (0 minutes 0.116 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_information_plot_01_kyle.py:

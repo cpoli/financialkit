@@ -33,38 +33,41 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/gallery/interest_rate_models/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/gallery/interest_rate_models/index.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="Curve-fitted models" href="curve_fitted/index.html" />
-    <link rel="prev" title="The Leisen-Reimer tree" href="../options/trees/plot_06_leisen_reimer.html" />
+    <link rel="prev" title="The Bjerksund-Stensland American approximation" href="../options/trees/plot_07_bjerksund_stensland.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -90,7 +93,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -105,7 +109,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -116,7 +120,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -183,6 +187,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -194,10 +205,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -206,14 +217,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -241,6 +252,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -250,16 +272,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -273,7 +295,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -316,6 +338,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -330,14 +359,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -364,6 +393,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -398,7 +438,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../fixed_income/bonds/index.html">Bonds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fixed_income/curves/index.html">Yield curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fixed_income/duration/index.html">Duration and convexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fixed_income/futures/index.html">Futures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fixed_income/immunization/index.html">Immunization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fixed_income/mbs/index.html">Mortgage-backed securities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fixed_income/swaps/index.html">Swaps</a></li>
 </ul>
 </details></li>
@@ -412,6 +454,7 @@
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">financialkit.interest_rate_models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="curve_fitted/index.html">Curve-fitted models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hjm/index.html">Heath-Jarrow-Morton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mbs/index.html">Mortgage-backed securities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="options/index.html">Rate options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="short_rate/index.html">Short-rate models</a></li>
 </ul>
@@ -461,7 +504,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -489,7 +532,8 @@
 <p>This gallery walks through every public feature of
 <code class="docutils literal notranslate"><span class="pre">financialkit.interest_rate_models</span></code>: equilibrium and affine short-rate
 models, models fitted to today’s curve, bond options, caps, floors and
-swaptions, and the Heath-Jarrow-Morton framework. Each script illustrates
+swaptions, the Heath-Jarrow-Morton framework, callable bonds and
+mortgage-backed securities. Each script illustrates
 one dated breakthrough from the
 <a class="reference internal" href="../../../history/interest_rate_models_breakthroughs.html"><span class="doc">history page</span></a>.</p>
 <p>See also the narrative tutorial:</p>
@@ -504,18 +548,22 @@ one dated breakthrough from the
 <li><p><strong>short_rate</strong> – Feynman-Kac bond prices by simulation, Feller’s
 boundary condition, Merton’s Gaussian rate, Vasicek, Cox-Ingersoll-Ross,
 Duffie-Kan affine models and the two-factor G2++.</p></li>
-<li><p><strong>curve_fitted</strong> – Ho-Lee, Hull-White, the Black-Derman-Toy tree and
-the futures convexity adjustment.</p></li>
+<li><p><strong>curve_fitted</strong> – Ho-Lee, Hull-White, the Black-Derman-Toy tree, the
+futures convexity adjustment, Hull-White calibration and the Hull-White
+trinomial tree for callable bonds and the OAS.</p></li>
 <li><p><strong>options</strong> – Jamshidian’s bond options and swaptions, caps and floors
-by Black’s formula, and Black swaptions.</p></li>
+by Black’s formula, Black swaptions and the Lyashenko-Mercurio forward
+market model for backward-looking rates.</p></li>
+<li><p><strong>mbs</strong> – mortgage pass-throughs with Richard-Roll prepayments.</p></li>
 <li><p><strong>hjm</strong> – the Heath-Jarrow-Morton drift condition.</p></li>
 </ul>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div></section>
 <section id="curve-fitted-models">
 <h2>Curve-fitted models<a class="headerlink" href="#curve-fitted-models" title="Link to this heading">#</a></h2>
 <p>Arbitrage-free models that take today’s yield curve as an input: Ho-Lee,
-Hull-White and the Black-Derman-Toy tree, and the convexity gap between
-futures and forward rates that they predict.</p>
+Hull-White and the Black-Derman-Toy tree, the convexity gap between
+futures and forward rates that they predict, and Hull-White’s trinomial
+tree for callable bonds and the option-adjusted spread.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Thomas Ho and Sang-Bin Lee (1986) turned the problem around. Instead of deriving a curve from a short-rate model, they took today&#x27;s curve as given and made the model fit it: a binomial tree of whole discount curves whose drift is chosen to reprice every bond. Its continuous-time limit is Merton&#x27;s Gaussian rate with a time-dependent drift,"><img alt="" src="../../../_images/sphx_glr_plot_01_ho_lee_thumb.png" />
 <p><a class="reference internal" href="curve_fitted/plot_01_ho_lee.html"><span class="doc">Ho-Lee: the first arbitrage-free term-structure model</span></a></p>
   <div class="sphx-glr-thumbnail-title">Ho-Lee: the first arbitrage-free term-structure model</div>
@@ -528,6 +576,12 @@ futures and forward rates that they predict.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A Eurodollar futures contract is settled every day, a forward rate agreement only at the end. Gains on the futures are reinvested when rates are high and financed when they are low, so the futures rate is the risk-neutral expectation of the future rate and exceeds the forward rate. With the Ho-Lee and Hull-White models (1990) the gap has a closed form; under Ho-Lee"><img alt="" src="../../../_images/sphx_glr_plot_04_futures_convexity_adjustment_thumb.png" />
 <p><a class="reference internal" href="curve_fitted/plot_04_futures_convexity_adjustment.html"><span class="doc">The futures convexity adjustment</span></a></p>
   <div class="sphx-glr-thumbnail-title">The futures convexity adjustment</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Hull-White fits today&#x27;s curve by construction, which leaves the mean reversion a and volatility \sigma to be chosen. In practice they are fitted to the options the model will hedge: caps, quoted as flat Black volatilities, and swaptions, quoted as Black volatilities of the forward swap rate. Each quote becomes a price with Black&#x27;s formula, and scipy.optimize.least_squares matches the model&#x27;s prices (caplets as puts on zero-coupon bonds, swaptions by Jamshidian&#x27;s decomposition), each error divided by its Black vega so the fit is in volatility points."><img alt="" src="../../../_images/sphx_glr_plot_05_hull_white_calibration_thumb.png" />
+<p><a class="reference internal" href="curve_fitted/plot_05_hull_white_calibration.html"><span class="doc">Hull-White calibrated to caps and swaptions</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hull-White calibrated to caps and swaptions</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Hull and White (1994) built their model as a trinomial tree. The rate deviation sits on a grid j\Delta x, \Delta x = \sigma\sqrt{3\Delta t}, its branch probabilities match the mean reversion, and at |j| = j_{max} the branching turns inward, so the tree stops widening. A shift per time step, fitted by forward induction, makes the tree reprice today&#x27;s curve."><img alt="" src="../../../_images/sphx_glr_plot_06_callable_bond_oas_thumb.png" />
+<p><a class="reference internal" href="curve_fitted/plot_06_callable_bond_oas.html"><span class="doc">Hull-White trinomial tree: callable bonds and the option-adjusted spread</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hull-White trinomial tree: callable bonds and the option-adjusted spread</div>
 </div></div></section>
 <section id="heath-jarrow-morton">
 <h2>Heath-Jarrow-Morton<a class="headerlink" href="#heath-jarrow-morton" title="Link to this heading">#</a></h2>
@@ -537,11 +591,20 @@ absence of arbitrage imposes on it.</p>
 <p><a class="reference internal" href="hjm/plot_01_hjm_drift_condition.html"><span class="doc">Heath-Jarrow-Morton: the drift condition</span></a></p>
   <div class="sphx-glr-thumbnail-title">Heath-Jarrow-Morton: the drift condition</div>
 </div></div></section>
+<section id="mortgage-backed-securities">
+<h2>Mortgage-backed securities<a class="headerlink" href="#mortgage-backed-securities" title="Link to this heading">#</a></h2>
+<p>Mortgage pass-throughs valued by Monte Carlo over short-rate paths, with
+prepayments that depend on the path of rates.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A mortgage pass-through passes the homeowners&#x27; payments to the investor, prepayments included, and homeowners prepay most when rates have fallen. Richard and Roll (1989) wrote the conditional prepayment rate as the product of four effects: a refinancing incentive (an S-curve in the gap between the mortgage rate and the refinancing rate), seasoning (young loans prepay slowly), seasonality (people move in summer) and burnout (once the eager refinancers are gone the rest prepay less)."><img alt="" src="../../../_images/sphx_glr_plot_01_richard_roll_prepayment_thumb.png" />
+<p><a class="reference internal" href="mbs/plot_01_richard_roll_prepayment.html"><span class="doc">Richard-Roll: MBS prepayment under a short-rate model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Richard-Roll: MBS prepayment under a short-rate model</div>
+</div></div></section>
 <section id="rate-options">
 <h2>Rate options<a class="headerlink" href="#rate-options" title="Link to this heading">#</a></h2>
 <p>Options on bonds, caps, floors and swaptions: Jamshidian’s closed form
 and decomposition in Gaussian short-rate models, and Black’s formula in
-the LIBOR and swap market models.</p>
+the LIBOR and swap market models, and caplets on backward-looking rates
+in Lyashenko and Mercurio’s forward market model.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Farshid Jamshidian (1989) priced a European option on a zero-coupon bond in Vasicek&#x27;s model in closed form. Under the measure that uses the option-expiry bond as numeraire, the forward bond price P(0, S)/P(0, T) is a lognormal martingale, so"><img alt="" src="../../../_images/sphx_glr_plot_01_jamshidian_bond_option_thumb.png" />
 <p><a class="reference internal" href="options/plot_01_jamshidian_bond_option.html"><span class="doc">Jamshidian: an exact bond option formula</span></a></p>
   <div class="sphx-glr-thumbnail-title">Jamshidian: an exact bond option formula</div>
@@ -554,6 +617,9 @@ the LIBOR and swap market models.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Jamshidian (1997) showed that the market&#x27;s way of quoting swaptions is also exact in a model of its own. Under the measure that uses the swap&#x27;s fixed-leg annuity A = \sum_i \tau_i P(0, t_i) as numeraire, the forward swap rate S = [P(0, T_0) - P(0, T_n)]/A is a martingale, and if it is lognormal a payer swaption is"><img alt="" src="../../../_images/sphx_glr_plot_04_black_swaption_thumb.png" />
 <p><a class="reference internal" href="options/plot_04_black_swaption.html"><span class="doc">Jamshidian’s swap market model: Black swaptions</span></a></p>
   <div class="sphx-glr-thumbnail-title">Jamshidian's swap market model: Black swaptions</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="LIBOR was fixed at the start of its accrual period. Its replacements are overnight rates compounded in arrears, known only at the end of the period. Lyashenko and Mercurio (2019) extended the forward rate R_j(t) = [P(t, T_{j-1})/P(t, T_j) - 1]/\tau past T_{j-1}: it keeps moving as the overnight fixings arrive and ends at the compounded rate itself, a martingale under the T_j-forward measure throughout. Its volatility decays to zero over the accrual period, \sigma g_j(t), and with a linear decay a caplet on the compounded rate is Black&#x27;s formula with total variance"><img alt="" src="../../../_images/sphx_glr_plot_05_lyashenko_mercurio_fmm_thumb.png" />
+<p><a class="reference internal" href="options/plot_05_lyashenko_mercurio_fmm.html"><span class="doc">Lyashenko-Mercurio forward market model for backward-looking rates</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Lyashenko-Mercurio forward market model for backward-looking rates</div>
 </div></div></section>
 <section id="short-rate-models">
 <h2>Short-rate models<a class="headerlink" href="#short-rate-models" title="Link to this heading">#</a></h2>
@@ -582,6 +648,9 @@ Monte Carlo.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="In a one-factor model a single shock moves every yield, so the 1-year and 30-year rates are perfectly correlated, which the data flatly reject. Damiano Brigo and Fabio Mercurio&#x27;s G2++ (2001) adds a second Gaussian factor,"><img alt="" src="../../../_images/sphx_glr_plot_07_g2pp_thumb.png" />
 <p><a class="reference internal" href="short_rate/plot_07_g2pp.html"><span class="doc">Brigo-Mercurio G2++: two Gaussian factors</span></a></p>
   <div class="sphx-glr-thumbnail-title">Brigo-Mercurio G2++: two Gaussian factors</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A one-factor model moves the whole curve with one shock, so a swaption on a 1-year swap and one on a 10-year swap see the same source of risk; the model has nothing to trade off between short and long tenors. G2++&#x27;s two correlated factors do. Swaptions have no Jamshidian decomposition in two factors, but Brigo and Mercurio (2001) reduce the price to a one-dimensional integral: given the first factor at expiry, the swap is in the money on one side of a single level of the second, so the conditional price is a closed form in normal CDFs."><img alt="" src="../../../_images/sphx_glr_plot_08_g2pp_swaption_calibration_thumb.png" />
+<p><a class="reference internal" href="short_rate/plot_08_g2pp_swaption_calibration.html"><span class="doc">G2++ calibrated to a swaption grid</span></a></p>
+  <div class="sphx-glr-thumbnail-title">G2++ calibrated to a swaption grid</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
@@ -607,12 +676,12 @@ Monte Carlo.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../options/trees/plot_06_leisen_reimer.html"
+       href="../options/trees/plot_07_bjerksund_stensland.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">The Leisen-Reimer tree</p>
+        <p class="prev-next-title">The Bjerksund-Stensland American approximation</p>
       </div>
     </a>
     <a class="right-next"
@@ -631,7 +700,7 @@ Monte Carlo.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -646,6 +715,7 @@ Monte Carlo.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sections">Sections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curve-fitted-models">Curve-fitted models</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heath-jarrow-morton">Heath-Jarrow-Morton</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mortgage-backed-securities">Mortgage-backed securities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rate-options">Rate options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#short-rate-models">Short-rate models</a></li>
 </ul>
@@ -672,9 +742,9 @@ Monte Carlo.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -694,7 +764,7 @@ Monte Carlo.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -707,7 +777,7 @@ Monte Carlo.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

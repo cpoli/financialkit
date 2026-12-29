@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cpoli.github.io/financialkit/api/gallery/stochastic_volatility/index.html" />
 <meta property="og:site_name" content="financialkit" />
-<meta property="og:description" content="This gallery walks through every public feature of financialkit.stochastic_volatility: local volatility, stochastic volatility, jumps, Fourier pricing, smile parametrisations and Heston simulation...." />
+<meta property="og:description" content="This gallery walks through every public feature of financialkit.stochastic_volatility: local volatility, stochastic volatility, jumps, Fourier pricing, smile parametrisations, Heston simulation and..." />
 <meta property="og:image" content="https://cpoli.github.io/financialkit/_static/images/financialkit_logo.png" />
 <meta property="og:image:alt" content="financialkit" />
-<meta name="description" content="This gallery walks through every public feature of financialkit.stochastic_volatility: local volatility, stochastic volatility, jumps, Fourier pricing, smile parametrisations and Heston simulation...." />
+<meta name="description" content="This gallery walks through every public feature of financialkit.stochastic_volatility: local volatility, stochastic volatility, jumps, Fourier pricing, smile parametrisations, Heston simulation and..." />
 
     <title>Examples &#8212; financialkit</title>
   
@@ -33,33 +33,36 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/gallery/stochastic_volatility/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/gallery/stochastic_volatility/index.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -88,7 +91,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -103,7 +107,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -114,7 +118,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -181,6 +185,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -192,10 +203,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -204,14 +215,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -239,6 +250,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -248,16 +270,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -273,7 +295,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -316,6 +338,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -330,14 +359,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -364,6 +393,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -403,7 +443,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Examples</span></li>
@@ -427,8 +467,8 @@
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
 <p>This gallery walks through every public feature of
 <code class="docutils literal notranslate"><span class="pre">financialkit.stochastic_volatility</span></code>: local volatility, stochastic
-volatility, jumps, Fourier pricing, smile parametrisations and Heston
-simulation. Each script illustrates one dated breakthrough from the
+volatility, jumps, Fourier pricing, smile parametrisations, Heston
+simulation and rough volatility. Each script illustrates one dated breakthrough from the
 <a class="reference internal" href="../../../history/stochastic_volatility_breakthroughs.html"><span class="doc">history page</span></a>.</p>
 <p>See also the narrative tutorials:</p>
 <ul class="simple">
@@ -445,8 +485,10 @@ simulation. Each script illustrates one dated breakthrough from the
 Madan-Carr-Chang variance gamma, Bates and Kou.</p></li>
 <li><p><strong>heston</strong> – Hull and White’s mixing formula and the Heston model.</p></li>
 <li><p><strong>fourier</strong> – Carr-Madan’s FFT, Lewis’s single integral and the COS method.</p></li>
-<li><p><strong>smile</strong> – Hagan’s SABR, Gatheral’s SVI and Lee’s moment formula.</p></li>
+<li><p><strong>smile</strong> – Hagan’s SABR, Gatheral’s SVI, Lee’s moment formula and SSVI.</p></li>
 <li><p><strong>simulation</strong> – Andersen’s QE scheme and full-truncation Euler.</p></li>
+<li><p><strong>rough</strong> – rough Bergomi, the hybrid scheme and the roughness of
+volatility.</p></li>
 </ul>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div></section>
 <section id="fourier-pricing">
@@ -473,6 +515,9 @@ uncorrelated variance, and Heston’s correlated square-root model.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Steven Heston (1993) gave the variance a mean-reverting square-root diffusion correlated with the stock,"><img alt="" src="../../../_images/sphx_glr_plot_02_heston_thumb.png" />
 <p><a class="reference internal" href="heston/plot_02_heston.html"><span class="doc">The Heston model</span></a></p>
   <div class="sphx-glr-thumbnail-title">The Heston model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Heston&#x27;s closed-form characteristic function is what made the model usable in practice: a whole surface of strikes and maturities prices in milliseconds, so its five parameters can be fitted to the market by least squares. Each price error is divided by the option&#x27;s Black-Scholes vega, which turns it, to first order, into an implied-volatility error,"><img alt="" src="../../../_images/sphx_glr_plot_03_heston_calibration_thumb.png" />
+<p><a class="reference internal" href="heston/plot_03_heston_calibration.html"><span class="doc">Calibrating Heston to a smile</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Calibrating Heston to a smile</div>
 </div></div></section>
 <section id="jumps">
 <h2>Jumps<a class="headerlink" href="#jumps" title="Link to this heading">#</a></h2>
@@ -507,6 +552,22 @@ volatility off a surface of option prices.</p>
 <p><a class="reference internal" href="local_vol/plot_02_dupire.html"><span class="doc">Dupire’s local volatility</span></a></p>
   <div class="sphx-glr-thumbnail-title">Dupire's local volatility</div>
 </div></div></section>
+<section id="rough-volatility">
+<h2>Rough volatility<a class="headerlink" href="#rough-volatility" title="Link to this heading">#</a></h2>
+<p>Volatility driven by a fractional kernel: Bayer, Friz and Gatheral’s
+rough Bergomi model, Bennedsen, Lunde and Pakkanen’s hybrid scheme for
+simulating it, and Gatheral, Jaisson and Rosenbaum’s evidence that
+volatility is rough.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Classical stochastic volatility models such as Heston produce an at-the-money skew that flattens to a constant as the maturity shrinks, while in equity markets it keeps growing roughly like \tau^{-0.4}. Bayer, Friz and Gatheral (2016) drove the variance by a Volterra process with a singular power kernel,"><img alt="" src="../../../_images/sphx_glr_plot_01_rough_bergomi_thumb.png" />
+<p><a class="reference internal" href="rough/plot_01_rough_bergomi.html"><span class="doc">Bayer, Friz and Gatheral’s Rough Bergomi</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bayer, Friz and Gatheral's Rough Bergomi</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Exact Cholesky simulation of a Volterra process costs O(n^3) to factorise and O(n^2) per path. Approximating the integral \int_0^t (t - s)^{\alpha} dW_s by a Riemann sum is cheap but fails near s = t, where the kernel is singular: for H = 0.07 it loses about half the variance. Bennedsen, Lunde and Pakkanen (2017) integrated the kernel exactly over the last \kappa steps, as Wiener integrals jointly Gaussian with the Brownian increments, and evaluated it at optimal points"><img alt="" src="../../../_images/sphx_glr_plot_02_hybrid_scheme_thumb.png" />
+<p><a class="reference internal" href="rough/plot_02_hybrid_scheme.html"><span class="doc">Bennedsen, Lunde and Pakkanen’s Hybrid Scheme</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bennedsen, Lunde and Pakkanen's Hybrid Scheme</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Gatheral, Jaisson and Rosenbaum (2018) took realized-variance estimates of daily volatility for thousands of days and many indices, and measured how log-volatility increments scale with the lag:"><img alt="" src="../../../_images/sphx_glr_plot_03_volatility_is_rough_thumb.png" />
+<p><a class="reference internal" href="rough/plot_03_volatility_is_rough.html"><span class="doc">Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</div>
+</div></div></section>
 <section id="simulation">
 <h2>Simulation<a class="headerlink" href="#simulation" title="Link to this heading">#</a></h2>
 <p>Monte Carlo for Heston when the variance can hit zero: Andersen’s
@@ -521,7 +582,8 @@ quadratic-exponential scheme and the full-truncation Euler scheme.</p>
 <section id="smile-parametrisations">
 <h2>Smile parametrisations<a class="headerlink" href="#smile-parametrisations" title="Link to this heading">#</a></h2>
 <p>Shapes for the implied volatility smile: Hagan’s SABR formula, Gatheral’s
-SVI, and Lee’s bound on how steep the wings can be.</p>
+SVI, Lee’s bound on how steep the wings can be, and Gatheral and
+Jacquier’s arbitrage-free SSVI surface.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hagan, Kumar, Lesniewski and Woodward (2002) observed that local volatility predicts the wrong dynamics: when the forward rises, a local volatility model moves the smile the wrong way. Their stochastic \alpha\beta\rho model, dF = \alpha F^\beta\,dW_1, d\alpha = \nu\alpha\,dW_2, has an asymptotic implied-volatility formula that became the market standard for swaption smiles. Each parameter has one job: \beta the backbone, \rho the skew, \nu the curvature. Here a smile is calibrated and each parameter varied in turn."><img alt="" src="../../../_images/sphx_glr_plot_01_sabr_thumb.png" />
 <p><a class="reference internal" href="smile/plot_01_sabr.html"><span class="doc">Hagan’s SABR model</span></a></p>
   <div class="sphx-glr-thumbnail-title">Hagan's SABR model</div>
@@ -531,6 +593,9 @@ SVI, and Lee’s bound on how steep the wings can be.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Roger Lee (2004) proved that the total implied variance can grow at most linearly in the log strike, and that the slope is fixed by how many moments the price has. If \tilde p is the supremum of the p with E[S_T^{1+p}] &lt; \infty, then"><img alt="" src="../../../_images/sphx_glr_plot_03_lee_moment_formula_thumb.png" />
 <p><a class="reference internal" href="smile/plot_03_lee_moment_formula.html"><span class="doc">Lee’s moment formula</span></a></p>
   <div class="sphx-glr-thumbnail-title">Lee's moment formula</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Fitting SVI one expiry at a time can leave calendar-spread arbitrage between slices and butterfly arbitrage inside them. Gatheral and Jacquier (2014) parametrised the whole surface at once by the at-the-money total variance \theta_T, a skew \rho and a curvature function \varphi(\theta),"><img alt="" src="../../../_images/sphx_glr_plot_04_ssvi_thumb.png" />
+<p><a class="reference internal" href="smile/plot_04_ssvi.html"><span class="doc">Gatheral and Jacquier’s Arbitrage-Free SSVI Surfaces</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gatheral and Jacquier's Arbitrage-Free SSVI Surfaces</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
@@ -562,7 +627,7 @@ SVI, and Lee’s bound on how steep the wings can be.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -579,6 +644,7 @@ SVI, and Lee’s bound on how steep the wings can be.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-volatility">Stochastic volatility</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jumps">Jumps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-volatility">Local volatility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rough-volatility">Rough volatility</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation">Simulation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smile-parametrisations">Smile parametrisations</a></li>
 </ul>
@@ -605,9 +671,9 @@ SVI, and Lee’s bound on how steep the wings can be.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -627,7 +693,7 @@ SVI, and Lee’s bound on how steep the wings can be.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -640,7 +706,7 @@ SVI, and Lee’s bound on how steep the wings can be.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

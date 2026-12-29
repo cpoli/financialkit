@@ -33,7 +33,7 @@ parameters fit equity smiles remarkably well. Durrleman's function
 :math:`g(k)` must stay non-negative for the implied density to be a
 density; here SVI is fitted to a Heston smile and checked.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-46
+.. GENERATED FROM PYTHON SOURCE LINES 19-48
 
 
 
@@ -79,7 +79,9 @@ density; here SVI is fitted to a Heston smile and checked.
         line = ax1.plot(k, iv, "o", ms=3)[0]
         kk = np.linspace(-1.0, 0.8, 200)
         plot_smile(S * np.exp(kk), fit.implied_vol(kk), forward=S, ax=ax1, label=f"SVI, T = {T}", color=line.get_color())
-        ax2.plot(kk, durrleman_g(kk, fit.a, fit.b, fit.rho, fit.m, fit.sigma), label=f"T = {T}")
+        g = durrleman_g(kk, fit.a, fit.b, fit.rho, fit.m, fit.sigma)
+        ax2.plot(kk, g, label=f"T = {T}")
+        assert rms < 15e-4 and np.all(g > 0)
     ax2.axhline(0.0, color="k", lw=0.8)
     ax2.set_xlabel("log-moneyness k")
     ax2.set_ylabel("Durrleman g(k)")
@@ -91,7 +93,7 @@ density; here SVI is fitted to a Heston smile and checked.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.178 seconds)
+   **Total running time of the script:** (0 minutes 0.144 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_smile_plot_02_svi.py:

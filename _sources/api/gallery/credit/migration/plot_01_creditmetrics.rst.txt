@@ -73,13 +73,14 @@ correlated. The Technical Document's five-year BBB bond has mean value
 One BBB bond
 ------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-41
+.. GENERATED FROM PYTHON SOURCE LINES 35-42
 
 .. code-block:: Python
 
 
     bond = creditmetrics_bond(creditmetrics_matrix(normalize=False)[3], creditmetrics_bbb_values())
     print(f"mean {bond.mean:.2f}, std {bond.std:.2f}, 1% percentile {bond.percentile(0.01):.2f}, 99% credit VaR {bond.credit_var(0.99):.2f}")
+    assert abs(bond.mean - 107.09) < 0.005 and abs(bond.std - 2.99) < 0.005
     plot_value_distribution(bond, labels=RATINGS)
     print("BBB thresholds (z):", np.round(migration_thresholds(P[3])[1:-1], 2))
 
@@ -102,19 +103,23 @@ One BBB bond
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-44
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
 
 Two obligors: joint migrations
 ------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-49
+.. GENERATED FROM PYTHON SOURCE LINES 45-54
 
 .. code-block:: Python
 
 
+    assert np.allclose(joint_migration_probabilities(P[3], P[2], 0.0), np.outer(P[3], P[2]))
+    both_default = []
     for rho in (0.0, 0.3, 0.6):
         J = joint_migration_probabilities(P[3], P[2], rho)
+        both_default.append(J[-1, -1])
         print(f"rho = {rho:.1f}: P(both default) = {J[-1, -1]:.2e}, P(both unchanged) = {J[3, 2]:.4f}")
+    assert np.all(np.diff(both_default) > 0)
 
 
 
@@ -131,25 +136,28 @@ Two obligors: joint migrations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-54
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
 
 A 20-bond portfolio
 -------------------
 
 Correlation fattens the left tail of the portfolio value.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-64
+.. GENERATED FROM PYTHON SOURCE LINES 59-72
 
 .. code-block:: Python
 
 
     ratings = np.repeat([2, 3, 4], [7, 7, 6])
     fig, ax = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+    tails = []
     for a, rho in zip(ax, (0.0, 0.4), strict=True):
         res = creditmetrics_portfolio(P, ratings, creditmetrics_bbb_values(), rho, 20000, rng=0)
+        tails.append(res.percentile(0.01))
         plot_value_distribution(res, ax=a, bins=80)
         a.set_title(f"asset correlation {rho}")
         a.set_yscale("log")
+    assert tails[1] < tails[0] - 20
 
     plt.show()
 
@@ -167,7 +175,7 @@ Correlation fattens the left tail of the portfolio value.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.205 seconds)
+   **Total running time of the script:** (0 minutes 0.213 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_migration_plot_01_creditmetrics.py:

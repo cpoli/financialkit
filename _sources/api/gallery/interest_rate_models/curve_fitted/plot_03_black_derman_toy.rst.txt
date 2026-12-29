@@ -88,7 +88,7 @@ A small tree
 Calibrated to the curve by forward induction
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-50
+.. GENERATED FROM PYTHON SOURCE LINES 37-52
 
 .. code-block:: Python
 
@@ -96,7 +96,9 @@ Calibrated to the curve by forward induction
     tree = black_derman_toy_tree(curve, 0.2, 10.0, 200)
     T = tree.times[1:]
     model_P = np.array([tree.zero_coupon_bond(t) for t in T[::10]])
-    print(f"largest repricing error over 20 bonds: {np.max(np.abs(model_P / curve.discount(T[::10]) - 1)):.1e}")
+    repricing_error = np.max(np.abs(model_P / curve.discount(T[::10]) - 1))
+    print(f"largest repricing error over 20 bonds: {repricing_error:.1e}")
+    assert repricing_error < 1e-10  # the forward induction fits the curve to rounding
     axes[1].plot(T, 100 * curve.zero_rate(T), "k-", label="market zero curve")
     axes[1].plot(T[::10], 100 * -np.log(model_P) / T[::10], "o", ms=4, label="BDT tree")
     median = np.array([np.exp(np.mean(np.log(tree.rates[i, : i + 1]))) for i in range(tree.n_steps)])  # the U_i
@@ -113,13 +115,13 @@ Calibrated to the curve by forward induction
 
  .. code-block:: none
 
-    largest repricing error over 20 bonds: 4.4e-16
+    largest repricing error over 20 bonds: 1.3e-15
 
-    <matplotlib.legend.Legend object at 0x11a79ee40>
+    <matplotlib.legend.Legend object at 0x1178fae70>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-56
+.. GENERATED FROM PYTHON SOURCE LINES 53-58
 
 European and American options on a bond
 ---------------------------------------
@@ -127,7 +129,7 @@ European and American options on a bond
 Puts expiring in 3 years on a bond maturing in 10. The American put is
 exercised early when rates jump, so it is worth more.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-68
+.. GENERATED FROM PYTHON SOURCE LINES 58-71
 
 .. code-block:: Python
 
@@ -135,6 +137,7 @@ exercised early when rates jump, so it is worth more.
     K = np.linspace(0.6, 0.8, 9)
     euro = [tree.bond_option(3.0, 10.0, k, "put") for k in K]
     amer = [tree.bond_option(3.0, 10.0, k, "put", american=True) for k in K]
+    assert np.all(np.array(amer) >= np.array(euro)) and np.any(np.array(amer) > np.array(euro) + 1e-4)
     axes[2].plot(K, euro, "o-", label="European put")
     axes[2].plot(K, amer, "s-", label="American put")
     axes[2].set_xlabel("strike (per unit face)")
@@ -153,7 +156,7 @@ exercised early when rates jump, so it is worth more.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.093 seconds)
+   **Total running time of the script:** (0 minutes 0.130 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_curve_fitted_plot_03_black_derman_toy.py:

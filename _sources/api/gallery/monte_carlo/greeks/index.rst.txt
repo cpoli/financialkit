@@ -6,7 +6,9 @@ Monte Carlo Greeks
 ------------------
 
 Sensitivities without bump-and-reprice: the likelihood-ratio and
-pathwise estimators, checked against the Black-Scholes Greeks.
+pathwise estimators, checked against the Black-Scholes Greeks, and
+Giles and Glasserman's adjoint method, which gives a swaption book's
+delta and vega to every forward rate for the cost of a few prices.
 
 
 .. raw:: html
@@ -54,6 +56,23 @@ pathwise estimators, checked against the Black-Scholes Greeks.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A rates desk wants the delta of its swaption book to every point of the forward curve. Pathwise differentiation gives each one without bumping, but propagated forward through the simulation it needs one tangent per input: 80 forward rates means 80 tangents carried along every path. Michael Giles and Paul Glasserman (2006) ran the chain rule the other way. One adjoint vector \bar L = \partial V / \partial L, swept back from the payoff to time zero through the stored path, gives every delta (and every vega) at once:">
+
+.. only:: html
+
+  .. image:: /api/gallery/monte_carlo/greeks/images/thumb/sphx_glr_plot_03_adjoint_greeks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/monte_carlo/greeks/plot_03_adjoint_greeks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Giles-Glasserman adjoint Greeks ("smoking adjoints")</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -66,4 +85,5 @@ pathwise estimators, checked against the Black-Scholes Greeks.
 
    /api/gallery/monte_carlo/greeks/plot_01_likelihood_ratio
    /api/gallery/monte_carlo/greeks/plot_02_pathwise
+   /api/gallery/monte_carlo/greeks/plot_03_adjoint_greeks
 

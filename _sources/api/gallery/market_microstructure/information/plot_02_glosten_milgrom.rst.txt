@@ -52,7 +52,7 @@ Bayes' rule, so prices are a martingale that converges to the truth.
 Learning from the order flow
 ----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-33
+.. GENERATED FROM PYTHON SOURCE LINES 25-34
 
 .. code-block:: Python
 
@@ -60,6 +60,7 @@ Learning from the order flow
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
     for ax, value in zip(axes, (110.0, 90.0), strict=True):
         res = simulate_glosten_milgrom(80, alpha=0.2, v_low=90.0, v_high=110.0, true_value=value, rng=9)
+        assert abs(res.ask[-1] - value) < 0.1 and abs(res.bid[-1] - value) < 0.1
         plot_glosten_milgrom(res, ax=ax)
         ax.set_title(f"true value {value:g}, {res.informed.sum()} informed of 80 trades")
     fig.tight_layout()
@@ -76,7 +77,7 @@ Learning from the order flow
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-39
+.. GENERATED FROM PYTHON SOURCE LINES 35-40
 
 More informed traders, wider spread
 -----------------------------------
@@ -84,13 +85,14 @@ More informed traders, wider spread
 At the start (belief 1/2) the spread grows linearly with the share of
 informed traders; a dealer facing only informed traders would not trade.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-48
+.. GENERATED FROM PYTHON SOURCE LINES 40-50
 
 .. code-block:: Python
 
 
     alphas = np.linspace(0, 0.9, 46)
     b, a = np.array([glosten_milgrom_quotes(0.5, al, 90.0, 110.0) for al in alphas]).T
+    assert np.allclose(a - b, alphas * (110.0 - 90.0))
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.plot(alphas, a - b)
     ax.set_xlabel(r"probability a trader is informed $\alpha$")
@@ -109,24 +111,27 @@ informed traders; a dealer facing only informed traders would not trade.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 Faster learning with more informed trading
 ------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-63
+.. GENERATED FROM PYTHON SOURCE LINES 53-68
 
 .. code-block:: Python
 
 
     fig, ax = plt.subplots(figsize=(6, 3.5))
+    remaining = []
     for al in (0.05, 0.2, 0.5):
         runs = [simulate_glosten_milgrom(60, al, 90.0, 110.0, rng=seed) for seed in range(200)]
         spreads = np.mean([r.ask - r.bid for r in runs], axis=0)
+        remaining.append(spreads[-1] / spreads[0])
         ax.plot(spreads, label=f"$\\alpha$ = {al}")
     ax.set_xlabel("trade")
     ax.set_ylabel("average spread")
     ax.legend()
+    assert np.all(np.diff(remaining) < 0)  # the share of the initial spread left after 60 trades
     fig.tight_layout()
 
     plt.show()
@@ -145,7 +150,7 @@ Faster learning with more informed trading
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.259 seconds)
+   **Total running time of the script:** (0 minutes 0.246 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_information_plot_02_glosten_milgrom.py:

@@ -65,7 +65,7 @@ program, solved here with :func:`scipy.optimize.minimize`.
 Random portfolios fill the region the frontier bounds
 -----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-49
+.. GENERATED FROM PYTHON SOURCE LINES 38-50
 
 .. code-block:: Python
 
@@ -79,6 +79,7 @@ Random portfolios fill the region the frontier bounds
     ax.plot(gmv.volatility, gmv.expected_return, "D", color="C2", label="minimum variance")
     ax.legend(fontsize=8)
     print(f"minimum-variance portfolio: {gmv.volatility:.2%} volatility, below the safest asset's {vol.min():.0%}")
+    assert gmv.volatility < vol.min()
 
 
 
@@ -98,7 +99,7 @@ Random portfolios fill the region the frontier bounds
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-56
+.. GENERATED FROM PYTHON SOURCE LINES 51-57
 
 The composition along the long-only frontier
 --------------------------------------------
@@ -107,12 +108,15 @@ The weights move smoothly from mostly bonds to all emerging markets.
 Note that the minimum-variance portfolio holds some equity: its
 negative correlation with bonds lowers risk.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-62
+.. GENERATED FROM PYTHON SOURCE LINES 57-66
 
 .. code-block:: Python
 
 
     fr = efficient_frontier(mu, cov, 40, long_only=True)
+    # No random portfolio beats the frontier, which ends all in emerging markets.
+    assert np.all(np.sqrt(np.einsum("ij,jk,ik->i", W, cov, W)) >= np.interp(W @ mu, fr.returns, fr.volatilities) - 1e-6)
+    assert np.isclose(fr.weights[-1, 4], 1.0, atol=1e-4) and fr.weights[0, 0] > 0.8 and fr.weights[0, 2:4].sum() > 0.05
     ax = plot_weights(fr.weights, labels=names, x=fr.volatilities)
     ax.set_xlabel("volatility")
     plt.tight_layout()
@@ -132,7 +136,7 @@ negative correlation with bonds lowers risk.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.101 seconds)
+   **Total running time of the script:** (0 minutes 0.097 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_mean_variance_plot_01_markowitz_frontier.py:

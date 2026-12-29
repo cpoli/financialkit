@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/portfolio';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/portfolio.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -366,6 +395,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
         
       </div>
@@ -387,6 +427,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="integrators.html">financialkit.integrators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">financialkit.datasets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time_value.html">financialkit.time_value</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fixed_income.html">financialkit.fixed_income</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options.html">financialkit.options</a></li>
@@ -438,7 +479,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -470,9 +511,11 @@
 <code class="docutils literal notranslate"><span class="pre">scipy.optimize.minimize</span></code>; Merton’s analytic constants; Tobin’s
 tangency portfolio and two-fund separation; the Kelly criterion,
 Merton’s portfolio problem (wealth simulated through
-<a class="reference internal" href="integrators.html#financialkit.integrators.gbm_paths" title="financialkit.integrators.gbm_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.integrators.gbm_paths()</span></code></a>) and CPPI; Sharpe’s
-single-index model and Ledoit-Wolf shrinkage; Black-Litterman and
-Michaud resampling; Rockafellar-Uryasev CVaR optimization
+<a class="reference internal" href="integrators.html#financialkit.integrators.gbm_paths" title="financialkit.integrators.gbm_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.integrators.gbm_paths()</span></code></a>), CPPI and Gârleanu-Pedersen
+trading with transaction costs; Sharpe’s single-index model,
+Rosenberg’s fundamental factor model and Ledoit-Wolf shrinkage;
+Black-Litterman, Michaud resampling and Goldfarb-Iyengar robust
+portfolios; Rockafellar-Uryasev CVaR optimization
 (<code class="docutils literal notranslate"><span class="pre">scipy.optimize.linprog</span></code>), the most-diversified portfolio, risk
 parity and hierarchical risk parity (<code class="docutils literal notranslate"><span class="pre">scipy.cluster.hierarchy</span></code>); the
 Sharpe, Sortino and information ratios, Grinold’s fundamental law and
@@ -481,8 +524,10 @@ rolling out-of-sample tests against 1/N.</p>
 <p>Markowitz’s efficient frontier (closed form and long-only through
 <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html#scipy.optimize.minimize" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code></a>), Merton’s analytic constants, Tobin’s
 tangency portfolio and two-fund separation; Kelly’s criterion, Merton’s
-portfolio problem and CPPI; Sharpe’s single-index model and Ledoit-Wolf
-shrinkage; Black-Litterman and Michaud resampling; Rockafellar-Uryasev
+portfolio problem, CPPI and Garleanu-Pedersen trading with transaction
+costs; Sharpe’s single-index model, Rosenberg’s fundamental factor model
+and Ledoit-Wolf shrinkage; Black-Litterman, Michaud resampling and
+Goldfarb-Iyengar robust portfolios; Rockafellar-Uryasev
 CVaR optimization (<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html#scipy.optimize.linprog" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.linprog()</span></code></a>), the most-diversified
 portfolio, risk parity and hierarchical risk parity; and the Sharpe,
 Sortino and information ratios, Grinold’s fundamental law and rolling
@@ -511,7 +556,7 @@ weights are fractions of wealth.</p>
 <dd><p>Active return of each period, scaled to unit predicted IR.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray, shape (n_periods,)</p>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="time_value.html#financialkit.time_value.Schedule.n_periods" title="financialkit.time_value.Schedule.n_periods">n_periods</a>,)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -809,7 +854,7 @@ weights are fractions of wealth.</p>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="financialkit.portfolio.CovarianceResult.betas">
-<span class="sig-name descname"><span class="pre">betas</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#financialkit.portfolio.CovarianceResult.betas" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">betas</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><span class="pre">Optional</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#financialkit.portfolio.CovarianceResult.betas" title="Link to this definition">#</a></dt>
 <dd><p>Market betas (single-index model only).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -866,11 +911,220 @@ weights are fractions of wealth.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="financialkit.portfolio.CovarianceResult.target">
-<span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#financialkit.portfolio.CovarianceResult.target" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><span class="pre">Optional</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#financialkit.portfolio.CovarianceResult.target" title="Link to this definition">#</a></dt>
 <dd><p>Shrinkage target, or the single-index model’s structured part.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>, <a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">DynamicTradingPolicy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trade_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aim_loadings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markowitz_loadings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#DynamicTradingPolicy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Garleanu and Pedersen’s optimal trading rule under quadratic transaction costs.</p>
+<p>Trade a fixed fraction of the way from the current position to the
+aim portfolio, <span class="math notranslate nohighlight">\(x_t = (1 - \tau)x_{t-1} + \tau\,\mathrm{aim}_t\)</span>,
+where the aim <span class="math notranslate nohighlight">\(A f_t\)</span> is linear in the return predictors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trade_rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>aim_loadings</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>markowitz_loadings</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>gamma</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>lam</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>rho</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.aim">
+<span class="sig-name descname"><span class="pre">aim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#DynamicTradingPolicy.aim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.aim" title="Link to this definition">#</a></dt>
+<dd><p>Aim portfolio for predictors <code class="docutils literal notranslate"><span class="pre">f</span></code> of shape (k,) or (n, k).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.aim_loadings">
+<span class="sig-name descname"><span class="pre">aim_loadings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.aim_loadings" title="Link to this definition">#</a></dt>
+<dd><p><span class="math notranslate nohighlight">\(A = (\gamma\Sigma)^{-1} B (I + a\Phi/\gamma)^{-1}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>, <a class="reference internal" href="time_series.html#financialkit.time_series.TailIndexResult.k" title="financialkit.time_series.TailIndexResult.k">k</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.gamma">
+<span class="sig-name descname"><span class="pre">gamma</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.gamma" title="Link to this definition">#</a></dt>
+<dd><p>Risk aversion.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.lam">
+<span class="sig-name descname"><span class="pre">lam</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.lam" title="Link to this definition">#</a></dt>
+<dd><p>Transaction cost per unit of traded variance, <span class="math notranslate nohighlight">\(\Lambda = \lambda\Sigma\)</span>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.markowitz">
+<span class="sig-name descname"><span class="pre">markowitz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#DynamicTradingPolicy.markowitz"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.markowitz" title="Link to this definition">#</a></dt>
+<dd><p>Myopic Markowitz portfolio for predictors <code class="docutils literal notranslate"><span class="pre">f</span></code> of shape (k,) or (n, k).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.markowitz_loadings">
+<span class="sig-name descname"><span class="pre">markowitz_loadings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.markowitz_loadings" title="Link to this definition">#</a></dt>
+<dd><p><span class="math notranslate nohighlight">\((\gamma\Sigma)^{-1} B\)</span>, the myopic optimum without costs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>, <a class="reference internal" href="time_series.html#financialkit.time_series.TailIndexResult.k" title="financialkit.time_series.TailIndexResult.k">k</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.positions">
+<span class="sig-name descname"><span class="pre">positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#DynamicTradingPolicy.positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.positions" title="Link to this definition">#</a></dt>
+<dd><p>Positions, shape (n, d), from following the rule along predictors <code class="docutils literal notranslate"><span class="pre">f</span></code> of shape (n, k), starting from <code class="docutils literal notranslate"><span class="pre">x0</span></code> (flat by default).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.rho">
+<span class="sig-name descname"><span class="pre">rho</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.rho" title="Link to this definition">#</a></dt>
+<dd><p>Discount rate per period.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.DynamicTradingPolicy.trade_rate">
+<span class="sig-name descname"><span class="pre">trade_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.DynamicTradingPolicy.trade_rate" title="Link to this definition">#</a></dt>
+<dd><p>Fraction <span class="math notranslate nohighlight">\(\tau = a/\lambda\)</span> of the gap to the aim closed each period.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">FactorRiskResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor_returns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor_cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">specific_var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#FactorRiskResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Rosenberg’s fundamental factor risk model, <span class="math notranslate nohighlight">\(\Sigma = XFX' + \mathrm{diag}(s^2)\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cov</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>exposures</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>factor_returns</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>factor_cov</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>specific_var</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>residuals</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.condition_number">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">condition_number</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.condition_number" title="Link to this definition">#</a></dt>
+<dd><p>Ratio of the largest to the smallest eigenvalue of <code class="docutils literal notranslate"><span class="pre">cov</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.cov">
+<span class="sig-name descname"><span class="pre">cov</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.cov" title="Link to this definition">#</a></dt>
+<dd><p>The model covariance, built on the latest exposures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>, <a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.exposures">
+<span class="sig-name descname"><span class="pre">exposures</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.exposures" title="Link to this definition">#</a></dt>
+<dd><p>Exposures <span class="math notranslate nohighlight">\(X\)</span> of each asset to each factor, at the last period.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>, <a class="reference internal" href="time_series.html#financialkit.time_series.TailIndexResult.k" title="financialkit.time_series.TailIndexResult.k">k</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.factor_cov">
+<span class="sig-name descname"><span class="pre">factor_cov</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.factor_cov" title="Link to this definition">#</a></dt>
+<dd><p>Sample covariance <span class="math notranslate nohighlight">\(F\)</span> of the factor returns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="time_series.html#financialkit.time_series.TailIndexResult.k" title="financialkit.time_series.TailIndexResult.k">k</a>, <a class="reference internal" href="time_series.html#financialkit.time_series.TailIndexResult.k" title="financialkit.time_series.TailIndexResult.k">k</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.factor_returns">
+<span class="sig-name descname"><span class="pre">factor_returns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.factor_returns" title="Link to this definition">#</a></dt>
+<dd><p>Factor returns estimated by cross-sectional regression, one row per period.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (n, <a class="reference internal" href="time_series.html#financialkit.time_series.TailIndexResult.k" title="financialkit.time_series.TailIndexResult.k">k</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.n_params">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_params</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.n_params" title="Link to this definition">#</a></dt>
+<dd><p>Number of free parameters given the exposures, <span class="math notranslate nohighlight">\(k(k+1)/2 + d\)</span>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.residuals" title="Link to this definition">#</a></dt>
+<dd><p>Specific returns, what the factors leave unexplained.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (n, <a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.risk_decomposition">
+<span class="sig-name descname"><span class="pre">risk_decomposition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#FactorRiskResult.risk_decomposition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.risk_decomposition" title="Link to this definition">#</a></dt>
+<dd><p>Factor and specific variance of a portfolio, <span class="math notranslate nohighlight">\(w'XFX'w\)</span> and <span class="math notranslate nohighlight">\(\sum_i w_i^2 s_i^2\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.FactorRiskResult.specific_var">
+<span class="sig-name descname"><span class="pre">specific_var</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.FactorRiskResult.specific_var" title="Link to this definition">#</a></dt>
+<dd><p>Variance <span class="math notranslate nohighlight">\(s^2\)</span> of each asset’s specific (residual) return.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>,)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1284,6 +1538,77 @@ mean-volatility plane.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">RobustPortfolioResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">worst_case_return</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">worst_case_volatility</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_return</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_volatility</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">risk_aversion</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/core/base.html#RobustPortfolioResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Goldfarb and Iyengar’s robust mean-variance portfolio and its worst-case moments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>weights</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>worst_case_return</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>worst_case_volatility</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>nominal_return</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>nominal_volatility</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>risk_aversion</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.nominal_return">
+<span class="sig-name descname"><span class="pre">nominal_return</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.nominal_return" title="Link to this definition">#</a></dt>
+<dd><p>Expected return under the point estimates.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.nominal_volatility">
+<span class="sig-name descname"><span class="pre">nominal_volatility</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.nominal_volatility" title="Link to this definition">#</a></dt>
+<dd><p>Volatility under the point estimates.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.risk_aversion">
+<span class="sig-name descname"><span class="pre">risk_aversion</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.risk_aversion" title="Link to this definition">#</a></dt>
+<dd><p>Coefficient <span class="math notranslate nohighlight">\(\gamma\)</span> of the worst-case variance in the objective.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.weights">
+<span class="sig-name descname"><span class="pre">weights</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.weights" title="Link to this definition">#</a></dt>
+<dd><p>Optimal weights, summing to one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d">d</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.worst_case_return">
+<span class="sig-name descname"><span class="pre">worst_case_return</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.worst_case_return" title="Link to this definition">#</a></dt>
+<dd><p>Least expected return over the uncertainty set.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.worst_case_utility">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">worst_case_utility</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.worst_case_utility" title="Link to this definition">#</a></dt>
+<dd><p>worst-case return minus <span class="math notranslate nohighlight">\(\tfrac{\gamma}{2}\)</span> times worst-case variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The optimized objective</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.portfolio.RobustPortfolioResult.worst_case_volatility">
+<span class="sig-name descname"><span class="pre">worst_case_volatility</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#financialkit.portfolio.RobustPortfolioResult.worst_case_volatility" title="Link to this definition">#</a></dt>
+<dd><p>Largest volatility over the uncertainty set.</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="financialkit.portfolio.black_litterman">
 <span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">black_litterman</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">market_weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/systems/bayesian.html#black_litterman"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.black_litterman" title="Link to this definition">#</a></dt>
@@ -1295,7 +1620,7 @@ mean-volatility plane.</p>
 <li><p><strong>market_weights</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
 <li><p><strong>P</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Each row is a view portfolio (absolute or relative).</p></li>
 <li><p><strong>Q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Expected excess return of each view portfolio.</p></li>
-<li><p><strong>omega</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Covariance of the view errors. Defaults to He and Litterman’s
+<li><p><strong>omega</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>) – Covariance of the view errors. Defaults to He and Litterman’s
 <span class="math notranslate nohighlight">\(\mathrm{diag}(P\tau\Sigma P')\)</span>, which gives each view the
 same confidence as the prior.</p></li>
 <li><p><strong>tau</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Scale of the prior’s uncertainty.</p></li>
@@ -1395,7 +1720,7 @@ so wealth <span class="math notranslate nohighlight">\(F_t + C_t\)</span> never 
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>scenarios</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Equally likely joint return scenarios.</p></li>
 <li><p><strong>alpha</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Confidence level.</p></li>
-<li><p><strong>target_return</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Lower bound on the mean scenario return.</p></li>
+<li><p><strong>target_return</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Lower bound on the mean scenario return.</p></li>
 <li><p><strong>long_only</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Exclude short sales (otherwise weights lie in <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">2]</span></code>, keeping
 the program bounded).</p></li>
 </ul>
@@ -1483,7 +1808,7 @@ square root of the second lower partial moment, annualized by
 <li><p><strong>n_points</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of target returns, equally spaced.</p></li>
 <li><p><strong>long_only</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Exclude short sales; the frontier then ends at the asset with the
 highest expected return.</p></li>
-<li><p><strong>max_return</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Highest target. Defaults to <code class="docutils literal notranslate"><span class="pre">max(mu)</span></code> long-only and to
+<li><p><strong>max_return</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Highest target. Defaults to <code class="docutils literal notranslate"><span class="pre">max(mu)</span></code> long-only and to
 <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">*</span> <span class="pre">max(mu)</span></code> otherwise.</p></li>
 </ul>
 </dd>
@@ -1582,6 +1907,46 @@ long-only, a quadratic program.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.fundamental_factor_covariance">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">fundamental_factor_covariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">returns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/systems/covariance.html#fundamental_factor_covariance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.fundamental_factor_covariance" title="Link to this definition">#</a></dt>
+<dd><p>Rosenberg’s fundamental factor covariance, <span class="math notranslate nohighlight">\(XFX' + \mathrm{diag}(s^2)\)</span>.</p>
+<p>In each period the cross-section of returns is regressed on the
+known exposures, <span class="math notranslate nohighlight">\(r_t = X_t f_t + u_t\)</span>, by weighted least
+squares, which estimates that period’s factor returns <span class="math notranslate nohighlight">\(f_t\)</span>.
+<span class="math notranslate nohighlight">\(F\)</span> is the sample covariance of the <span class="math notranslate nohighlight">\(f_t\)</span>, and
+<span class="math notranslate nohighlight">\(s_i^2\)</span> the variance of asset <span class="math notranslate nohighlight">\(i\)</span>’s residuals over time.
+The forecast uses the latest exposures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>returns</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
+<li><p><strong>exposures</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Factor exposures, fixed or one matrix per period. Industry
+membership is a 0/1 column per industry; style exposures are
+usually standardized across assets.</p></li>
+<li><p><strong>weights</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>) – Regression weights, for instance the square root of market
+capitalisation as in Barra’s models. Equal by default.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.portfolio.FactorRiskResult" title="financialkit.portfolio.core.base.FactorRiskResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorRiskResult</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>FactorRiskResult</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Returns driven exactly by two factors have no specific risk.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="mi">50</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">fundamental_factor_covariance</span><span class="p">(</span><span class="n">f</span> <span class="o">@</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">factor_returns</span><span class="p">,</span> <span class="n">f</span><span class="p">)),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">specific_var</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+<span class="go">(True, True)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.portfolio.fundamental_law">
 <span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">fundamental_law</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">breadth</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/systems/performance.html#fundamental_law"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.fundamental_law" title="Link to this definition">#</a></dt>
 <dd><p>Grinold’s information ratio <span class="math notranslate nohighlight">\(IC\sqrt{BR}\)</span>.</p>
@@ -1603,6 +1968,52 @@ long-only, a quadratic program.</p>
 <p>A stock picker with IC 0.05 on 400 independent bets a year:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fundamental_law</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
 <span class="go">1.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.garleanu_pedersen">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">garleanu_pedersen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/systems/growth.html#garleanu_pedersen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.garleanu_pedersen" title="Link to this definition">#</a></dt>
+<dd><p>Garleanu and Pedersen’s optimal trading policy with predictable returns and transaction costs.</p>
+<p>Excess returns are predicted by factors that mean-revert,
+<span class="math notranslate nohighlight">\(r_{t+1} = Bf_t + u_{t+1}\)</span> with <span class="math notranslate nohighlight">\(\mathrm{Var}(u) = \Sigma\)</span>
+and <span class="math notranslate nohighlight">\(\Delta f_{t+1} = -\Phi f_t + \varepsilon_{t+1}\)</span>, and trading
+<span class="math notranslate nohighlight">\(\Delta x_t\)</span> costs <span class="math notranslate nohighlight">\(\tfrac12\Delta x_t'\Lambda\Delta x_t\)</span> with
+<span class="math notranslate nohighlight">\(\Lambda = \lambda\Sigma\)</span>. Maximizing the discounted sum of
+mean-variance utility net of costs gives (Garleanu and Pedersen 2013,
+Propositions 2 and 4)</p>
+<div class="math notranslate nohighlight">
+\[x_t = \left(1 - \frac{a}{\lambda}\right)x_{t-1} + \frac{a}{\lambda}\,
+(\gamma\Sigma)^{-1}B\left(I + \frac{a}{\gamma}\Phi\right)^{-1}f_t,
+\qquad a = \frac{-(\gamma\bar\rho + \lambda\rho)
++ \sqrt{(\gamma\bar\rho + \lambda\rho)^2 + 4\gamma\lambda\bar\rho^2}}{2\bar\rho},\]</div>
+<p>with <span class="math notranslate nohighlight">\(\bar\rho = 1 - \rho\)</span>: trade partially towards an aim
+portfolio that discounts each signal by its speed of decay.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>B</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Loadings of next period’s excess returns on the predictors.</p></li>
+<li><p><strong>cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Covariance <span class="math notranslate nohighlight">\(\Sigma\)</span> of the return innovations.</p></li>
+<li><p><strong>Phi</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Mean-reversion speeds of the predictors per period (a vector is a
+diagonal matrix); a half-life of <span class="math notranslate nohighlight">\(h\)</span> periods is
+<span class="math notranslate nohighlight">\(\phi = 1 - 2^{-1/h}\)</span>.</p></li>
+<li><p><strong>gamma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Risk aversion.</p></li>
+<li><p><strong>lam</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Transaction cost per unit of traded variance.</p></li>
+<li><p><strong>rho</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Discount rate per period, in <span class="math notranslate nohighlight">\([0, 1)\)</span>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.portfolio.DynamicTradingPolicy" title="financialkit.portfolio.core.base.DynamicTradingPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicTradingPolicy</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>DynamicTradingPolicy</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">garleanu_pedersen</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">lam</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">trade_rate</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">aim_loadings</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">(0.5, array([[0.6667]]))</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1702,7 +2113,7 @@ half’s inverse-variance portfolio.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
-<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1819,7 +2230,7 @@ is held in cash (or borrowed, if negative).</p>
 <li><p><strong>n_bets</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
 <li><p><strong>n_paths</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
 <li><p><strong>w0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Initial wealth.</p></li>
-<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1974,7 +2385,7 @@ of wealth per year; it must be positive for the problem to be well posed.</p>
 <li><p><strong>n_paths</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
 <li><p><strong>consumption</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Fraction of wealth consumed per year.</p></li>
 <li><p><strong>w0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>)</p></li>
-<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1999,7 +2410,7 @@ of wealth per year; it must be positive for the problem to be well posed.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
-<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Expected returns, used only to report the portfolio’s mean.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>) – Expected returns, used only to report the portfolio’s mean.</p></li>
 <li><p><strong>long_only</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Exclude short sales.</p></li>
 </ul>
 </dd>
@@ -2031,7 +2442,7 @@ unconstrained answer is <span class="math notranslate nohighlight">\(w \propto \
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
-<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Used only to report the mean.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>) – Used only to report the mean.</p></li>
 <li><p><strong>long_only</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>)</p></li>
 </ul>
 </dd>
@@ -2080,6 +2491,80 @@ unconstrained answer is <span class="math notranslate nohighlight">\(w \propto \
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.plot_cppi">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">plot_cppi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/visualizers/plots.html#plot_cppi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.plot_cppi" title="Link to this definition">#</a></dt>
+<dd><p>CPPI wealth paths against the floor, gap-risk breaches highlighted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.portfolio.CPPIResult" title="financialkit.portfolio.core.base.CPPIResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">CPPIResult</span></code></a></span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>n_paths</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of paths drawn.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.plot_frontier">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">plot_frontier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frontier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/visualizers/plots.html#plot_frontier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.plot_frontier" title="Link to this definition">#</a></dt>
+<dd><p>The frontier in the volatility-mean plane, with the assets and, optionally, the capital market line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frontier</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.portfolio.FrontierResult" title="financialkit.portfolio.core.base.FrontierResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrontierResult</span></code></a></span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – Axes to draw on; a new figure is created if omitted.</p></li>
+<li><p><strong>labels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]]</span>) – Asset names to annotate.</p></li>
+<li><p><strong>rf</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Riskless rate: draws the line from it tangent to the frontier.</p></li>
+<li><p><strong>**kwargs</strong> – Passed to the frontier’s <code class="docutils literal notranslate"><span class="pre">ax.plot</span></code> call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.plot_out_of_sample">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">plot_out_of_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/visualizers/plots.html#plot_out_of_sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.plot_out_of_sample" title="Link to this definition">#</a></dt>
+<dd><p>Cumulative wealth of several rolling-window strategies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference internal" href="#financialkit.portfolio.OutOfSampleResult" title="financialkit.portfolio.core.base.OutOfSampleResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">OutOfSampleResult</span></code></a>]</span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.plot_weights">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">plot_weights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/visualizers/plots.html#plot_weights"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.plot_weights" title="Link to this definition">#</a></dt>
+<dd><p>Bar chart of one portfolio, or a stacked area chart of a family of portfolios.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>weights</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d"><em>d</em></a><em>,</em><em>) or </em><em>(</em><em>n</em><em>, </em><a class="reference internal" href="market_microstructure.html#financialkit.market_microstructure.BertsimasLoResult.d" title="financialkit.market_microstructure.BertsimasLoResult.d"><em>d</em></a><em>)</em>)</p></li>
+<li><p><strong>labels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]]</span>)</p></li>
+<li><p><strong>x</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – Horizontal coordinate of each portfolio in the 2-D case (e.g. its volatility).</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.portfolio.portfolio_moments">
 <span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">portfolio_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cov</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/utils/optimize.html#portfolio_moments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.portfolio_moments" title="Link to this definition">#</a></dt>
 <dd><p>Expected return and volatility of a portfolio.</p>
@@ -2087,7 +2572,7 @@ unconstrained answer is <span class="math notranslate nohighlight">\(w \propto \
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>weights</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
-<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Expected returns; the mean is <code class="docutils literal notranslate"><span class="pre">nan</span></code> without them.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>) – Expected returns; the mean is <code class="docutils literal notranslate"><span class="pre">nan</span></code> without them.</p></li>
 <li><p><strong>cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
 </ul>
 </dd>
@@ -2124,7 +2609,7 @@ estimates are as reliable as.</p></li>
 <li><p><strong>n_resamples</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
 <li><p><strong>n_points</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
 <li><p><strong>long_only</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>)</p></li>
-<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -2150,8 +2635,8 @@ problem at rounding level), then normalizes <span class="math notranslate nohigh
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>)</p></li>
-<li><p><strong>budgets</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Positive risk budgets; equal by default.</p></li>
-<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>budgets</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>) – Positive risk budgets; equal by default.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a>]</span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -2166,6 +2651,53 @@ problem at rounding level), then normalizes <span class="math notranslate nohigh
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.018</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.018</span><span class="p">,</span> <span class="mf">0.09</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">risk_parity</span><span class="p">(</span><span class="n">cov</span><span class="p">)</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">array([0.6, 0.4])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.portfolio.robust_portfolio">
+<span class="sig-prename descclassname"><span class="pre">financialkit.portfolio.</span></span><span class="sig-name descname"><span class="pre">robust_portfolio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor_cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">specific_var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">risk_aversion</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_halfwidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loading_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">long_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/portfolio/systems/bayesian.html#robust_portfolio"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.portfolio.robust_portfolio" title="Link to this definition">#</a></dt>
+<dd><p>Goldfarb and Iyengar’s robust mean-variance portfolio under a factor model.</p>
+<p>Maximizes the worst-case mean-variance utility over the uncertainty
+set of the module docstring,</p>
+<div class="math notranslate nohighlight">
+\[\max_{\mathbf 1'w = 1}\; w'\hat\mu - \gamma_\mu'|w|
+- \frac{\gamma}{2}\left[\left(\|F^{1/2}\hat B'w\| + \rho'|w|\right)^2
++ w'\bar D w\right],\]</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">specific_var</span></code> is the upper bound <span class="math notranslate nohighlight">\(\bar D\)</span> of the
+specific variances. Goldfarb and Iyengar solve it as a second-order
+cone program; here <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html#scipy.optimize.minimize" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code></a> (SLSQP) solves it
+with <span class="math notranslate nohighlight">\(w\)</span> split into long and short parts, so that <span class="math notranslate nohighlight">\(|w|\)</span>
+is smooth. With no uncertainty it is ordinary mean-variance
+optimization with a budget constraint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Point estimate <span class="math notranslate nohighlight">\(\hat\mu\)</span> of expected returns.</p></li>
+<li><p><strong>exposures</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Point estimate <span class="math notranslate nohighlight">\(\hat B\)</span> of the factor loadings.</p></li>
+<li><p><strong>factor_cov</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Factor covariance <span class="math notranslate nohighlight">\(F\)</span>, taken as known.</p></li>
+<li><p><strong>specific_var</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Upper bound of each asset’s specific variance.</p></li>
+<li><p><strong>risk_aversion</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Coefficient <span class="math notranslate nohighlight">\(\gamma &gt; 0\)</span>.</p></li>
+<li><p><strong>mu_halfwidth</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Half-width <span class="math notranslate nohighlight">\(\gamma_{\mu,i}\)</span> of each mean’s confidence interval.</p></li>
+<li><p><strong>loading_radius</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Radius <span class="math notranslate nohighlight">\(\rho_i\)</span> of each asset’s loading uncertainty, in the
+<span class="math notranslate nohighlight">\(F\)</span>-norm, so that it is measured in units of volatility.</p></li>
+<li><p><strong>long_only</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.portfolio.RobustPortfolioResult" title="financialkit.portfolio.core.base.RobustPortfolioResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustPortfolioResult</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>RobustPortfolioResult</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Two uncorrelated assets with the same estimated mean and risk, one
+estimated less precisely: the robust investor tilts away from it.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">robust_portfolio</span><span class="p">([</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">],</span> <span class="p">[[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">],</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">mu_halfwidth</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">worst_case_return</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">(array([0.625, 0.375]), 0.0725)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2268,7 +2800,7 @@ approximates to first order in <span class="math notranslate nohighlight">\(IC\)
 <li><p><strong>ic</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Information coefficient in <code class="docutils literal notranslate"><span class="pre">(-1,</span> <span class="pre">1)</span></code>.</p></li>
 <li><p><strong>breadth</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Independent bets per period.</p></li>
 <li><p><strong>n_periods</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
-<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -2444,7 +2976,7 @@ the riskless rate earned on the cash.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -2505,6 +3037,30 @@ the riskless rate earned on the cash.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.CovarianceResult.target"><code class="docutils literal notranslate"><span class="pre">CovarianceResult.target</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.aim"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.aim()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.aim_loadings"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.aim_loadings</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.gamma"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.gamma</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.lam"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.lam</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.markowitz"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.markowitz()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.markowitz_loadings"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.markowitz_loadings</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.positions"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.positions()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.rho"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.rho</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.DynamicTradingPolicy.trade_rate"><code class="docutils literal notranslate"><span class="pre">DynamicTradingPolicy.trade_rate</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.condition_number"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.condition_number</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.cov"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.cov</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.exposures"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.exposures</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.factor_cov"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.factor_cov</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.factor_returns"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.factor_returns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.n_params"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.n_params</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.residuals"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.residuals</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.risk_decomposition"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.risk_decomposition()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FactorRiskResult.specific_var"><code class="docutils literal notranslate"><span class="pre">FactorRiskResult.specific_var</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FrontierConstants"><code class="docutils literal notranslate"><span class="pre">FrontierConstants</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FrontierConstants.A"><code class="docutils literal notranslate"><span class="pre">FrontierConstants.A</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.FrontierConstants.B"><code class="docutils literal notranslate"><span class="pre">FrontierConstants.B</span></code></a></li>
@@ -2558,6 +3114,16 @@ the riskless rate earned on the cash.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.ResampledFrontierResult.weights"><code class="docutils literal notranslate"><span class="pre">ResampledFrontierResult.weights</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.nominal_return"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.nominal_return</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.nominal_volatility"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.nominal_volatility</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.risk_aversion"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.risk_aversion</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.weights"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.weights</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.worst_case_return"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.worst_case_return</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.worst_case_utility"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.worst_case_utility</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.RobustPortfolioResult.worst_case_volatility"><code class="docutils literal notranslate"><span class="pre">RobustPortfolioResult.worst_case_volatility</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.black_litterman"><code class="docutils literal notranslate"><span class="pre">black_litterman()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.cppi"><code class="docutils literal notranslate"><span class="pre">cppi()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.cppi_continuous"><code class="docutils literal notranslate"><span class="pre">cppi_continuous()</span></code></a></li>
@@ -2568,7 +3134,9 @@ the riskless rate earned on the cash.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.efficient_portfolio"><code class="docutils literal notranslate"><span class="pre">efficient_portfolio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.equal_weight"><code class="docutils literal notranslate"><span class="pre">equal_weight()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.frontier_constants"><code class="docutils literal notranslate"><span class="pre">frontier_constants()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.fundamental_factor_covariance"><code class="docutils literal notranslate"><span class="pre">fundamental_factor_covariance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.fundamental_law"><code class="docutils literal notranslate"><span class="pre">fundamental_law()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.garleanu_pedersen"><code class="docutils literal notranslate"><span class="pre">garleanu_pedersen()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.hierarchical_risk_parity"><code class="docutils literal notranslate"><span class="pre">hierarchical_risk_parity()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.implied_equilibrium_returns"><code class="docutils literal notranslate"><span class="pre">implied_equilibrium_returns()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.information_ratio"><code class="docutils literal notranslate"><span class="pre">information_ratio()</span></code></a></li>
@@ -2585,9 +3153,14 @@ the riskless rate earned on the cash.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.min_variance_portfolio"><code class="docutils literal notranslate"><span class="pre">min_variance_portfolio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.most_diversified_portfolio"><code class="docutils literal notranslate"><span class="pre">most_diversified_portfolio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.out_of_sample_returns"><code class="docutils literal notranslate"><span class="pre">out_of_sample_returns()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.plot_cppi"><code class="docutils literal notranslate"><span class="pre">plot_cppi()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.plot_frontier"><code class="docutils literal notranslate"><span class="pre">plot_frontier()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.plot_out_of_sample"><code class="docutils literal notranslate"><span class="pre">plot_out_of_sample()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.plot_weights"><code class="docutils literal notranslate"><span class="pre">plot_weights()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.portfolio_moments"><code class="docutils literal notranslate"><span class="pre">portfolio_moments()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.resampled_frontier"><code class="docutils literal notranslate"><span class="pre">resampled_frontier()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.risk_parity"><code class="docutils literal notranslate"><span class="pre">risk_parity()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.robust_portfolio"><code class="docutils literal notranslate"><span class="pre">robust_portfolio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.sample_covariance"><code class="docutils literal notranslate"><span class="pre">sample_covariance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.sharpe_ratio"><code class="docutils literal notranslate"><span class="pre">sharpe_ratio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.portfolio.sharpe_ratio_se"><code class="docutils literal notranslate"><span class="pre">sharpe_ratio_se()</span></code></a></li>
@@ -2620,9 +3193,9 @@ the riskless rate earned on the cash.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2642,7 +3215,7 @@ the riskless rate earned on the cash.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -2655,7 +3228,7 @@ the riskless rate earned on the cash.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

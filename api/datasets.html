@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="financialkit.datasets" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/financialkit/api/datasets.html" />
+<meta property="og:site_name" content="financialkit" />
+<meta property="og:description" content="Small real datasets bundled with the package and loaded as numpy arrays: Robert Shiller’s monthly S&amp;P composite data since 1871, Kenneth French’s daily market and monthly factor returns and his..." />
+<meta property="og:image" content="https://cpoli.github.io/financialkit/_static/images/financialkit_logo.png" />
+<meta property="og:image:alt" content="financialkit" />
+<meta name="description" content="Small real datasets bundled with the package and loaded as numpy arrays: Robert Shiller’s monthly S&amp;P composite data since 1871, Kenneth French’s daily market and monthly factor returns and his..." />
+
+    <title>financialkit.datasets &#8212; financialkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/datasets';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/api/datasets.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="financialkit.time_value" href="time_value.html" />
+    <link rel="prev" title="financialkit.integrators" href="integrators.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/financialkit_logo_transparent.png" class="logo__image only-light" alt="financialkit logo"/>
+    <img src="../_static/financialkit_logo_transparent.png" class="logo__image only-dark pst-js-only" alt="financialkit logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integrators.html">financialkit.integrators</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">financialkit.datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_value.html">financialkit.time_value</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fixed_income.html">financialkit.fixed_income</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">financialkit.options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exotic_options.html">financialkit.exotic_options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_volatility.html">financialkit.stochastic_volatility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interest_rate_models.html">financialkit.interest_rate_models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credit.html">financialkit.credit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="monte_carlo.html">financialkit.monte_carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pde_methods.html">financialkit.pde_methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asset_pricing.html">financialkit.asset_pricing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="portfolio.html">financialkit.portfolio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">financialkit.risk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series.html">financialkit.time_series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="market_microstructure.html">financialkit.market_microstructure</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">financialkit.datasets</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="financialkit-datasets">
+<h1>financialkit.datasets<a class="headerlink" href="#financialkit-datasets" title="Link to this heading">#</a></h1>
+<p>Small real datasets bundled with the package and loaded as numpy arrays:
+Robert Shiller’s monthly S&amp;P composite data since 1871, Kenneth French’s
+daily market and monthly factor returns and his 25 size by
+book-to-market portfolios, and month-end Treasury yields from FRED. The
+empirical gallery examples (fat tails, the Hill estimator, GARCH,
+Shiller’s excess volatility, the equity premium puzzle, Fama-French and
+yield-curve PCA) run on them. Nothing is downloaded at run time;
+<code class="docutils literal notranslate"><span class="pre">financialkit/datasets/README.md</span></code> lists each file’s source and terms.</p>
+<p id="module-financialkit.datasets">Small real datasets bundled with financialkit, loaded as numpy arrays.</p>
+<p>The empirical lessons (fat tails, GARCH, excess volatility, the equity
+premium, Fama-French, yield-curve PCA) are circular on data drawn from
+the model being shown, so they run on these instead. Every loader reads a
+CSV shipped in the package (nothing touches the network) and returns a
+frozen dataclass of arrays, with dates as <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.datetime64" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.datetime64</span></code></a> and
+returns and yields as decimals (0.01 is 1%), not percent.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#financialkit.datasets.load_shiller" title="financialkit.datasets.load_shiller"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_shiller()</span></code></a> – Robert Shiller’s monthly S&amp;P composite price,
+dividends, earnings, CPI and long rate since 1871.</p></li>
+<li><p><a class="reference internal" href="#financialkit.datasets.load_market_daily" title="financialkit.datasets.load_market_daily"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_market_daily()</span></code></a> – the CRSP value-weighted market’s daily
+excess return and the T-bill rate since 1926, from Kenneth French’s
+data library.</p></li>
+<li><p><a class="reference internal" href="#financialkit.datasets.load_fama_french_factors" title="financialkit.datasets.load_fama_french_factors"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_fama_french_factors()</span></code></a> – French’s monthly factors: market,
+SMB, HML (since 1926), RMW and CMA (since 1963), momentum (since 1927)
+and the risk-free rate.</p></li>
+<li><p><a class="reference internal" href="#financialkit.datasets.load_fama_french_25" title="financialkit.datasets.load_fama_french_25"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_fama_french_25()</span></code></a> – French’s 25 value-weighted size by
+book-to-market portfolios, monthly since July 1963.</p></li>
+<li><p><a class="reference internal" href="#financialkit.datasets.load_treasury_yields" title="financialkit.datasets.load_treasury_yields"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_treasury_yields()</span></code></a> – month-end constant-maturity Treasury
+yields from 3 months to 10 years (FRED, H.15), since September 1981.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/fetch_datasets.py</span></code> writes the CSVs. The author runs it by hand
+and commits the output; <code class="docutils literal notranslate"><span class="pre">financialkit/datasets/README.md</span></code> gives each
+file’s source, terms and retrieval date. Cite the original sources, not
+financialkit, when you use the numbers.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">FactorData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mkt_rf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hml</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">risk_free</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#FactorData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.FactorData" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>French’s monthly factor returns; a factor is <code class="docutils literal notranslate"><span class="pre">nan</span></code> before it starts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>mkt_rf</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>smb</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>hml</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>rmw</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>cma</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>mom</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>risk_free</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.cma">
+<span class="sig-name descname"><span class="pre">cma</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.cma" title="Link to this definition">#</a></dt>
+<dd><p>Conservative minus aggressive investment, from July 1963.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.dates">
+<span class="sig-name descname"><span class="pre">dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.dates" title="Link to this definition">#</a></dt>
+<dd><p>Month, July 1926 onwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="monte_carlo.html#financialkit.monte_carlo.MLMCResult.M" title="financialkit.monte_carlo.MLMCResult.M">M</a>], shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.hml">
+<span class="sig-name descname"><span class="pre">hml</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.hml" title="Link to this definition">#</a></dt>
+<dd><p>High minus low book-to-market.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.mkt_rf">
+<span class="sig-name descname"><span class="pre">mkt_rf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.mkt_rf" title="Link to this definition">#</a></dt>
+<dd><p>Market excess return.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.mom">
+<span class="sig-name descname"><span class="pre">mom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.mom" title="Link to this definition">#</a></dt>
+<dd><p>Momentum (winners minus losers), from January 1927.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.risk_free">
+<span class="sig-name descname"><span class="pre">risk_free</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.risk_free" title="Link to this definition">#</a></dt>
+<dd><p>One-month T-bill return.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.rmw">
+<span class="sig-name descname"><span class="pre">rmw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.rmw" title="Link to this definition">#</a></dt>
+<dd><p>Robust minus weak profitability, from July 1963.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.smb">
+<span class="sig-name descname"><span class="pre">smb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.FactorData.smb" title="Link to this definition">#</a></dt>
+<dd><p>Small minus big (from the three-factor file).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.datasets.FactorData.window">
+<span class="sig-name descname"><span class="pre">window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#FactorData.window"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.FactorData.window" title="Link to this definition">#</a></dt>
+<dd><p>The months from <code class="docutils literal notranslate"><span class="pre">start</span></code> to <code class="docutils literal notranslate"><span class="pre">end</span></code> inclusive, given as <code class="docutils literal notranslate"><span class="pre">&quot;YYYY-MM&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.FactorData" title="financialkit.datasets.loaders.FactorData"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorData</span></code></a></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.datasets.MarketReturns">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">MarketReturns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excess</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">risk_free</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#MarketReturns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.MarketReturns" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Daily returns of the CRSP value-weighted market portfolio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>excess</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>risk_free</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.MarketReturns.dates">
+<span class="sig-name descname"><span class="pre">dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.MarketReturns.dates" title="Link to this definition">#</a></dt>
+<dd><p>Trading day, 1 July 1926 onwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="portfolio.html#financialkit.portfolio.FrontierConstants.D" title="financialkit.portfolio.FrontierConstants.D">D</a>], shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.MarketReturns.excess">
+<span class="sig-name descname"><span class="pre">excess</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.MarketReturns.excess" title="Link to this definition">#</a></dt>
+<dd><p>Market return minus the T-bill return, <code class="docutils literal notranslate"><span class="pre">Mkt-RF</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.datasets.MarketReturns.returns">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">returns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.MarketReturns.returns" title="Link to this definition">#</a></dt>
+<dd><p>Total market return, <code class="docutils literal notranslate"><span class="pre">excess</span> <span class="pre">+</span> <span class="pre">risk_free</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.MarketReturns.risk_free">
+<span class="sig-name descname"><span class="pre">risk_free</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.MarketReturns.risk_free" title="Link to this definition">#</a></dt>
+<dd><p>Daily T-bill return (published to 0.01%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.datasets.PortfolioReturns">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">PortfolioReturns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">returns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#PortfolioReturns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.PortfolioReturns" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>French’s 25 value-weighted portfolios sorted on size and book-to-market.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>returns</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>names</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>...</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.PortfolioReturns.dates">
+<span class="sig-name descname"><span class="pre">dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.PortfolioReturns.dates" title="Link to this definition">#</a></dt>
+<dd><p>Month, July 1963 onwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="monte_carlo.html#financialkit.monte_carlo.MLMCResult.M" title="financialkit.monte_carlo.MLMCResult.M">M</a>], shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.PortfolioReturns.names">
+<span class="sig-name descname"><span class="pre">names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#financialkit.datasets.PortfolioReturns.names" title="Link to this definition">#</a></dt>
+<dd><p>Column names <code class="docutils literal notranslate"><span class="pre">&quot;me1_bm1&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;me5_bm5&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.PortfolioReturns.returns">
+<span class="sig-name descname"><span class="pre">returns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.PortfolioReturns.returns" title="Link to this definition">#</a></dt>
+<dd><p>Monthly returns; column <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">*</span> <span class="pre">(i</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">+</span> <span class="pre">(j</span> <span class="pre">-</span> <span class="pre">1)</span></code> is size quintile <code class="docutils literal notranslate"><span class="pre">i</span></code> and book-to-market quintile <code class="docutils literal notranslate"><span class="pre">j</span></code> (1 lowest).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>, 25)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.datasets.PortfolioReturns.window">
+<span class="sig-name descname"><span class="pre">window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#PortfolioReturns.window"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.PortfolioReturns.window" title="Link to this definition">#</a></dt>
+<dd><p>The months from <code class="docutils literal notranslate"><span class="pre">start</span></code> to <code class="docutils literal notranslate"><span class="pre">end</span></code> inclusive, given as <code class="docutils literal notranslate"><span class="pre">&quot;YYYY-MM&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.PortfolioReturns" title="financialkit.datasets.loaders.PortfolioReturns"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortfolioReturns</span></code></a></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">ShillerData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dividend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">earnings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cpi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">long_rate</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#ShillerData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.ShillerData" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Shiller’s monthly U.S. stock-market series (S&amp;P composite, nominal).</p>
+<p>Prices are monthly averages of daily closes; dividends and earnings are
+at annual rates, interpolated from quarterly figures; the most recent
+months have a price but no dividend or earnings yet (<code class="docutils literal notranslate"><span class="pre">nan</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>price</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>dividend</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>earnings</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>cpi</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>long_rate</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.annual">
+<span class="sig-name descname"><span class="pre">annual</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#ShillerData.annual"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.ShillerData.annual" title="Link to this definition">#</a></dt>
+<dd><p>One observation a year, taken in the given calendar month (January by default).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.ShillerData" title="financialkit.datasets.loaders.ShillerData"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShillerData</span></code></a></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>month</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.cpi">
+<span class="sig-name descname"><span class="pre">cpi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.cpi" title="Link to this definition">#</a></dt>
+<dd><p>Consumer price index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.dates">
+<span class="sig-name descname"><span class="pre">dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.dates" title="Link to this definition">#</a></dt>
+<dd><p>Month, January 1871 onwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="monte_carlo.html#financialkit.monte_carlo.MLMCResult.M" title="financialkit.monte_carlo.MLMCResult.M">M</a>], shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.dividend">
+<span class="sig-name descname"><span class="pre">dividend</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.dividend" title="Link to this definition">#</a></dt>
+<dd><p>Dividends per index unit, at an annual rate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.earnings">
+<span class="sig-name descname"><span class="pre">earnings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.earnings" title="Link to this definition">#</a></dt>
+<dd><p>Earnings per index unit, at an annual rate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.long_rate">
+<span class="sig-name descname"><span class="pre">long_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.long_rate" title="Link to this definition">#</a></dt>
+<dd><p>Ten-year Treasury yield (GS10, earlier a long government bond rate), as a decimal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.price">
+<span class="sig-name descname"><span class="pre">price</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.price" title="Link to this definition">#</a></dt>
+<dd><p>S&amp;P composite index level.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.real_dividend">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real_dividend</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.real_dividend" title="Link to this definition">#</a></dt>
+<dd><p>Dividend in dollars of the last month’s CPI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.datasets.ShillerData.real_price">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real_price</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.ShillerData.real_price" title="Link to this definition">#</a></dt>
+<dd><p>Price in dollars of the last month’s CPI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="financialkit.datasets.YieldCurveData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">YieldCurveData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tenors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yields</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#YieldCurveData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.YieldCurveData" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Month-end constant-maturity Treasury yields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>tenors</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>yields</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.YieldCurveData.dates">
+<span class="sig-name descname"><span class="pre">dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.YieldCurveData.dates" title="Link to this definition">#</a></dt>
+<dd><p>Month, September 1981 onwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="monte_carlo.html#financialkit.monte_carlo.MLMCResult.M" title="financialkit.monte_carlo.MLMCResult.M">M</a>], shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.YieldCurveData.tenors">
+<span class="sig-name descname"><span class="pre">tenors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.YieldCurveData.tenors" title="Link to this definition">#</a></dt>
+<dd><p>Maturities in years, 0.25 to 10.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (8,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.datasets.YieldCurveData.yields">
+<span class="sig-name descname"><span class="pre">yields</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.datasets.YieldCurveData.yields" title="Link to this definition">#</a></dt>
+<dd><p>Bond-equivalent yields as decimals, on the last business day of each month.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (<a class="reference internal" href="exotic_options.html#financialkit.exotic_options.VarianceSwapResult.T" title="financialkit.exotic_options.VarianceSwapResult.T">T</a>, 8)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.datasets.load_fama_french_25">
+<span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">load_fama_french_25</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#load_fama_french_25"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.load_fama_french_25" title="Link to this definition">#</a></dt>
+<dd><p>French’s 25 value-weighted size by book-to-market portfolios, monthly from July 1963.</p>
+<p>Source: Kenneth R. French, Data Library, <em>25 Portfolios Formed on Size
+and Book-to-Market (5 x 5)</em>, the test assets of Fama and French (1993).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.PortfolioReturns" title="financialkit.datasets.loaders.PortfolioReturns"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortfolioReturns</span></code></a></span></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>PortfolioReturns</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">load_fama_french_25</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">(25, 'me1_bm1', 'me5_bm5')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.datasets.load_fama_french_factors">
+<span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">load_fama_french_factors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#load_fama_french_factors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.load_fama_french_factors" title="Link to this definition">#</a></dt>
+<dd><p>French’s monthly market, size, value, profitability, investment and momentum factors.</p>
+<p>Source: Kenneth R. French, Data Library (<em>Fama/French 3 Factors</em>,
+<em>Fama/French 5 Factors (2x3)</em> and <em>Momentum Factor</em>), built from CRSP and
+Compustat; see Fama and French (1993), Carhart (1997), “On Persistence
+in Mutual Fund Performance”, <em>Journal of Finance</em> 52(1), 57-82, and
+Fama and French (2015), “A Five-Factor Asset Pricing Model”, <em>Journal
+of Financial Economics</em> 116(1), 1-22.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.FactorData" title="financialkit.datasets.loaders.FactorData"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorData</span></code></a></span></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>FactorData</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">load_fama_french_factors</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">rmw</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span> <span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">rmw</span><span class="p">)][</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">('1926-07', True, '1963-07')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.datasets.load_market_daily">
+<span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">load_market_daily</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#load_market_daily"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.load_market_daily" title="Link to this definition">#</a></dt>
+<dd><p>Daily CRSP value-weighted market excess returns and T-bill returns, July 1926 onwards.</p>
+<p>Source: Kenneth R. French, Data Library, <em>Fama/French 3 Factors
+[Daily]</em>, built from CRSP; see Fama and French (1993), “Common Risk
+Factors in the Returns on Stocks and Bonds”, <em>Journal of Financial
+Economics</em> 33(1), 3-56.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.MarketReturns" title="financialkit.datasets.loaders.MarketReturns"><code class="xref py py-class docutils literal notranslate"><span class="pre">MarketReturns</span></code></a></span></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>MarketReturns</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">load_market_daily</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">excess</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">('1926-07-01', 0.0009)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.datasets.load_shiller">
+<span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">load_shiller</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#load_shiller"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.load_shiller" title="Link to this definition">#</a></dt>
+<dd><p>Shiller’s monthly S&amp;P composite data, January 1871 onwards.</p>
+<p>Source: Robert J. Shiller, <em>U.S. Stock Markets 1871-Present and CAPE
+Ratio</em> (<code class="docutils literal notranslate"><span class="pre">ie_data.xls</span></code>, shillerdata.com), as used in Shiller (1981),
+“Do Stock Prices Move Too Much to be Justified by Subsequent Changes in
+Dividends?”, <em>American Economic Review</em> 71(3), 421-436, and in
+<em>Irrational Exuberance</em> (2000).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.ShillerData" title="financialkit.datasets.loaders.ShillerData"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShillerData</span></code></a></span></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ShillerData</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">load_shiller</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">price</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">('1871-01', 4.44)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.datasets.load_treasury_yields">
+<span class="sig-prename descclassname"><span class="pre">financialkit.datasets.</span></span><span class="sig-name descname"><span class="pre">load_treasury_yields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/datasets/loaders.html#load_treasury_yields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.datasets.load_treasury_yields" title="Link to this definition">#</a></dt>
+<dd><p>Month-end constant-maturity Treasury yields, 3 months to 10 years, from September 1981.</p>
+<p>Source: Board of Governors of the Federal Reserve System, H.15
+Selected Interest Rates, series <code class="docutils literal notranslate"><span class="pre">DGS3MO</span></code> to <code class="docutils literal notranslate"><span class="pre">DGS10</span></code>, via FRED
+(Federal Reserve Bank of St. Louis). The value for each month is the
+last business day on which every maturity was quoted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.datasets.YieldCurveData" title="financialkit.datasets.loaders.YieldCurveData"><code class="xref py py-class docutils literal notranslate"><span class="pre">YieldCurveData</span></code></a></span></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>YieldCurveData</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">load_treasury_yields</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span><span class="o">.</span><span class="n">tenors</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 7.0, 10.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="integrators.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">financialkit.integrators</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="time_value.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">financialkit.time_value</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData"><code class="docutils literal notranslate"><span class="pre">FactorData</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.cma"><code class="docutils literal notranslate"><span class="pre">FactorData.cma</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.dates"><code class="docutils literal notranslate"><span class="pre">FactorData.dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.hml"><code class="docutils literal notranslate"><span class="pre">FactorData.hml</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.mkt_rf"><code class="docutils literal notranslate"><span class="pre">FactorData.mkt_rf</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.mom"><code class="docutils literal notranslate"><span class="pre">FactorData.mom</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.risk_free"><code class="docutils literal notranslate"><span class="pre">FactorData.risk_free</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.rmw"><code class="docutils literal notranslate"><span class="pre">FactorData.rmw</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.smb"><code class="docutils literal notranslate"><span class="pre">FactorData.smb</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.FactorData.window"><code class="docutils literal notranslate"><span class="pre">FactorData.window()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.MarketReturns"><code class="docutils literal notranslate"><span class="pre">MarketReturns</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.MarketReturns.dates"><code class="docutils literal notranslate"><span class="pre">MarketReturns.dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.MarketReturns.excess"><code class="docutils literal notranslate"><span class="pre">MarketReturns.excess</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.MarketReturns.returns"><code class="docutils literal notranslate"><span class="pre">MarketReturns.returns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.MarketReturns.risk_free"><code class="docutils literal notranslate"><span class="pre">MarketReturns.risk_free</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.PortfolioReturns"><code class="docutils literal notranslate"><span class="pre">PortfolioReturns</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.PortfolioReturns.dates"><code class="docutils literal notranslate"><span class="pre">PortfolioReturns.dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.PortfolioReturns.names"><code class="docutils literal notranslate"><span class="pre">PortfolioReturns.names</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.PortfolioReturns.returns"><code class="docutils literal notranslate"><span class="pre">PortfolioReturns.returns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.PortfolioReturns.window"><code class="docutils literal notranslate"><span class="pre">PortfolioReturns.window()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData"><code class="docutils literal notranslate"><span class="pre">ShillerData</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.annual"><code class="docutils literal notranslate"><span class="pre">ShillerData.annual()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.cpi"><code class="docutils literal notranslate"><span class="pre">ShillerData.cpi</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.dates"><code class="docutils literal notranslate"><span class="pre">ShillerData.dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.dividend"><code class="docutils literal notranslate"><span class="pre">ShillerData.dividend</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.earnings"><code class="docutils literal notranslate"><span class="pre">ShillerData.earnings</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.long_rate"><code class="docutils literal notranslate"><span class="pre">ShillerData.long_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.price"><code class="docutils literal notranslate"><span class="pre">ShillerData.price</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.real_dividend"><code class="docutils literal notranslate"><span class="pre">ShillerData.real_dividend</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.ShillerData.real_price"><code class="docutils literal notranslate"><span class="pre">ShillerData.real_price</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.YieldCurveData"><code class="docutils literal notranslate"><span class="pre">YieldCurveData</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.YieldCurveData.dates"><code class="docutils literal notranslate"><span class="pre">YieldCurveData.dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.YieldCurveData.tenors"><code class="docutils literal notranslate"><span class="pre">YieldCurveData.tenors</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.YieldCurveData.yields"><code class="docutils literal notranslate"><span class="pre">YieldCurveData.yields</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.load_fama_french_25"><code class="docutils literal notranslate"><span class="pre">load_fama_french_25()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.load_fama_french_factors"><code class="docutils literal notranslate"><span class="pre">load_fama_french_factors()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.load_market_daily"><code class="docutils literal notranslate"><span class="pre">load_market_daily()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.load_shiller"><code class="docutils literal notranslate"><span class="pre">load_shiller()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.datasets.load_treasury_yields"><code class="docutils literal notranslate"><span class="pre">load_treasury_yields()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/api/datasets.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, financialkit contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

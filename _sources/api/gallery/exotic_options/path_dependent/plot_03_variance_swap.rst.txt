@@ -34,14 +34,14 @@ The same formula, discretised, is the VIX. With a downward skew the
 cheap-looking puts carry high implied volatility, and the fair variance
 lies above the at-the-money volatility squared.
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-45
+.. GENERATED FROM PYTHON SOURCE LINES 20-49
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from financialkit.exotic_options import plot_variance_strip, realized_variance, variance_swap_strike
+    from financialkit.exotic_options import annualized_realized_variance, plot_variance_strip, variance_swap_strike
     from financialkit.integrators import gbm_paths
     from financialkit.options import black_scholes_price
 
@@ -62,6 +62,10 @@ lies above the at-the-money volatility squared.
     flat, skewed = strip(0.2), strip(skew(K))
     print(f"flat 20% smile: fair volatility {flat.vol_strike:.4f}")
     print(f"skewed smile (ATM 20%): fair volatility {skewed.vol_strike:.4f}")
+    # The strip recovers a flat 20% to within the strike grid's truncation
+    # error, and the skew lifts the fair volatility above the at-the-money one.
+    assert abs(flat.vol_strike - 0.2) < 1e-3
+    assert skewed.vol_strike > 0.2
 
 
 
@@ -77,12 +81,12 @@ lies above the at-the-money volatility squared.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-48
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 The replicating strip under the skew
 ------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-57
+.. GENERATED FROM PYTHON SOURCE LINES 52-61
 
 .. code-block:: Python
 
@@ -113,18 +117,19 @@ The replicating strip under the skew
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-60
+.. GENERATED FROM PYTHON SOURCE LINES 62-64
 
 Under Black-Scholes, realized variance averages to the fair strike
 ------------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-70
+.. GENERATED FROM PYTHON SOURCE LINES 64-75
 
 .. code-block:: Python
 
 
     _, paths = gbm_paths(S, r, 0.2, T, 252, 5000, rng=0)
-    rv = realized_variance(paths, T)
+    rv = annualized_realized_variance(paths, T)
+    assert abs(rv.mean() - flat.fair_variance) < 4 * rv.std() / np.sqrt(rv.size)
     axes[2].hist(rv, bins=50, density=True, alpha=0.7)
     axes[2].axvline(flat.fair_variance, color="k", lw=2, label=f"fair strike {flat.fair_variance:.4f}")
     axes[2].axvline(rv.mean(), color="C3", ls="--", label=f"mean realized {rv.mean():.4f}")
@@ -142,7 +147,7 @@ Under Black-Scholes, realized variance averages to the fair strike
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.152 seconds)
+   **Total running time of the script:** (0 minutes 0.140 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_path_dependent_plot_03_variance_swap.py:

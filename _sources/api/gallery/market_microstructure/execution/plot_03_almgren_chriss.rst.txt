@@ -60,13 +60,14 @@ sold over five days.
 Trajectories
 ------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-41
+.. GENERATED FROM PYTHON SOURCE LINES 33-42
 
 .. code-block:: Python
 
 
     lams = [0.0, 2e-7, 2e-6, 2e-5]
     results = [almgren_chriss(X, T, N, sigma, eta, lam, gamma, eps) for lam in lams]
+    assert np.allclose(results[0].holdings, np.linspace(X, 0.0, N + 1))  # risk neutral: sell evenly
     ax = plot_execution(results, labels=[f"$\\lambda$ = {lam:g}" for lam in lams])
     ax.set_xlabel("days")
     for lam, r in zip(lams, results, strict=True):
@@ -93,17 +94,18 @@ Trajectories
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-44
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
 
 The efficient frontier
 ----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-56
+.. GENERATED FROM PYTHON SOURCE LINES 45-58
 
 .. code-block:: Python
 
 
     frontier = [almgren_chriss(X, T, N, sigma, eta, lam, gamma, eps) for lam in np.logspace(-8, -4, 60)]
+    assert np.all(np.diff([r.expected_cost for r in frontier]) > 0) and np.all(np.diff([r.variance for r in frontier]) < 0)
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot([np.sqrt(r.variance) / 1e6 for r in frontier], [r.expected_cost / 1e6 for r in frontier], "C0-")
     for lam, r in zip(lams, results, strict=True):
@@ -129,7 +131,7 @@ The efficient frontier
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.087 seconds)
+   **Total running time of the script:** (0 minutes 0.066 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_execution_plot_03_almgren_chriss.py:

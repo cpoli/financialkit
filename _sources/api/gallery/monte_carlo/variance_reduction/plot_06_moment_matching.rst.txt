@@ -61,7 +61,7 @@ become dependent, so error bars come from independent replications.
 Matched samples have exact moments
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-40
+.. GENERATED FROM PYTHON SOURCE LINES 34-41
 
 .. code-block:: Python
 
@@ -70,6 +70,7 @@ Matched samples have exact moments
     w = moment_match(z)
     print(f"raw:     mean {z.mean():+.4f}, std {z.std():.4f}")
     print(f"matched: mean {w.mean():+.4f}, std {w.std():.4f}")
+    assert np.isclose(w.mean(), 0.0, atol=1e-12) and np.isclose(w.std(), 1.0)
 
 
 
@@ -85,12 +86,12 @@ Matched samples have exact moments
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 42-44
 
 Twenty replications of 2000 draws each
 --------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-53
+.. GENERATED FROM PYTHON SOURCE LINES 44-55
 
 .. code-block:: Python
 
@@ -100,6 +101,7 @@ Twenty replications of 2000 draws each
     crude = sample_mean([call(gen.standard_normal(n)).mean() for _ in range(reps)], method="crude", n_evaluations=n * reps)
     matched = moment_matching_estimate(call, n, n_replications=reps, rng=2)
     print(f"crude {crude.estimate:.4f} +/- {crude.std_error:.4f}; matched {matched.estimate:.4f} +/- {matched.std_error:.4f}; exact {exact:.4f}")
+    assert abs(matched.estimate - exact) < 3 * matched.std_error and matched.std_error < crude.std_error
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     plot_estimator_comparison([crude, matched], exact=exact, ax=axes[0])
@@ -123,12 +125,12 @@ Twenty replications of 2000 draws each
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 The gain is largest for small samples
 -------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-68
+.. GENERATED FROM PYTHON SOURCE LINES 58-71
 
 .. code-block:: Python
 
@@ -139,6 +141,7 @@ The gain is largest for small samples
         g = np.random.default_rng(int(k))
         c = sample_mean([call(g.standard_normal(k)).mean() for _ in range(reps)], n_evaluations=k * reps)
         ratio.append(moment_matching_estimate(call, int(k), n_replications=reps, rng=int(k) + 1).variance_ratio(c))
+    assert min(ratio) > 1 and ratio[0] > ratio[-1]
     axes[1].semilogx(ns, ratio, "o-")
     axes[1].set_xlabel("draws per replication")
     axes[1].set_ylabel("variance reduction factor")
@@ -154,7 +157,7 @@ The gain is largest for small samples
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.064 seconds)
+   **Total running time of the script:** (0 minutes 0.090 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_variance_reduction_plot_06_moment_matching.py:

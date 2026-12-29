@@ -57,7 +57,7 @@ digital, or about the gamma of a call, whose derivatives jump.
 Pathwise against likelihood ratio, on common random numbers
 -----------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-39
+.. GENERATED FROM PYTHON SOURCE LINES 30-41
 
 .. code-block:: Python
 
@@ -69,6 +69,8 @@ Pathwise against likelihood ratio, on common random numbers
             f"{name}: exact {getattr(exact, name):.4f}; pathwise {getattr(pw, name):.4f} +/- {getattr(pw, name + '_se'):.4f}; "
             f"likelihood ratio {getattr(lr, name):.4f} +/- {getattr(lr, name + '_se'):.4f}"
         )
+        assert abs(getattr(pw, name) - getattr(exact, name)) < 3 * getattr(pw, name + "_se")
+        assert getattr(pw, name + "_se") < getattr(lr, name + "_se")
 
 
 
@@ -84,12 +86,12 @@ Pathwise against likelihood ratio, on common random numbers
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-42
+.. GENERATED FROM PYTHON SOURCE LINES 42-44
 
 The variance advantage across strikes
 -------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-56
+.. GENERATED FROM PYTHON SOURCE LINES 44-59
 
 .. code-block:: Python
 
@@ -100,6 +102,7 @@ The variance advantage across strikes
         p, l = pathwise_greeks(S, k, T, r, sigma, z=z), likelihood_ratio_greeks(S, k, T, r, sigma, z=z)
         for name in ratio:
             ratio[name].append((getattr(l, name + "_se") / getattr(p, name + "_se")) ** 2)
+    assert all(np.all(np.array(v) > 1) for v in ratio.values())
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     for name, v in ratio.items():
         axes[0].semilogy(strikes, v, "o-", label=name)
@@ -121,22 +124,23 @@ The variance advantage across strikes
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1125201a0>
+    <matplotlib.legend.Legend object at 0x118131340>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-59
+.. GENERATED FROM PYTHON SOURCE LINES 60-62
 
 Pathwise deltas converge with the paths
 ---------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-69
+.. GENERATED FROM PYTHON SOURCE LINES 62-73
 
 .. code-block:: Python
 
 
     ns = 1000 * 4 ** np.arange(5)
     g = [pathwise_greeks(S, K, T, r, sigma, n_paths=n, rng=n) for n in ns]
+    assert all(abs(x.delta - exact.delta) < 3 * x.delta_se for x in g)
     axes[1].errorbar(ns, [x.delta for x in g], yerr=[2 * x.delta_se for x in g], fmt="o", capsize=3, label="pathwise delta")
     axes[1].axhline(exact.delta, color="k", label="Black-Scholes")
     axes[1].set_xscale("log")
@@ -154,7 +158,7 @@ Pathwise deltas converge with the paths
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.142 seconds)
+   **Total running time of the script:** (0 minutes 0.159 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_greeks_plot_02_pathwise.py:

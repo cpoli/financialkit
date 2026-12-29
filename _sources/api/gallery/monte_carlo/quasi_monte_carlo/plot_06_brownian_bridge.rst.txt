@@ -60,7 +60,7 @@ Coarse shape first
 The same normals, used in bridge order: after 1, 2 and 4 coordinates the
 path's outline is already in place.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-44
+.. GENERATED FROM PYTHON SOURCE LINES 33-46
 
 .. code-block:: Python
 
@@ -70,7 +70,9 @@ path's outline is already in place.
     t = np.linspace(0, 1, 17)
     for k in (1, 2, 4, 16):
         zk = np.where(np.arange(16) < k, z, 0.0)
-        axes[0].plot(t, brownian_bridge(zk[None, :], 1.0)[0], "o-" if k < 16 else "k-", ms=3, label=f"first {k} coordinates")
+        W = brownian_bridge(zk[None, :], 1.0)[0]
+        assert np.isclose(W[-1], z[0])
+        axes[0].plot(t, W, "o-" if k < 16 else "k-", ms=3, label=f"first {k} coordinates")
     axes[0].set_xlabel("t")
     axes[0].set_ylabel("W(t)")
     axes[0].legend()
@@ -89,17 +91,17 @@ path's outline is already in place.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x111efdd30>
+    <matplotlib.legend.Legend object at 0x10ce333e0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-48
+.. GENERATED FROM PYTHON SOURCE LINES 47-50
 
 Bridge Sobol against time-ordered Sobol
 ---------------------------------------
 The 64-date Asian call of the Paskov-Traub example.
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-63
+.. GENERATED FROM PYTHON SOURCE LINES 50-69
 
 .. code-block:: Python
 
@@ -112,10 +114,14 @@ The 64-date Asian call of the Paskov-Traub example.
 
 
     ns = 2 ** np.arange(7, 12)
+    final = {}
     for s, label in [("pseudo", "Monte Carlo"), ("sobol", "Sobol, time order"), ("bridge", "Sobol, Brownian bridge")]:
         res = [gbm_path_estimate(asian, S, T, r, sigma, d, n, sampler=s, n_replications=8, rng=n) for n in ns]
         plot_error_convergence(ns, [x.std_error for x in res], ax=axes[1], label=label, rates=(0.5,) if s == "pseudo" else ())
         print(f"{label:24s}: {res[-1].estimate:.4f} +/- {res[-1].std_error:.5f}")
+        final[s] = res[-1]
+    assert final["bridge"].std_error < final["sobol"].std_error < final["pseudo"].std_error
+    assert abs(final["bridge"].estimate - final["pseudo"].estimate) < 3 * final["pseudo"].std_error
     fig.tight_layout()
     plt.show()
 
@@ -136,7 +142,7 @@ The 64-date Asian call of the Paskov-Traub example.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.245 seconds)
+   **Total running time of the script:** (0 minutes 0.361 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_quasi_monte_carlo_plot_06_brownian_bridge.py:

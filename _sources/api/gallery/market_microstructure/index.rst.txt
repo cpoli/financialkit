@@ -6,8 +6,8 @@ Examples
 This gallery walks through every public feature of
 ``financialkit.market_microstructure``: spread measures and estimators,
 trade classification, dealer and market-making models, asymmetric
-information and informed-trading measures, optimal execution and
-illiquidity.
+information and informed-trading measures, optimal execution,
+illiquidity and order flow.
 
 Each script in this gallery is self-contained and can be run directly with
 ``python examples/market_microstructure/<section>/<script>.py``.
@@ -21,9 +21,11 @@ Sections
   Avellaneda-Stoikov market making.
 - **information** -- Kyle's insider, Glosten-Milgrom, Hasbrouck's
   trade-impact VAR, PIN and VPIN.
-- **execution** -- the square-root impact law, Bertsimas-Lo and
-  Almgren-Chriss.
+- **execution** -- the square-root impact law, Bertsimas-Lo,
+  Almgren-Chriss and Obizhaeva-Wang.
 - **liquidity** -- Amihud's illiquidity ratio.
+- **order_flow** -- Hawkes self-exciting order flow, the
+  Cont-Stoikov-Talreja order book and order-flow imbalance.
 
 
 .. raw:: html
@@ -185,6 +187,23 @@ The cost of trading a large order, and how to schedule it.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Anna Obizhaeva and Jiang Wang (2013) derived execution costs from the order book itself. A purchase of x shares walks up a book of density 1/\kappa and displaces the ask by \kappa x; new sell orders then refill the book, and the displacement decays at the resilience rate \rho. Impact is transient, so the trader should wait for the book to recover, but not too long. The optimal schedule buys a block at the start, trades steadily at the rate the book refills, and buys a second, equal block at the end:">
+
+.. only:: html
+
+  .. image:: /api/gallery/market_microstructure/execution/images/thumb/sphx_glr_plot_04_obizhaeva_wang_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/market_microstructure/execution/plot_04_obizhaeva_wang`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Obizhaeva and Wang: transient impact and a refilling book</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -339,6 +358,80 @@ Illiquidity measured from daily returns and volume.
 
     </div>
 
+Order flow
+----------
+
+How orders arrive, cluster and move the price in a limit order book.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Alan Hawkes (1971) defined a point process whose intensity jumps by \alpha at every event and decays back at rate \beta,">
+
+.. only:: html
+
+  .. image:: /api/gallery/market_microstructure/order_flow/images/thumb/sphx_glr_plot_01_hawkes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/market_microstructure/order_flow/plot_01_hawkes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hawkes: self-exciting order flow</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rama Cont, Sasha Stoikov and Rishi Talreja (2010) modelled a limit order book as a continuous-time Markov chain of unit orders. Limit orders arrive i ticks from the opposite best quote at rate \lambda(i) = k / i^{a}, market orders at rate \mu, and each resting order is cancelled at rate \theta(i). Everything about the book follows from these rates: its average shape, and the probability that the next mid-price move is up given the queues at the best bid and ask. The rates below are illustrative, of the shape the paper estimated (a power law with a \approx 0.5).">
+
+.. only:: html
+
+  .. image:: /api/gallery/market_microstructure/order_flow/images/thumb/sphx_glr_plot_02_cont_stoikov_talreja_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/market_microstructure/order_flow/plot_02_cont_stoikov_talreja`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cont, Stoikov and Talreja: a Markov limit order book</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rama Cont, Arseniy Kukanov and Sasha Stoikov (2014) asked which events in the book move the price. Their order-flow imbalance (OFI) adds the orders that arrive at the best bid and subtracts those that arrive at the best ask, counting limit orders, cancellations and market orders alike. Over short intervals the price change is linear in it, with a slope inversely proportional to the depth at the best quotes,">
+
+.. only:: html
+
+  .. image:: /api/gallery/market_microstructure/order_flow/images/thumb/sphx_glr_plot_03_order_flow_imbalance_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/market_microstructure/order_flow/plot_03_order_flow_imbalance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cont, Kukanov and Stoikov: order-flow imbalance</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
 Spreads
 -------
 
@@ -440,6 +533,7 @@ The price of immediacy, measured from quotes, from trades, and from prices alone
    /api/gallery/market_microstructure/execution/index.rst
    /api/gallery/market_microstructure/information/index.rst
    /api/gallery/market_microstructure/liquidity/index.rst
+   /api/gallery/market_microstructure/order_flow/index.rst
    /api/gallery/market_microstructure/spreads/index.rst
 
 

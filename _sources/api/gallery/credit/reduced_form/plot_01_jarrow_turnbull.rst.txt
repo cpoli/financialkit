@@ -59,7 +59,7 @@ recovers a fraction :math:`\delta` of a riskless one is worth
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11612b380>
+    <matplotlib.legend.Legend object at 0x117138380>
 
 
 
@@ -71,12 +71,14 @@ Simulated default times
 Inverting the cumulative hazard of a uniform draw gives default times
 whose histogram is the default density :math:`\lambda(t) Q(t)`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-42
+.. GENERATED FROM PYTHON SOURCE LINES 33-44
 
 .. code-block:: Python
 
 
     tau = curve.sample_default_times(100_000, rng=0)
+    q10 = float(curve.default_probability(10.0))
+    assert abs((tau < 10).mean() - q10) < 4 * np.sqrt(q10 * (1 - q10) / tau.size)
     t = np.linspace(0, 10, 400)
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.hist(tau[tau < 10], bins=80, density=True, weights=np.full((tau < 10).sum(), (tau < 10).mean()), color="0.7", label="simulated")
@@ -98,16 +100,16 @@ whose histogram is the default density :math:`\lambda(t) Q(t)`.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116492ba0>
+    <matplotlib.legend.Legend object at 0x1201a4cb0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-45
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 Risky bond prices and the credit triangle
 -----------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-59
+.. GENERATED FROM PYTHON SOURCE LINES 47-64
 
 .. code-block:: Python
 
@@ -115,11 +117,14 @@ Risky bond prices and the credit triangle
     T = np.linspace(0.25, 10, 40)
     r, delta = 0.04, 0.4
     P = jarrow_turnbull_zero(T, r, curve, delta)
+    assert np.allclose(P, np.exp(-r * T) * (delta + (1 - delta) * np.asarray(curve.survival(T))))
     spread = -np.log(P) / T - r
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(T, 1e4 * spread, label="zero-coupon spread")
     avg_hazard = np.asarray(curve.cumulative_hazard(T)) / T
-    ax.plot(T, 1e4 * np.asarray(spread_from_hazard(avg_hazard, delta)), "--", label="credit triangle, average hazard x (1 - R)")
+    triangle = np.asarray(spread_from_hazard(avg_hazard, delta))
+    assert np.all(np.abs(spread / triangle - 1) < 0.05)
+    ax.plot(T, 1e4 * triangle, "--", label="credit triangle, average hazard x (1 - R)")
     ax.set_xlabel("maturity")
     ax.set_ylabel("bp")
     ax.legend()
@@ -140,7 +145,7 @@ Risky bond prices and the credit triangle
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.133 seconds)
+   **Total running time of the script:** (0 minutes 0.089 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_reduced_form_plot_01_jarrow_turnbull.py:

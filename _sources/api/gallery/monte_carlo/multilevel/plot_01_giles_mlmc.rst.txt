@@ -63,7 +63,7 @@ Level diagnostics
 The variance of :math:`P_l - P_{l-1}` falls by about 2 per level, and
 so does the mean (the weak error of Euler).
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-43
+.. GENERATED FROM PYTHON SOURCE LINES 36-45
 
 .. code-block:: Python
 
@@ -71,6 +71,8 @@ so does the mean (the weak error of Euler).
     res = multilevel_monte_carlo(S, K, T, r, sigma, eps=0.02, rng=0)
     print(f"MLMC {res.estimate:.4f} +/- {res.std_error:.4f} (target RMSE {res.target_rmse}), Black-Scholes {exact:.4f}")
     print("samples per level:", res.level_samples.tolist())
+    assert abs(res.estimate - exact) < 2 * res.target_rmse
+    assert np.all(np.diff(res.level_variances[1:]) < 0) and np.all(np.diff(res.level_samples) < 0)
     fig, axes = plt.subplots(1, 3, figsize=(16, 4))
     plot_mlmc(res, axes=axes[:2])
 
@@ -96,20 +98,23 @@ so does the mean (the weak error of Euler).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-48
+.. GENERATED FROM PYTHON SOURCE LINES 46-50
 
 Cost against accuracy
 ---------------------
 :math:`\varepsilon^2 \times` cost grows only logarithmically for MLMC,
 like :math:`1/\varepsilon` for standard Monte Carlo.
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-58
+.. GENERATED FROM PYTHON SOURCE LINES 50-63
 
 .. code-block:: Python
 
 
     eps = np.array([0.2, 0.1, 0.05, 0.03, 0.02])
     runs = [multilevel_monte_carlo(S, K, T, r, sigma, eps=e, rng=i) for i, e in enumerate(eps)]
+    speedup = np.array([x.standard_mc_cost / x.cost for x in runs])
+    print("standard MC cost / MLMC cost:", np.round(speedup, 1).tolist())
+    assert speedup[-1] > 3 * speedup[0]
     axes[2].loglog(eps, eps**2 * np.array([x.cost for x in runs]), "o-", label="multilevel")
     axes[2].loglog(eps, eps**2 * np.array([x.standard_mc_cost for x in runs]), "s-", label="standard MC")
     axes[2].set_xlabel(r"target RMSE $\varepsilon$")
@@ -121,13 +126,19 @@ like :math:`1/\varepsilon` for standard Monte Carlo.
 
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    standard MC cost / MLMC cost: [1.1, 1.9, 2.9, 4.5, 4.5]
+
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.294 seconds)
+   **Total running time of the script:** (0 minutes 0.190 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_multilevel_plot_01_giles_mlmc.py:

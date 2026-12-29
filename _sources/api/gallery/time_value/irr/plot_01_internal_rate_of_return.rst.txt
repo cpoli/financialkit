@@ -51,7 +51,7 @@ crossing on a grid and polishes it with :func:`scipy.optimize.brentq`.
 A conventional project
 ----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-32
+.. GENERATED FROM PYTHON SOURCE LINES 24-34
 
 .. code-block:: Python
 
@@ -62,6 +62,8 @@ A conventional project
     for cost in (0.08, 0.15):
         verdict = "accept" if r > cost else "reject"
         print(f"cost of capital {cost:.0%}: NPV {npv(cost, cf):8.2f} -> {verdict}")
+        assert (npv(cost, cf) > 0) == (r > cost)
+    assert abs(npv(r, cf)) < 1e-8
 
 
 
@@ -78,19 +80,21 @@ A conventional project
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-35
+.. GENERATED FROM PYTHON SOURCE LINES 35-37
 
 One crossing
 ------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-43
+.. GENERATED FROM PYTHON SOURCE LINES 37-47
 
 .. code-block:: Python
 
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     plot_cash_flows(cf, ax=axes[0])
-    plot_npv_profile(npv_profile(cf, np.linspace(0.0, 0.4, 161)), ax=axes[1])
+    grid = np.linspace(0.0, 0.4, 161)
+    plot_npv_profile(npv_profile(cf, grid), ax=axes[1])
+    assert np.all(np.diff(npv(grid, cf)) < 0)
     axes[1].annotate(f"IRR {r:.1%}", (100 * r, 0), xytext=(100 * r + 3, 600), arrowprops={"arrowstyle": "->"})
     fig.tight_layout()
 
@@ -110,7 +114,7 @@ One crossing
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.062 seconds)
+   **Total running time of the script:** (0 minutes 0.070 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_value_irr_plot_01_internal_rate_of_return.py:

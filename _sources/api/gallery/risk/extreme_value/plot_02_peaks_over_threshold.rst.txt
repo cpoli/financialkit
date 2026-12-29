@@ -97,7 +97,7 @@ straightens; we put the threshold there.
 Tail fit and extrapolated risk
 ------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-61
+.. GENERATED FROM PYTHON SOURCE LINES 52-64
 
 .. code-block:: Python
 
@@ -107,6 +107,9 @@ Tail fit and extrapolated risk
     print(" alpha     POT VaR   hist VaR  true VaR    POT ES")
     for a in (0.99, 0.995, 0.999, 0.9999):
         print(f"{a:6.4f}  {pot_var(fit, a):9.4f}  {historical_var(pnl, a).var:9.4f}  {truth.ppf(a):8.4f}  {pot_es(fit, a):8.4f}")
+        # 250 exceedances pin the tail to within 15%, even at 1-in-10,000
+        assert abs(pot_var(fit, a) / truth.ppf(a) - 1) < 0.15 and pot_es(fit, a) > pot_var(fit, a)
+    assert 0 < fit.xi < 0.5
     plot_pot_tail(fit)
 
     plt.show()
@@ -136,7 +139,7 @@ Tail fit and extrapolated risk
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.093 seconds)
+   **Total running time of the script:** (0 minutes 0.090 seconds)
 
 
 .. _sphx_glr_download_api_gallery_risk_extreme_value_plot_02_peaks_over_threshold.py:

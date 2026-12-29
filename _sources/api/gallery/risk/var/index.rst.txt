@@ -6,8 +6,9 @@ Value at risk
 -------------
 
 The loss that is exceeded with a given small probability, estimated in
-closed form, by expansion, by simulation and from weighted or filtered
-history.
+closed form, by expansion, by simulation, from weighted or filtered
+history, to second order in an option book's Greeks, and with the cost
+of liquidating at the bid-ask spread.
 
 
 .. raw:: html
@@ -123,6 +124,40 @@ history.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A delta-normal VaR sees only the first derivatives of an option book, so it misses the convexity that dominates the loss of a short-option position. The second-order approximation">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/var/images/thumb/sphx_glr_plot_07_delta_gamma_var_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/var/plot_07_delta_gamma_var`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rouvinez: delta-gamma VaR</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A market VaR values the position at the mid price. Selling it means crossing half the bid-ask spread, and spreads widen exactly when prices fall. Bangia, Diebold, Schuermann and Stroughair (1999) added the cost of liquidating at a stressed relative spread to a lognormal VaR:">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/var/images/thumb/sphx_glr_plot_08_liquidity_adjusted_var_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/var/plot_08_liquidity_adjusted_var`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bangia-Diebold-Schuermann-Stroughair: liquidity-adjusted VaR</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -139,4 +174,6 @@ history.
    /api/gallery/risk/var/plot_04_monte_carlo_var
    /api/gallery/risk/var/plot_05_hybrid_var
    /api/gallery/risk/var/plot_06_filtered_historical
+   /api/gallery/risk/var/plot_07_delta_gamma_var
+   /api/gallery/risk/var/plot_08_liquidity_adjusted_var
 

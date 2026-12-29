@@ -55,7 +55,7 @@ confirms.
 Risk-neutral Monte Carlo agrees with the formula
 ------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-35
+.. GENERATED FROM PYTHON SOURCE LINES 28-38
 
 .. code-block:: Python
 
@@ -63,8 +63,11 @@ Risk-neutral Monte Carlo agrees with the formula
     S0, K, T, r, sigma = 100.0, 105.0, 1.0, 0.05, 0.2
     _, paths = gbm_paths(S0, r, sigma, T, n_steps=1, n_paths=400_000, rng=0)
     discounted = np.exp(-r * T) * np.maximum(paths[:, -1] - K, 0.0)
-    print(f"Black-Scholes: {black_scholes_price(S0, K, T, r, sigma):.4f}")
-    print(f"Monte Carlo:   {discounted.mean():.4f} +/- {1.96 * discounted.std() / np.sqrt(discounted.size):.4f}")
+    exact = black_scholes_price(S0, K, T, r, sigma)
+    se = discounted.std() / np.sqrt(discounted.size)
+    print(f"Black-Scholes: {exact:.4f}")
+    print(f"Monte Carlo:   {discounted.mean():.4f} +/- {1.96 * se:.4f}")
+    assert abs(discounted.mean() - exact) < 3 * se
 
 
 
@@ -80,12 +83,12 @@ Risk-neutral Monte Carlo agrees with the formula
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-38
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 The price as a function of spot, approaching the payoff at expiry
 -----------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-53
+.. GENERATED FROM PYTHON SOURCE LINES 41-56
 
 .. code-block:: Python
 
@@ -119,7 +122,7 @@ The price as a function of spot, approaching the payoff at expiry
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.092 seconds)
+   **Total running time of the script:** (0 minutes 0.120 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_closed_form_plot_03_black_scholes.py:

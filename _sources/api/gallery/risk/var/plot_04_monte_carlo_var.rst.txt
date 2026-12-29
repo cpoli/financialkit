@@ -61,7 +61,7 @@ Full revaluation against the delta approximation
 The risk factor is the log return of the stock over ten days. The
 book is short 100 delta-neutral straddles.
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-50
+.. GENERATED FROM PYTHON SOURCE LINES 34-52
 
 .. code-block:: Python
 
@@ -79,6 +79,8 @@ book is short 100 delta-neutral straddles.
     print(f"position delta (in $ per unit log return): {delta:,.1f}")
     print(f"delta-normal 99% ten-day VaR: {delta_normal_var([delta], cov, 0.99, h):,.1f}")
     print(f"Monte Carlo VaR {res.var:,.1f}  (95% CI {res.ci[0]:,.1f} to {res.ci[1]:,.1f}),  ES {res.es:,.1f}")
+    assert abs(delta) < 1e-9 and delta_normal_var([delta], cov, 0.99, h) < 1e-9
+    assert res.ci[0] > 100 and res.ci[0] <= res.var <= res.ci[1] < res.es
     plot_var(res)
 
 
@@ -102,12 +104,12 @@ book is short 100 delta-neutral straddles.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-53
+.. GENERATED FROM PYTHON SOURCE LINES 53-55
 
 The P&L profile behind it
 -------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-64
+.. GENERATED FROM PYTHON SOURCE LINES 55-66
 
 .. code-block:: Python
 
@@ -137,7 +139,7 @@ The P&L profile behind it
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.072 seconds)
+   **Total running time of the script:** (0 minutes 0.106 seconds)
 
 
 .. _sphx_glr_download_api_gallery_risk_var_plot_04_monte_carlo_var.py:

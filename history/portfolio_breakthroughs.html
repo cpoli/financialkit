@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/portfolio_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/portfolio_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -475,8 +515,9 @@ and its variance, and within two decades Tobin, Sharpe and Merton had
 turned that problem into a theory with closed-form answers. The answers
 proved fragile in practice, because they depend on expected returns and
 covariances that are hard to estimate, and much of the later history is
-about robustness: growth-optimal and insured strategies, shrinkage,
-Bayesian priors, resampling, and allocations that need no expected
+about robustness: factor risk models, growth-optimal and insured
+strategies, shrinkage, Bayesian priors, resampling, worst-case
+optimization, trading costs, and allocations that need no expected
 returns at all. This chronology traces the ideas behind
 <a class="reference internal" href="../api/portfolio.html#module-financialkit.portfolio" title="financialkit.portfolio"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.portfolio</span></code></a>.</p>
 <nav class="contents local" id="timeline">
@@ -489,18 +530,21 @@ returns at all. This chronology traces the ideas behind
 <li><p><a class="reference internal" href="#the-sharpe-ratio" id="id5">1966 – The Sharpe Ratio</a></p></li>
 <li><p><a class="reference internal" href="#merton-s-portfolio-problem" id="id6">1969 – Merton’s Portfolio Problem</a></p></li>
 <li><p><a class="reference internal" href="#merton-s-analytic-frontier" id="id7">1972 – Merton’s Analytic Frontier</a></p></li>
-<li><p><a class="reference internal" href="#black-and-jones-s-constant-proportion-portfolio-insurance" id="id8">1987 – Black and Jones’s Constant Proportion Portfolio Insurance</a></p></li>
-<li><p><a class="reference internal" href="#grinold-s-fundamental-law-of-active-management" id="id9">1989 – Grinold’s Fundamental Law of Active Management</a></p></li>
-<li><p><a class="reference internal" href="#black-and-litterman-s-global-portfolio-optimization" id="id10">1992 – Black and Litterman’s Global Portfolio Optimization</a></p></li>
-<li><p><a class="reference internal" href="#the-sortino-ratio" id="id11">1994 – The Sortino Ratio</a></p></li>
-<li><p><a class="reference internal" href="#michaud-s-resampled-efficiency" id="id12">1998 – Michaud’s Resampled Efficiency</a></p></li>
-<li><p><a class="reference internal" href="#rockafellar-and-uryasev-s-cvar-optimization" id="id13">2000 – Rockafellar and Uryasev’s CVaR Optimization</a></p></li>
-<li><p><a class="reference internal" href="#ledoit-and-wolf-s-shrinkage" id="id14">2004 – Ledoit and Wolf’s Shrinkage</a></p></li>
-<li><p><a class="reference internal" href="#choueifaty-and-coignard-s-most-diversified-portfolio" id="id15">2008 – Choueifaty and Coignard’s Most-Diversified Portfolio</a></p></li>
-<li><p><a class="reference internal" href="#demiguel-garlappi-and-uppal-optimal-versus-naive-diversification" id="id16">2009 – DeMiguel, Garlappi and Uppal: Optimal Versus Naive Diversification</a></p></li>
-<li><p><a class="reference internal" href="#maillard-roncalli-and-teiletche-s-risk-parity" id="id17">2010 – Maillard, Roncalli and Teiletche’s Risk Parity</a></p></li>
-<li><p><a class="reference internal" href="#lopez-de-prado-s-hierarchical-risk-parity" id="id18">2016 – Lopez de Prado’s Hierarchical Risk Parity</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id19">See Also</a></p></li>
+<li><p><a class="reference internal" href="#rosenberg-s-fundamental-factor-risk-model" id="id8">1974 – Rosenberg’s Fundamental Factor Risk Model</a></p></li>
+<li><p><a class="reference internal" href="#black-and-jones-s-constant-proportion-portfolio-insurance" id="id9">1987 – Black and Jones’s Constant Proportion Portfolio Insurance</a></p></li>
+<li><p><a class="reference internal" href="#grinold-s-fundamental-law-of-active-management" id="id10">1989 – Grinold’s Fundamental Law of Active Management</a></p></li>
+<li><p><a class="reference internal" href="#black-and-litterman-s-global-portfolio-optimization" id="id11">1992 – Black and Litterman’s Global Portfolio Optimization</a></p></li>
+<li><p><a class="reference internal" href="#the-sortino-ratio" id="id12">1994 – The Sortino Ratio</a></p></li>
+<li><p><a class="reference internal" href="#michaud-s-resampled-efficiency" id="id13">1998 – Michaud’s Resampled Efficiency</a></p></li>
+<li><p><a class="reference internal" href="#rockafellar-and-uryasev-s-cvar-optimization" id="id14">2000 – Rockafellar and Uryasev’s CVaR Optimization</a></p></li>
+<li><p><a class="reference internal" href="#goldfarb-and-iyengar-s-robust-portfolio-selection" id="id15">2003 – Goldfarb and Iyengar’s Robust Portfolio Selection</a></p></li>
+<li><p><a class="reference internal" href="#ledoit-and-wolf-s-shrinkage" id="id16">2004 – Ledoit and Wolf’s Shrinkage</a></p></li>
+<li><p><a class="reference internal" href="#choueifaty-and-coignard-s-most-diversified-portfolio" id="id17">2008 – Choueifaty and Coignard’s Most-Diversified Portfolio</a></p></li>
+<li><p><a class="reference internal" href="#demiguel-garlappi-and-uppal-optimal-versus-naive-diversification" id="id18">2009 – DeMiguel, Garlappi and Uppal: Optimal Versus Naive Diversification</a></p></li>
+<li><p><a class="reference internal" href="#maillard-roncalli-and-teiletche-s-risk-parity" id="id19">2010 – Maillard, Roncalli and Teiletche’s Risk Parity</a></p></li>
+<li><p><a class="reference internal" href="#garleanu-and-pedersen-dynamic-trading-with-transaction-costs" id="id20">2013 – Gârleanu and Pedersen: Dynamic Trading with Transaction Costs</a></p></li>
+<li><p><a class="reference internal" href="#lopez-de-prado-s-hierarchical-risk-parity" id="id21">2016 – Lopez de Prado’s Hierarchical Risk Parity</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id22">See Also</a></p></li>
 </ul>
 </nav>
 <section id="markowitz-s-mean-variance-analysis">
@@ -672,8 +716,37 @@ Portfolio Frontier,” <em>J. Financial Quant. Anal.</em> 7 (1972) 1851-1872.</p
 <p><a class="reference internal" href="../api/gallery/portfolio/mean_variance/plot_03_merton_analytic_frontier.html"><span class="doc">Merton’s analytic frontier</span></a></p>
   <div class="sphx-glr-thumbnail-title">Merton's analytic frontier</div>
 </div></div></section>
+<section id="rosenberg-s-fundamental-factor-risk-model">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">1974 – Rosenberg’s Fundamental Factor Risk Model</a><a class="headerlink" href="#rosenberg-s-fundamental-factor-risk-model" title="Link to this heading">#</a></h2>
+<p>Sharpe’s single index explains why stocks move together through the
+market alone, but banks also move with banks and small firms with small
+firms. Barr Rosenberg, at Berkeley, let observable characteristics
+(industry membership, size, value, leverage) define each company’s
+exposures to a set of common factors, and estimated the factors’ returns
+each period by a cross-sectional regression of stock returns on those
+exposures. The covariance matrix follows from a small factor covariance
+and a diagonal of specific variances. His firm, Barra, made the model
+the industry’s standard risk tool, and its language of factor and
+specific risk.</p>
+<div class="math notranslate nohighlight">
+\[r_t = X_t f_t + u_t, \qquad \Sigma = XFX' + \operatorname{diag}(s_1^2, \dots, s_d^2)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.portfolio.systems.covariance.fundamental_factor_covariance()</span></code>,
+by weighted least squares in every period, returning a
+<a class="reference internal" href="../api/portfolio.html#financialkit.portfolio.FactorRiskResult" title="financialkit.portfolio.core.base.FactorRiskResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorRiskResult</span></code></a> with the
+factor returns and a factor/specific risk decomposition. The example
+recovers the factor returns, decomposes three portfolios’ risk and shows
+that minimum-variance portfolios built on the model forecast their own
+risk where the sample covariance’s understate it more than fivefold.</p>
+<p><em>References:</em> B. Rosenberg, “Extra-Market Components of Covariance in
+Security Returns,” <em>J. Financial Quant. Anal.</em> 9 (1974) 263-274;
+R. C. Grinold and R. N. Kahn, <em>Active Portfolio Management</em>, 2nd ed.,
+McGraw-Hill (2000), Ch. 3.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sharpe&#x27;s single index cannot tell a bank from a utility once their betas match. Barr Rosenberg (1974) let the observable characteristics of a company, its industry, size and value, define its exposures X to a handful of common factors. Each month a cross-sectional regression of the stock returns on those exposures estimates the factor returns f_t, and the covariance matrix is rebuilt from them:"><img alt="" src="../_images/sphx_glr_plot_03_rosenberg_factor_model_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/portfolio/covariance/plot_03_rosenberg_factor_model.html"><span class="doc">Rosenberg’s fundamental factor risk model (Barra)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rosenberg's fundamental factor risk model (Barra)</div>
+</div></div></section>
 <section id="black-and-jones-s-constant-proportion-portfolio-insurance">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">1987 – Black and Jones’s Constant Proportion Portfolio Insurance</a><a class="headerlink" href="#black-and-jones-s-constant-proportion-portfolio-insurance" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">1987 – Black and Jones’s Constant Proportion Portfolio Insurance</a><a class="headerlink" href="#black-and-jones-s-constant-proportion-portfolio-insurance" title="Link to this heading">#</a></h2>
 <p>Option-based portfolio insurance needed a model and a maturity. Fischer
 Black and Robert Jones proposed a rule that needs neither: keep a
 multiple <span class="math notranslate nohighlight">\(m\)</span> of the cushion above a floor in stocks and the rest
@@ -700,7 +773,7 @@ of Constant Proportion Portfolio Insurance,” <em>J. Econ. Dyn. Control</em> 16
   <div class="sphx-glr-thumbnail-title">Black and Jones's constant proportion portfolio insurance</div>
 </div></div></section>
 <section id="grinold-s-fundamental-law-of-active-management">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">1989 – Grinold’s Fundamental Law of Active Management</a><a class="headerlink" href="#grinold-s-fundamental-law-of-active-management" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1989 – Grinold’s Fundamental Law of Active Management</a><a class="headerlink" href="#grinold-s-fundamental-law-of-active-management" title="Link to this heading">#</a></h2>
 <p>Richard Grinold, at BARRA, asked where an active manager’s information
 ratio comes from. If each forecast correlates with the outcome by the
 information coefficient <span class="math notranslate nohighlight">\(IC\)</span> and the manager makes <span class="math notranslate nohighlight">\(BR\)</span>
@@ -722,7 +795,7 @@ Management,” <em>J. Portfolio Mgmt.</em> 15 (1989) 30-37.</p>
   <div class="sphx-glr-thumbnail-title">Grinold's fundamental law of active management</div>
 </div></div></section>
 <section id="black-and-litterman-s-global-portfolio-optimization">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">1992 – Black and Litterman’s Global Portfolio Optimization</a><a class="headerlink" href="#black-and-litterman-s-global-portfolio-optimization" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">1992 – Black and Litterman’s Global Portfolio Optimization</a><a class="headerlink" href="#black-and-litterman-s-global-portfolio-optimization" title="Link to this heading">#</a></h2>
 <p>Mean-variance weights swing wildly with small changes in expected
 returns, and historical averages give absurd portfolios. Fischer Black
 and Robert Litterman, at Goldman Sachs, began instead from the returns
@@ -748,7 +821,7 @@ Goldman Sachs (1999).</p>
   <div class="sphx-glr-thumbnail-title">Black-Litterman: equilibrium plus views</div>
 </div></div></section>
 <section id="the-sortino-ratio">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">1994 – The Sortino Ratio</a><a class="headerlink" href="#the-sortino-ratio" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">1994 – The Sortino Ratio</a><a class="headerlink" href="#the-sortino-ratio" title="Link to this heading">#</a></h2>
 <p>Investors fear losses, not volatility. Frank Sortino and Lee Price
 replaced the standard deviation in Sharpe’s ratio by the <em>downside
 deviation</em>, the root mean square shortfall below a minimum acceptable
@@ -770,7 +843,7 @@ Returns,” <em>Amer. Econ. Rev.</em> 67 (1977) 116-126.</p>
   <div class="sphx-glr-thumbnail-title">The Sortino ratio</div>
 </div></div></section>
 <section id="michaud-s-resampled-efficiency">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">1998 – Michaud’s Resampled Efficiency</a><a class="headerlink" href="#michaud-s-resampled-efficiency" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">1998 – Michaud’s Resampled Efficiency</a><a class="headerlink" href="#michaud-s-resampled-efficiency" title="Link to this heading">#</a></h2>
 <p>Richard Michaud called mean-variance optimizers “error maximizers”: they
 put the most weight on the assets whose returns were most overestimated.
 He proposed treating the estimates as one draw among many: resample
@@ -789,7 +862,7 @@ Enigma: Is ‘Optimized’ Optimal?” <em>Financial Analysts J.</em> 45 (1989) 
   <div class="sphx-glr-thumbnail-title">Michaud's resampled efficiency</div>
 </div></div></section>
 <section id="rockafellar-and-uryasev-s-cvar-optimization">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">2000 – Rockafellar and Uryasev’s CVaR Optimization</a><a class="headerlink" href="#rockafellar-and-uryasev-s-cvar-optimization" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2000 – Rockafellar and Uryasev’s CVaR Optimization</a><a class="headerlink" href="#rockafellar-and-uryasev-s-cvar-optimization" title="Link to this heading">#</a></h2>
 <p>Value at risk is not convex in the weights, so minimizing it is hard.
 R. Tyrrell Rockafellar and Stanislav Uryasev introduced an auxiliary
 function whose minimum over one extra variable is the conditional value
@@ -810,8 +883,35 @@ Conditional Value-at-Risk,” <em>J. Risk</em> 2 (2000) 21-41.</p>
 <p><a class="reference internal" href="../api/gallery/portfolio/risk_based/plot_01_cvar_optimization.html"><span class="doc">Rockafellar-Uryasev CVaR optimization</span></a></p>
   <div class="sphx-glr-thumbnail-title">Rockafellar-Uryasev CVaR optimization</div>
 </div></div></section>
+<section id="goldfarb-and-iyengar-s-robust-portfolio-selection">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2003 – Goldfarb and Iyengar’s Robust Portfolio Selection</a><a class="headerlink" href="#goldfarb-and-iyengar-s-robust-portfolio-selection" title="Link to this heading">#</a></h2>
+<p>Donald Goldfarb and Garud Iyengar, at Columbia, brought robust
+optimization to portfolio choice. Instead of plugging point estimates
+into the optimizer, they let the expected returns and the factor
+loadings range over the confidence regions of the regressions that
+estimate them, and optimized the worst case. For boxes around the means
+and ellipsoids around the loadings the worst case is explicit and the
+problem stays a second-order cone program, as easy as the classical
+one: estimation error becomes a charge on the size of each position.</p>
+<div class="math notranslate nohighlight">
+\[\max_{\mathbf 1'w = 1}\; w'\hat\mu - \gamma_\mu'|w|
+- \frac{\gamma}{2}\left[\left(\|F^{1/2}\hat B'w\| + \rho'|w|\right)^2 + w'Dw\right]\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.portfolio.systems.bayesian.robust_portfolio()</span></code>,
+solved by <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html#scipy.optimize.minimize" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code></a> (SLSQP) with the weights split
+into long and short parts, returning a
+<a class="reference internal" href="../api/portfolio.html#financialkit.portfolio.RobustPortfolioResult" title="financialkit.portfolio.core.base.RobustPortfolioResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustPortfolioResult</span></code></a> with the
+worst-case moments; the tests construct the worst-case inputs and check
+that they attain them. The example sizes the uncertainty sets from
+regression standard errors and compares the true utility of robust and
+nominal portfolios over repeated estimation.</p>
+<p><em>References:</em> D. Goldfarb and G. Iyengar, “Robust Portfolio Selection
+Problems,” <em>Math. Oper. Res.</em> 28 (2003) 1-38.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A mean-variance optimizer treats estimated expected returns and factor loadings as exact, so it bets hardest on the assets whose estimates happen to be most flattering. Donald Goldfarb and Garud Iyengar (2003) let each input range over the confidence region its regression gives and maximized the worst case instead. For a box around each mean and an ellipsoid around each asset&#x27;s factor loadings the worst case is explicit,"><img alt="" src="../_images/sphx_glr_plot_03_robust_optimization_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/portfolio/bayesian/plot_03_robust_optimization.html"><span class="doc">Goldfarb-Iyengar robust portfolio selection</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Goldfarb-Iyengar robust portfolio selection</div>
+</div></div></section>
 <section id="ledoit-and-wolf-s-shrinkage">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">2004 – Ledoit and Wolf’s Shrinkage</a><a class="headerlink" href="#ledoit-and-wolf-s-shrinkage" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2004 – Ledoit and Wolf’s Shrinkage</a><a class="headerlink" href="#ledoit-and-wolf-s-shrinkage" title="Link to this heading">#</a></h2>
 <p>When the number of assets is comparable to the number of observations,
 the sample covariance matrix is badly conditioned: its smallest
 eigenvalues are far too small, and an optimizer exploits them. Olivier
@@ -837,7 +937,7 @@ Covariance Matrix,” <em>J. Portfolio Mgmt.</em> 30 (2004) 110-119.</p>
   <div class="sphx-glr-thumbnail-title">Ledoit-Wolf shrinkage</div>
 </div></div></section>
 <section id="choueifaty-and-coignard-s-most-diversified-portfolio">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">2008 – Choueifaty and Coignard’s Most-Diversified Portfolio</a><a class="headerlink" href="#choueifaty-and-coignard-s-most-diversified-portfolio" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2008 – Choueifaty and Coignard’s Most-Diversified Portfolio</a><a class="headerlink" href="#choueifaty-and-coignard-s-most-diversified-portfolio" title="Link to this heading">#</a></h2>
 <p>Yves Choueifaty and Yves Coignard measured diversification by the ratio
 of a portfolio’s weighted average volatility to its actual volatility,
 and built the portfolio that maximizes it. It needs no expected
@@ -859,7 +959,7 @@ Diversification,” <em>J. Portfolio Mgmt.</em> 35 (2008) 40-51.</p>
   <div class="sphx-glr-thumbnail-title">Choueifaty's most-diversified portfolio</div>
 </div></div></section>
 <section id="demiguel-garlappi-and-uppal-optimal-versus-naive-diversification">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">2009 – DeMiguel, Garlappi and Uppal: Optimal Versus Naive Diversification</a><a class="headerlink" href="#demiguel-garlappi-and-uppal-optimal-versus-naive-diversification" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2009 – DeMiguel, Garlappi and Uppal: Optimal Versus Naive Diversification</a><a class="headerlink" href="#demiguel-garlappi-and-uppal-optimal-versus-naive-diversification" title="Link to this heading">#</a></h2>
 <p>Victor DeMiguel, Lorenzo Garlappi and Raman Uppal ran fourteen optimized
 portfolio rules out of sample on seven datasets and compared them with
 dividing wealth equally. None beat 1/N consistently in Sharpe ratio or
@@ -881,7 +981,7 @@ Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?”
   <div class="sphx-glr-thumbnail-title">DeMiguel-Garlappi-Uppal: optimal versus 1/N</div>
 </div></div></section>
 <section id="maillard-roncalli-and-teiletche-s-risk-parity">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">2010 – Maillard, Roncalli and Teiletche’s Risk Parity</a><a class="headerlink" href="#maillard-roncalli-and-teiletche-s-risk-parity" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2010 – Maillard, Roncalli and Teiletche’s Risk Parity</a><a class="headerlink" href="#maillard-roncalli-and-teiletche-s-risk-parity" title="Link to this heading">#</a></h2>
 <p>Risk parity funds had grown since Bridgewater’s All Weather fund (1996),
 but without a theory. Sébastien Maillard, Thierry Roncalli and Jérôme
 Teiletche characterized the equal risk contribution portfolio, in which
@@ -905,8 +1005,35 @@ Risk Parity Weights,” SSRN 2297383 (2013).</p>
 <p><a class="reference internal" href="../api/gallery/portfolio/risk_based/plot_03_risk_parity.html"><span class="doc">Maillard-Roncalli-Teiletche risk parity</span></a></p>
   <div class="sphx-glr-thumbnail-title">Maillard-Roncalli-Teiletche risk parity</div>
 </div></div></section>
+<section id="garleanu-and-pedersen-dynamic-trading-with-transaction-costs">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2013 – Gârleanu and Pedersen: Dynamic Trading with Transaction Costs</a><a class="headerlink" href="#garleanu-and-pedersen-dynamic-trading-with-transaction-costs" title="Link to this heading">#</a></h2>
+<p>Nicolae Gârleanu and Lasse Pedersen solved the multi-period
+mean-variance problem with predictable returns and quadratic trading
+costs in closed form. When costs are proportional to risk, the optimal
+position moves a constant fraction of the way towards an <em>aim
+portfolio</em>, itself a blend of today’s and tomorrow’s Markowitz
+portfolios that weights each return predictor by how slowly it decays.
+Fast signals, which are gone before a slowly built position can profit
+from them, count for less. The rule gave quantitative managers a
+principled way to trade alpha against costs.</p>
+<div class="math notranslate nohighlight">
+\[x_t = \left(1 - \frac{a}{\lambda}\right)x_{t-1} + \frac{a}{\lambda}\,
+(\gamma\Sigma)^{-1}B\left(I + \frac{a}{\gamma}\Phi\right)^{-1}f_t\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.portfolio.systems.growth.garleanu_pedersen()</span></code>,
+returning a <a class="reference internal" href="../api/portfolio.html#financialkit.portfolio.DynamicTradingPolicy" title="financialkit.portfolio.core.base.DynamicTradingPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicTradingPolicy</span></code></a>
+that gives the aim, Markowitz and optimal positions along a path of
+predictors; the tests check it against value iteration on the Bellman
+equation. The example trades a fast and a slow signal and shows that the
+rule beats trading any fixed fraction of the way to Markowitz.</p>
+<p><em>References:</em> N. Gârleanu and L. H. Pedersen, “Dynamic Trading with
+Predictable Returns and Transaction Costs,” <em>J. Finance</em> 68 (2013)
+2309-2340, Propositions 2 and 4.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A fund trades on two return predictors: a fast one that decays with a half-life of five days and a slow one with a half-life of a year. With no trading costs the best position is Markowitz&#x27;s, (\gamma\Sigma)^{-1}Bf_t, and it chases every move of the fast signal. Nicolae Gârleanu and Lasse Pedersen (2013) solved the dynamic problem with quadratic costs \tfrac12\lambda\,\Delta x&#x27;\Sigma\Delta x in closed form. The optimal rule is to aim in front of the target and trade partially towards the aim:"><img alt="" src="../_images/sphx_glr_plot_04_garleanu_pedersen_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/portfolio/growth/plot_04_garleanu_pedersen.html"><span class="doc">Gârleanu-Pedersen: trading with transaction costs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gârleanu-Pedersen: trading with transaction costs</div>
+</div></div></section>
 <section id="lopez-de-prado-s-hierarchical-risk-parity">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">2016 – Lopez de Prado’s Hierarchical Risk Parity</a><a class="headerlink" href="#lopez-de-prado-s-hierarchical-risk-parity" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">2016 – Lopez de Prado’s Hierarchical Risk Parity</a><a class="headerlink" href="#lopez-de-prado-s-hierarchical-risk-parity" title="Link to this heading">#</a></h2>
 <p>Marcos Lopez de Prado argued that quadratic optimizers fail because they
 invert a noisy covariance matrix, treating every asset as a substitute
 for every other. His hierarchical risk parity clusters assets by
@@ -926,7 +1053,7 @@ Outperform Out of Sample,” <em>J. Portfolio Mgmt.</em> 42 (2016) 59-69.</p>
   <div class="sphx-glr-thumbnail-title">Lopez de Prado's hierarchical risk parity</div>
 </div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id19" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/portfolio.html"><span class="doc">financialkit.portfolio</span></a></p></li>
 <li><p><a class="reference internal" href="risk_breakthroughs.html"><span class="doc">Breakthroughs in Risk Measurement</span></a></p></li>
@@ -970,7 +1097,7 @@ Outperform Out of Sample,” <em>J. Portfolio Mgmt.</em> 42 (2016) 59-69.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -989,16 +1116,19 @@ Outperform Out of Sample,” <em>J. Portfolio Mgmt.</em> 42 (2016) 59-69.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sharpe-ratio">1966 – The Sharpe Ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merton-s-portfolio-problem">1969 – Merton’s Portfolio Problem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merton-s-analytic-frontier">1972 – Merton’s Analytic Frontier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rosenberg-s-fundamental-factor-risk-model">1974 – Rosenberg’s Fundamental Factor Risk Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#black-and-jones-s-constant-proportion-portfolio-insurance">1987 – Black and Jones’s Constant Proportion Portfolio Insurance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grinold-s-fundamental-law-of-active-management">1989 – Grinold’s Fundamental Law of Active Management</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#black-and-litterman-s-global-portfolio-optimization">1992 – Black and Litterman’s Global Portfolio Optimization</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sortino-ratio">1994 – The Sortino Ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#michaud-s-resampled-efficiency">1998 – Michaud’s Resampled Efficiency</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rockafellar-and-uryasev-s-cvar-optimization">2000 – Rockafellar and Uryasev’s CVaR Optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goldfarb-and-iyengar-s-robust-portfolio-selection">2003 – Goldfarb and Iyengar’s Robust Portfolio Selection</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ledoit-and-wolf-s-shrinkage">2004 – Ledoit and Wolf’s Shrinkage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choueifaty-and-coignard-s-most-diversified-portfolio">2008 – Choueifaty and Coignard’s Most-Diversified Portfolio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demiguel-garlappi-and-uppal-optimal-versus-naive-diversification">2009 – DeMiguel, Garlappi and Uppal: Optimal Versus Naive Diversification</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maillard-roncalli-and-teiletche-s-risk-parity">2010 – Maillard, Roncalli and Teiletche’s Risk Parity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#garleanu-and-pedersen-dynamic-trading-with-transaction-costs">2013 – Gârleanu and Pedersen: Dynamic Trading with Transaction Costs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lopez-de-prado-s-hierarchical-risk-parity">2016 – Lopez de Prado’s Hierarchical Risk Parity</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
@@ -1025,9 +1155,9 @@ Outperform Out of Sample,” <em>J. Portfolio Mgmt.</em> 42 (2016) 59-69.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1047,7 +1177,7 @@ Outperform Out of Sample,” <em>J. Portfolio Mgmt.</em> 42 (2016) 59-69.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1060,7 +1190,7 @@ Outperform Out of Sample,” <em>J. Portfolio Mgmt.</em> 42 (2016) 59-69.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

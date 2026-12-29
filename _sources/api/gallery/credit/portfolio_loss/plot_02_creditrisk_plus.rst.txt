@@ -29,7 +29,7 @@ produces the whole loss distribution exactly, without simulation. The
 factor's volatility :math:`\sigma` fattens the tail without changing the
 expected loss.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-35
+.. GENERATED FROM PYTHON SOURCE LINES 15-39
 
 .. code-block:: Python
 
@@ -45,6 +45,7 @@ expected loss.
     unit = 50_000.0
 
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+    dists = []
     for a, sigma in zip(ax, (0.0, 1.0), strict=True):
         dist = creditrisk_plus(exposures, pds, sigma=sigma, unit=unit)
         plot_loss_distribution(dist, alpha=0.999, ax=a, log=True)
@@ -52,6 +53,9 @@ expected loss.
         a.set_xlim(0, 2.5e7)
         a.set_ylim(1e-8, 1)
         print(f"sigma = {sigma}: EL {dist.mean:,.0f}, sd {dist.std:,.0f}, 99.9% UL {dist.unexpected_loss(0.999):,.0f}")
+        dists.append(dist)
+    assert abs(dists[1].mean / dists[0].mean - 1) < 1e-5
+    assert dists[1].std > 1.5 * dists[0].std and dists[1].unexpected_loss(0.999) > 1.5 * dists[0].unexpected_loss(0.999)
 
 
 
@@ -72,20 +76,23 @@ expected loss.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-38
+.. GENERATED FROM PYTHON SOURCE LINES 40-42
 
 Tail probabilities
 ------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-50
+.. GENERATED FROM PYTHON SOURCE LINES 42-57
 
 .. code-block:: Python
 
 
     fig, ax = plt.subplots(figsize=(7, 4))
+    tail_1e7 = []
     for sigma in (0.0, 0.5, 1.0, 1.5):
         d = creditrisk_plus(exposures, pds, sigma=sigma, unit=unit)
         ax.semilogy(d.losses, 1 - np.cumsum(d.pmf), label=f"sigma = {sigma}")
+        tail_1e7.append(1 - np.sum(d.pmf[d.losses <= 1e7]))
+    assert np.all(np.diff(tail_1e7) > 0)
     ax.set_xlim(0, 3e7)
     ax.set_ylim(1e-6, 1)
     ax.set_xlabel("loss")
@@ -108,7 +115,7 @@ Tail probabilities
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.318 seconds)
+   **Total running time of the script:** (0 minutes 0.424 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_portfolio_loss_plot_02_creditrisk_plus.py:

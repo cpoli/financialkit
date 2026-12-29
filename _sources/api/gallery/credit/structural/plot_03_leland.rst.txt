@@ -29,7 +29,7 @@ Firm value, unlevered assets plus tax shields minus expected bankruptcy
 costs, is maximised at a coupon that sets the optimal leverage; in
 Leland's base case this is about 75% with a 75 bp spread.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-24
+.. GENERATED FROM PYTHON SOURCE LINES 15-25
 
 .. code-block:: Python
 
@@ -41,6 +41,7 @@ Leland's base case this is about 75% with a 75 bp spread.
     r, sigma, tau, alpha = 0.06, 0.20, 0.35, 0.50
     C_star, best = leland_optimal_coupon(100.0, r, sigma, tau, alpha)
     print(f"optimal coupon {C_star:.2f}: leverage {best.leverage:.1%}, spread {1e4 * best.credit_spread:.0f} bp, V_B = {best.default_barrier:.1f}")
+    assert abs(best.leverage - 0.75) < 0.005 and abs(best.credit_spread - 0.0075) < 1e-4
 
 
 
@@ -55,12 +56,12 @@ Leland's base case this is about 75% with a 75 bp spread.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-27
+.. GENERATED FROM PYTHON SOURCE LINES 26-28
 
 Equity is an option that shareholders exercise by defaulting
 ------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-40
+.. GENERATED FROM PYTHON SOURCE LINES 28-43
 
 .. code-block:: Python
 
@@ -69,6 +70,8 @@ Equity is an option that shareholders exercise by defaulting
     fig, ax = plt.subplots(figsize=(7, 4))
     for VB, ls in ((best.default_barrier, "-"), (0.8 * best.default_barrier, "--"), (1.2 * best.default_barrier, ":")):
         E = [leland_model(v, C_star, r, sigma, tau, alpha, VB).equity if v > VB else 0.0 for v in V]
+        slope = leland_model(VB * (1 + 1e-4), C_star, r, sigma, tau, alpha, VB).equity / (VB * 1e-4)
+        assert abs(slope) < 1e-3 if VB == best.default_barrier else abs(slope) > 0.1
         ax.plot(V, E, ls=ls, label=f"default at V_B = {VB:.1f}")
     ax.axhline(0, color="0.5", lw=0.8)
     ax.set_xlabel("asset value V")
@@ -91,22 +94,23 @@ Equity is an option that shareholders exercise by defaulting
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1165641a0>
+    <matplotlib.legend.Legend object at 0x107f63680>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 The trade-off of capital structure
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-59
+.. GENERATED FROM PYTHON SOURCE LINES 46-63
 
 .. code-block:: Python
 
 
     coupons = np.linspace(0.2, 14, 120)
     res = [leland_model(100.0, c, r, sigma, tau, alpha) for c in coupons]
+    assert max(x.firm_value for x in res) <= best.firm_value
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     ax[0].plot(coupons, [x.firm_value for x in res], label="firm value")
     ax[0].plot(coupons, [x.debt for x in res], label="debt")
@@ -135,7 +139,7 @@ The trade-off of capital structure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.085 seconds)
+   **Total running time of the script:** (0 minutes 0.083 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_structural_plot_03_leland.py:

@@ -57,7 +57,7 @@ scaled noncentral chi-square, which allows exact simulation.
 Level-dependent volatility keeps rates positive
 -----------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-42
+.. GENERATED FROM PYTHON SOURCE LINES 30-43
 
 .. code-block:: Python
 
@@ -72,6 +72,7 @@ Level-dependent volatility keeps rates positive
     axes[0].set_xlabel("r(10) (%)")
     axes[0].legend()
     print(f"P(r(10) < 0): Vasicek {np.mean(r_vas[:, -1] < 0):.2%}, CIR {np.mean(r_cir[:, -1] < 0):.2%}")
+    assert np.all(r_cir >= 0) and np.mean(r_vas[:, -1] < 0) > 0.005
 
 
 
@@ -91,12 +92,12 @@ Level-dependent volatility keeps rates positive
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-45
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 Yield curves
 ------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-54
+.. GENERATED FROM PYTHON SOURCE LINES 46-55
 
 .. code-block:: Python
 
@@ -122,17 +123,18 @@ Yield curves
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-57
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 Exact and Euler simulation against the closed form
 --------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-70
+.. GENERATED FROM PYTHON SOURCE LINES 58-72
 
 .. code-block:: Python
 
 
     res = monte_carlo_bond_prices(cir, np.arange(1.0, 11.0), n_steps=100, n_paths=10_000, rng=1)
+    assert np.abs(res.z_scores).max() < 3
     axes[2].plot(res.maturities, res.z_scores, "o-", label="exact sampling")
     times, r = cir.simulate(10.0, 100, 10_000, rng=1, method="euler")
     D = path_discount_factors(times, r)[:, 10::10]
@@ -154,7 +156,7 @@ Exact and Euler simulation against the closed form
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.512 seconds)
+   **Total running time of the script:** (0 minutes 0.329 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_short_rate_plot_05_cir.py:

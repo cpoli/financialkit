@@ -48,12 +48,14 @@ root is unique; it exists only for prices strictly inside them.
 Hull's example (Section 15.11)
 ------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-24
+.. GENERATED FROM PYTHON SOURCE LINES 21-26
 
 .. code-block:: Python
 
 
-    print(f"implied vol of a 1.875 call (S = 21, K = 20, r = 10%, 3 months): {implied_volatility(1.875, 21.0, 20.0, 0.25, 0.10):.4f}")
+    hull_iv = implied_volatility(1.875, 21.0, 20.0, 0.25, 0.10)
+    print(f"implied vol of a 1.875 call (S = 21, K = 20, r = 10%, 3 months): {hull_iv:.4f}")
+    assert np.isclose(black_scholes_price(21.0, 20.0, 0.25, 0.10, hull_iv), 1.875)
 
 
 
@@ -68,12 +70,12 @@ Hull's example (Section 15.11)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-27
+.. GENERATED FROM PYTHON SOURCE LINES 27-29
 
 The price is monotone in volatility, so the inverse is unique
 -------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-48
+.. GENERATED FROM PYTHON SOURCE LINES 29-51
 
 .. code-block:: Python
 
@@ -85,6 +87,7 @@ The price is monotone in volatility, so the inverse is unique
     target = 4.0
     iv = implied_volatility(target, S, K, T, r)
     print(f"a {target} call has implied volatility {iv:.4f}")
+    assert np.isclose(black_scholes_price(S, K, T, r, iv), target) and np.all(np.diff(prices) > 0)
 
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(sigmas, prices, label="Black-Scholes price")
@@ -116,12 +119,12 @@ The price is monotone in volatility, so the inverse is unique
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 52-54
 
 Prices outside the bounds have no implied volatility
 ----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-58
+.. GENERATED FROM PYTHON SOURCE LINES 54-63
 
 .. code-block:: Python
 
@@ -130,6 +133,8 @@ Prices outside the bounds have no implied volatility
         implied_volatility(0.5 * lo, S, 80.0, T, r)
     except ValueError as err:
         print("ValueError:", err)
+    else:
+        raise AssertionError("a price below Merton's lower bound must have no implied volatility")
 
     plt.show()
 
@@ -148,7 +153,7 @@ Prices outside the bounds have no implied volatility
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.048 seconds)
+   **Total running time of the script:** (0 minutes 0.060 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_implied_vol_plot_01_implied_volatility.py:

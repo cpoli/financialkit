@@ -59,7 +59,7 @@ A random walk and an index with autocorrelated returns
 Twenty-four years of weekly returns. The second series has first-order
 autocorrelation 0.3, like Lo and MacKinlay's equal-weighted index.
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-47
+.. GENERATED FROM PYTHON SOURCE LINES 32-50
 
 .. code-block:: Python
 
@@ -76,6 +76,9 @@ autocorrelation 0.3, like Lo and MacKinlay's equal-weighted index.
         res = variance_ratio(p, q=qs)
         plot_variance_ratio(res, ax=ax, label=name)
         print(f"{name}: VR = {res.ratio.round(2)}, z* = {res.z_robust.round(1)}")
+    walk_res, index_res = variance_ratio(walk, q=qs), variance_ratio(index, q=qs)
+    assert np.all(np.abs(walk_res.z_robust) < 1.96)
+    assert np.all(index_res.z_robust > 1.96) and abs(index_res.ratio[0] - 1.3) < 0.1  # VR(2) = 1 + rho_1
     ax.set_title("Variance ratios with the 95% random-walk band")
 
 
@@ -98,7 +101,7 @@ autocorrelation 0.3, like Lo and MacKinlay's equal-weighted index.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-53
+.. GENERATED FROM PYTHON SOURCE LINES 51-56
 
 Robustness to volatility clustering
 -----------------------------------
@@ -106,7 +109,7 @@ Under GJR-GARCH increments the random walk holds, but the homoskedastic
 :math:`z(2)` is too dispersed; the robust :math:`z^*(2)` stays close to
 standard normal.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-68
+.. GENERATED FROM PYTHON SOURCE LINES 56-73
 
 .. code-block:: Python
 
@@ -123,7 +126,9 @@ standard normal.
     ax.plot(g, np.exp(-(g**2) / 2) / np.sqrt(2 * np.pi), "k", label="N(0, 1)")
     ax.set_xlabel("statistic under the null")
     ax.legend()
-    print(f"rejection rate at 5%: z {np.mean(np.abs(z) > 1.96):.2f}, z* {np.mean(np.abs(zr) > 1.96):.2f}")
+    rate_z, rate_zr = np.mean(np.abs(z) > 1.96), np.mean(np.abs(zr) > 1.96)
+    print(f"rejection rate at 5%: z {rate_z:.2f}, z* {rate_zr:.2f}")
+    assert rate_z > 0.1 and abs(rate_zr - 0.05) < 0.04  # three binomial standard errors
     plt.show()
 
 
@@ -146,7 +151,7 @@ standard normal.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.703 seconds)
+   **Total running time of the script:** (0 minutes 0.766 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_efficiency_plot_04_lo_mackinlay.py:

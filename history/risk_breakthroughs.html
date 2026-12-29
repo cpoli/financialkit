@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/risk_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/risk_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -490,15 +530,19 @@ understood, expected shortfall. This chronology traces the ideas behind
 <li><p><a class="reference internal" href="#riskmetrics-parametric-var" id="id7">1994 – RiskMetrics: Parametric VaR</a></p></li>
 <li><p><a class="reference internal" href="#kupiec-s-proportion-of-failures-test" id="id8">1995 – Kupiec’s Proportion-of-Failures Test</a></p></li>
 <li><p><a class="reference internal" href="#basel-historical-var-and-the-traffic-light" id="id9">1996 – Basel: Historical VaR and the Traffic Light</a></p></li>
-<li><p><a class="reference internal" href="#pritsker-monte-carlo-var" id="id10">1997 – Pritsker: Monte Carlo VaR</a></p></li>
-<li><p><a class="reference internal" href="#boudoukh-richardson-and-whitelaw-hybrid-var" id="id11">1998 – Boudoukh, Richardson and Whitelaw: Hybrid VaR</a></p></li>
-<li><p><a class="reference internal" href="#christoffersen-s-independence-test" id="id12">1998 – Christoffersen’s Independence Test</a></p></li>
-<li><p><a class="reference internal" href="#artzner-delbaen-eber-and-heath-coherent-risk-measures" id="id13">1999 – Artzner, Delbaen, Eber and Heath: Coherent Risk Measures</a></p></li>
-<li><p><a class="reference internal" href="#barone-adesi-filtered-historical-simulation" id="id14">1999 – Barone-Adesi: Filtered Historical Simulation</a></p></li>
-<li><p><a class="reference internal" href="#tasche-euler-risk-allocation" id="id15">1999 – Tasche: Euler Risk Allocation</a></p></li>
-<li><p><a class="reference internal" href="#acerbi-and-tasche-expected-shortfall" id="id16">2002 – Acerbi and Tasche: Expected Shortfall</a></p></li>
-<li><p><a class="reference internal" href="#demarta-and-mcneil-the-t-copula" id="id17">2005 – Demarta and McNeil: The t Copula</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id18">See Also</a></p></li>
+<li><p><a class="reference internal" href="#rouvinez-delta-gamma-var" id="id10">1997 – Rouvinez: Delta-Gamma VaR</a></p></li>
+<li><p><a class="reference internal" href="#pritsker-monte-carlo-var" id="id11">1997 – Pritsker: Monte Carlo VaR</a></p></li>
+<li><p><a class="reference internal" href="#boudoukh-richardson-and-whitelaw-hybrid-var" id="id12">1998 – Boudoukh, Richardson and Whitelaw: Hybrid VaR</a></p></li>
+<li><p><a class="reference internal" href="#christoffersen-s-independence-test" id="id13">1998 – Christoffersen’s Independence Test</a></p></li>
+<li><p><a class="reference internal" href="#artzner-delbaen-eber-and-heath-coherent-risk-measures" id="id14">1999 – Artzner, Delbaen, Eber and Heath: Coherent Risk Measures</a></p></li>
+<li><p><a class="reference internal" href="#barone-adesi-filtered-historical-simulation" id="id15">1999 – Barone-Adesi: Filtered Historical Simulation</a></p></li>
+<li><p><a class="reference internal" href="#bangia-diebold-schuermann-and-stroughair-liquidity-adjusted-var" id="id16">1999 – Bangia, Diebold, Schuermann and Stroughair: Liquidity-Adjusted VaR</a></p></li>
+<li><p><a class="reference internal" href="#tasche-euler-risk-allocation" id="id17">1999 – Tasche: Euler Risk Allocation</a></p></li>
+<li><p><a class="reference internal" href="#acerbi-and-tasche-expected-shortfall" id="id18">2002 – Acerbi and Tasche: Expected Shortfall</a></p></li>
+<li><p><a class="reference internal" href="#demarta-and-mcneil-the-t-copula" id="id19">2005 – Demarta and McNeil: The t Copula</a></p></li>
+<li><p><a class="reference internal" href="#acerbi-and-szekely-backtesting-expected-shortfall" id="id20">2014 – Acerbi and Szekely: Backtesting Expected Shortfall</a></p></li>
+<li><p><a class="reference internal" href="#frtb-97-5-expected-shortfall-with-liquidity-horizons" id="id21">2016 – FRTB: 97.5% Expected Shortfall with Liquidity Horizons</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id22">See Also</a></p></li>
 </ul>
 </nav>
 <section id="fisher-and-tippett-s-extreme-value-laws">
@@ -711,8 +755,35 @@ for the Use of “Backtesting”</em> (January 1996).</p>
 <p><a class="reference internal" href="../api/gallery/risk/backtesting/plot_02_basel_traffic_light.html"><span class="doc">Basel historical VaR and the traffic light</span></a></p>
   <div class="sphx-glr-thumbnail-title">Basel historical VaR and the traffic light</div>
 </div></div></section>
+<section id="rouvinez-delta-gamma-var">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1997 – Rouvinez: Delta-Gamma VaR</a><a class="headerlink" href="#rouvinez-delta-gamma-var" title="Link to this heading">#</a></h2>
+<p>A second-order Taylor expansion captures the convexity of an option
+book, but its profit and loss is no longer normal, and practitioners
+fitted it by its moments, with Cornish-Fisher. Christophe Rouvinez
+observed that diagonalising the gamma in the metric of the covariance
+turns the quadratic into a sum of independent noncentral chi-squared
+terms, whose characteristic function is known in closed form. One
+Fourier inversion then gives the exact distribution of the
+approximation, and its quantile is the VaR.</p>
+<div class="math notranslate nohighlight">
+\[\varphi(t) = e^{i\theta h t} \prod_k (1 - i\lambda_k t)^{-1/2}
+\exp\left(-\frac{b_k^2 t^2}{2(1 - i\lambda_k t)}\right)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.risk.systems.delta_gamma.delta_gamma_var()</span></code>
+(exact by Gil-Pelaez inversion with <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#scipy.integrate.quad" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.integrate.quad()</span></code></a>, or
+by Cornish-Fisher), <code class="xref py py-func docutils literal notranslate"><span class="pre">delta_gamma_cdf()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">delta_gamma_cumulants()</span></code>.
+The example compares delta-normal, Cornish-Fisher, exact delta-gamma
+and full-revaluation VaR for a short-option book hedged to 90% of its
+delta.</p>
+<p><em>References:</em> C. Rouvinez, “Going Greek with VaR,” <em>Risk</em> 10(2) (1997)
+57-65; J. P. Imhof, “Computing the Distribution of Quadratic Forms in
+Normal Variables,” <em>Biometrika</em> 48 (1961) 419-426.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A delta-normal VaR sees only the first derivatives of an option book, so it misses the convexity that dominates the loss of a short-option position. The second-order approximation"><img alt="" src="../_images/sphx_glr_plot_07_delta_gamma_var_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/risk/var/plot_07_delta_gamma_var.html"><span class="doc">Rouvinez: delta-gamma VaR</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rouvinez: delta-gamma VaR</div>
+</div></div></section>
 <section id="pritsker-monte-carlo-var">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">1997 – Pritsker: Monte Carlo VaR</a><a class="headerlink" href="#pritsker-monte-carlo-var" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">1997 – Pritsker: Monte Carlo VaR</a><a class="headerlink" href="#pritsker-monte-carlo-var" title="Link to this heading">#</a></h2>
 <p>Matthew Pritsker compared the speed and accuracy of delta-normal,
 delta-gamma and full-revaluation Monte Carlo VaR on option portfolios.
 Linear and quadratic approximations failed exactly where options
@@ -736,7 +807,7 @@ Accuracy versus Computational Time,” <em>J. Financial Services Research</em>
   <div class="sphx-glr-thumbnail-title">Pritsker: Monte Carlo VaR for option books</div>
 </div></div></section>
 <section id="boudoukh-richardson-and-whitelaw-hybrid-var">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">1998 – Boudoukh, Richardson and Whitelaw: Hybrid VaR</a><a class="headerlink" href="#boudoukh-richardson-and-whitelaw-hybrid-var" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">1998 – Boudoukh, Richardson and Whitelaw: Hybrid VaR</a><a class="headerlink" href="#boudoukh-richardson-and-whitelaw-hybrid-var" title="Link to this heading">#</a></h2>
 <p>Historical simulation weights every day of its window equally, so it
 reacts slowly to a change in volatility and then jumps when an extreme
 day leaves the window. Jacob Boudoukh, Matthew Richardson and Robert
@@ -755,7 +826,7 @@ Both Worlds,” <em>Risk</em> 11(5) (1998) 64-67.</p>
   <div class="sphx-glr-thumbnail-title">Boudoukh-Richardson-Whitelaw hybrid VaR</div>
 </div></div></section>
 <section id="christoffersen-s-independence-test">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">1998 – Christoffersen’s Independence Test</a><a class="headerlink" href="#christoffersen-s-independence-test" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">1998 – Christoffersen’s Independence Test</a><a class="headerlink" href="#christoffersen-s-independence-test" title="Link to this heading">#</a></h2>
 <p>Peter Christoffersen pointed out that a VaR can have the right number
 of exceptions and still be useless if they all come in the same
 fortnight. He modelled the hit sequence as a two-state Markov chain
@@ -775,7 +846,7 @@ constant and a GARCH VaR on a GARCH market.</p>
   <div class="sphx-glr-thumbnail-title">Christoffersen's independence test</div>
 </div></div></section>
 <section id="artzner-delbaen-eber-and-heath-coherent-risk-measures">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">1999 – Artzner, Delbaen, Eber and Heath: Coherent Risk Measures</a><a class="headerlink" href="#artzner-delbaen-eber-and-heath-coherent-risk-measures" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">1999 – Artzner, Delbaen, Eber and Heath: Coherent Risk Measures</a><a class="headerlink" href="#artzner-delbaen-eber-and-heath-coherent-risk-measures" title="Link to this heading">#</a></h2>
 <p>Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath
 axiomatised what a capital requirement should be: monotone,
 subadditive, positively homogeneous and translation invariant. VaR
@@ -797,7 +868,7 @@ Measures of Risk,” <em>Mathematical Finance</em> 9 (1999) 203-228.</p>
   <div class="sphx-glr-thumbnail-title">Artzner-Delbaen-Eber-Heath: coherent risk measures</div>
 </div></div></section>
 <section id="barone-adesi-filtered-historical-simulation">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">1999 – Barone-Adesi: Filtered Historical Simulation</a><a class="headerlink" href="#barone-adesi-filtered-historical-simulation" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">1999 – Barone-Adesi: Filtered Historical Simulation</a><a class="headerlink" href="#barone-adesi-filtered-historical-simulation" title="Link to this heading">#</a></h2>
 <p>Giovanni Barone-Adesi, Kostas Giannopoulos and Les Vosper divided each
 historical return by its day’s GARCH volatility, giving standardized
 residuals that are close to i.i.d., and rescaled them by tomorrow’s
@@ -818,8 +889,34 @@ Futures Markets</em> 19 (1999) 583-602.</p>
 <p><a class="reference internal" href="../api/gallery/risk/var/plot_06_filtered_historical.html"><span class="doc">Barone-Adesi: filtered historical simulation</span></a></p>
   <div class="sphx-glr-thumbnail-title">Barone-Adesi: filtered historical simulation</div>
 </div></div></section>
+<section id="bangia-diebold-schuermann-and-stroughair-liquidity-adjusted-var">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">1999 – Bangia, Diebold, Schuermann and Stroughair: Liquidity-Adjusted VaR</a><a class="headerlink" href="#bangia-diebold-schuermann-and-stroughair-liquidity-adjusted-var" title="Link to this heading">#</a></h2>
+<p>Market VaR marks a position at the mid price, as if it could be sold
+there. Anil Bangia, Francis Diebold, Til Schuermann and John
+Stroughair added the exogenous cost of liquidation: half the relative
+bid-ask spread, taken at a stressed level, its mean plus a multiple of
+its standard deviation. In their emerging-market currencies this term
+was a large share of the total, so a market VaR understated
+risk by as much, and the understatement grows with the spread’s
+volatility.</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{LVaR} = P\big(1 - e^{\mu - z_\alpha \sigma}\big) + \tfrac12 P\big(\bar S + a\, \sigma_S\big)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.risk.systems.liquidity.liquidity_adjusted_var()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">exogenous_liquidity_cost()</span></code>.
+The example backtests market VaR and LVaR on liquidation losses in a
+market whose spreads widen in sell-offs, and shows the liquidity share
+growing with the spread.</p>
+<p><em>References:</em> A. Bangia, F. X. Diebold, T. Schuermann and J. D.
+Stroughair, “Modeling Liquidity Risk, with Implications for Traditional
+Market Risk Measurement and Management,” Wharton Financial Institutions
+Center working paper 99-06 (1999); “Liquidity on the Outside,” <em>Risk</em>
+12(6) (1999) 68-73.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A market VaR values the position at the mid price. Selling it means crossing half the bid-ask spread, and spreads widen exactly when prices fall. Bangia, Diebold, Schuermann and Stroughair (1999) added the cost of liquidating at a stressed relative spread to a lognormal VaR:"><img alt="" src="../_images/sphx_glr_plot_08_liquidity_adjusted_var_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/risk/var/plot_08_liquidity_adjusted_var.html"><span class="doc">Bangia-Diebold-Schuermann-Stroughair: liquidity-adjusted VaR</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bangia-Diebold-Schuermann-Stroughair: liquidity-adjusted VaR</div>
+</div></div></section>
 <section id="tasche-euler-risk-allocation">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">1999 – Tasche: Euler Risk Allocation</a><a class="headerlink" href="#tasche-euler-risk-allocation" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">1999 – Tasche: Euler Risk Allocation</a><a class="headerlink" href="#tasche-euler-risk-allocation" title="Link to this heading">#</a></h2>
 <p>Dirk Tasche showed that for a risk measure that is homogeneous in the
 position sizes, the Euler contributions
 <span class="math notranslate nohighlight">\(w_i\, \partial \rho / \partial w_i\)</span> add up to the total and are
@@ -842,7 +939,7 @@ Measurement,” working paper, Technische Universität München (1999).</p>
   <div class="sphx-glr-thumbnail-title">Tasche: Euler risk allocation</div>
 </div></div></section>
 <section id="acerbi-and-tasche-expected-shortfall">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">2002 – Acerbi and Tasche: Expected Shortfall</a><a class="headerlink" href="#acerbi-and-tasche-expected-shortfall" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2002 – Acerbi and Tasche: Expected Shortfall</a><a class="headerlink" href="#acerbi-and-tasche-expected-shortfall" title="Link to this heading">#</a></h2>
 <p>“Expected shortfall”, “conditional VaR”, “tail VaR” and “worst
 conditional expectation” were circulating as different definitions,
 some of them not coherent when the distribution has atoms, as every
@@ -867,7 +964,7 @@ Shortfall,” <em>J. Banking Finance</em> 26 (2002) 1487-1503.</p>
   <div class="sphx-glr-thumbnail-title">Acerbi-Tasche expected shortfall</div>
 </div></div></section>
 <section id="demarta-and-mcneil-the-t-copula">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">2005 – Demarta and McNeil: The t Copula</a><a class="headerlink" href="#demarta-and-mcneil-the-t-copula" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2005 – Demarta and McNeil: The t Copula</a><a class="headerlink" href="#demarta-and-mcneil-the-t-copula" title="Link to this heading">#</a></h2>
 <p>The Gaussian copula has no tail dependence: however strong the
 correlation, joint extremes become independent far enough into the
 tail. Stefano Demarta and Alexander McNeil studied the t copula and its
@@ -888,8 +985,59 @@ Copulas,” <em>Int. Statist. Rev.</em> 73 (2005) 111-129.</p>
 <p><a class="reference internal" href="../api/gallery/risk/copulas/plot_02_t_copula_tail_dependence.html"><span class="doc">Demarta-McNeil: the t copula and tail dependence</span></a></p>
   <div class="sphx-glr-thumbnail-title">Demarta-McNeil: the t copula and tail dependence</div>
 </div></div></section>
+<section id="acerbi-and-szekely-backtesting-expected-shortfall">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2014 – Acerbi and Szekely: Backtesting Expected Shortfall</a><a class="headerlink" href="#acerbi-and-szekely-backtesting-expected-shortfall" title="Link to this heading">#</a></h2>
+<p>When Gneiting showed in 2011 that expected shortfall is not
+elicitable, many concluded that it could not be backtested, an awkward
+property for the measure regulators were about to adopt. Carlo Acerbi
+and Balazs Szekely answered with model-free statistics whose
+expectation is zero under a correct forecast and negative when risk is
+underestimated. They found that the critical values of their second
+statistic barely depend on the distribution, which allows a traffic
+light like Basel’s for VaR.</p>
+<div class="math notranslate nohighlight">
+\[Z_2 = \sum_{t=1}^T \frac{X_t I_t}{T (1 - \alpha)\, \mathrm{ES}_t} + 1\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.risk.systems.backtesting.acerbi_szekely_z1()</span></code>,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">acerbi_szekely_z2()</span></code> and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">acerbi_szekely_test()</span></code>, with
+p-values simulated under the model. The example shows that Kupiec’s
+test is blind to tails that are too thin beyond a correct VaR, while
+<span class="math notranslate nohighlight">\(Z_1\)</span> and <span class="math notranslate nohighlight">\(Z_2\)</span> detect them.</p>
+<p><em>References:</em> C. Acerbi and B. Szekely, “Backtesting Expected
+Shortfall,” <em>Risk</em> 27(11) (2014) 76-81; T. Gneiting, “Making and
+Evaluating Point Forecasts,” <em>J. Amer. Statist. Assoc.</em> 106 (2011)
+746-762.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Expected shortfall was long said to be impossible to backtest, because it is not elicitable: no scoring function is minimised by the true ES. Acerbi and Szekely (2014) showed that this does not matter for a test, and proposed statistics with expectation zero under a correct model:"><img alt="" src="../_images/sphx_glr_plot_04_acerbi_szekely_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/risk/backtesting/plot_04_acerbi_szekely.html"><span class="doc">Acerbi-Szekely: backtesting expected shortfall</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Acerbi-Szekely: backtesting expected shortfall</div>
+</div></div></section>
+<section id="frtb-97-5-expected-shortfall-with-liquidity-horizons">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">2016 – FRTB: 97.5% Expected Shortfall with Liquidity Horizons</a><a class="headerlink" href="#frtb-97-5-expected-shortfall-with-liquidity-horizons" title="Link to this heading">#</a></h2>
+<p>After 2008 had shown that a 99% VaR ignores the tail and that ten days
+was far too short to exit many positions, the Basel Committee’s
+Fundamental Review of the Trading Book replaced internal-model VaR with
+a 97.5% expected shortfall, calibrated to a period of stress. Each risk
+factor was assigned a liquidity horizon of 10, 20, 40, 60 or 120 days,
+and ten-day ES figures, with only the less liquid factors shocked, were
+cascaded in quadrature. The level was chosen so that ES and VaR agree
+for normal returns. The difference is in the fat tails.</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{ES} = \sqrt{\mathrm{ES}_T(P)^2 + \sum_{j \ge 2}
+\left(\mathrm{ES}_T(P, j)\sqrt{\frac{LH_j - LH_{j-1}}{T}}\right)^2}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.risk.systems.frtb.frtb_expected_shortfall()</span></code>
+revalues a book on ten-day scenarios once per horizon,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">frtb_es_cascade()</span></code> combines the
+five figures, and <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.risk.visualizers.plot_frtb_cascade()</span></code>
+draws them. The example compares 99% VaR with 97.5% ES and cascades a
+five-factor book.</p>
+<p><em>References:</em> Basel Committee on Banking Supervision, <em>Minimum Capital
+Requirements for Market Risk</em> (January 2016), paragraphs 181-182.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The Basel Committee&#x27;s Fundamental Review of the Trading Book (2016) made two changes to internal-model capital. The 99% VaR became a 97.5% expected shortfall, the same figure for normal returns but much larger when the tail is fat. And the single ten-day horizon became five liquidity horizons, 10 to 120 days, one for each risk factor. Ten-day ES figures are computed with the shocks of ever fewer, ever less liquid factors, and cascaded:"><img alt="" src="../_images/sphx_glr_plot_04_frtb_expected_shortfall_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/risk/expected_shortfall/plot_04_frtb_expected_shortfall.html"><span class="doc">FRTB: 97.5% expected shortfall with liquidity horizons</span></a></p>
+  <div class="sphx-glr-thumbnail-title">FRTB: 97.5% expected shortfall with liquidity horizons</div>
+</div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/risk.html"><span class="doc">financialkit.risk</span></a></p></li>
 <li><p><a class="reference internal" href="options_breakthroughs.html"><span class="doc">Breakthroughs in Option Pricing</span></a></p></li>
@@ -933,7 +1081,7 @@ Copulas,” <em>Int. Statist. Rev.</em> 73 (2005) 111-129.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -954,14 +1102,18 @@ Copulas,” <em>Int. Statist. Rev.</em> 73 (2005) 111-129.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#riskmetrics-parametric-var">1994 – RiskMetrics: Parametric VaR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kupiec-s-proportion-of-failures-test">1995 – Kupiec’s Proportion-of-Failures Test</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basel-historical-var-and-the-traffic-light">1996 – Basel: Historical VaR and the Traffic Light</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rouvinez-delta-gamma-var">1997 – Rouvinez: Delta-Gamma VaR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pritsker-monte-carlo-var">1997 – Pritsker: Monte Carlo VaR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boudoukh-richardson-and-whitelaw-hybrid-var">1998 – Boudoukh, Richardson and Whitelaw: Hybrid VaR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#christoffersen-s-independence-test">1998 – Christoffersen’s Independence Test</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#artzner-delbaen-eber-and-heath-coherent-risk-measures">1999 – Artzner, Delbaen, Eber and Heath: Coherent Risk Measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barone-adesi-filtered-historical-simulation">1999 – Barone-Adesi: Filtered Historical Simulation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bangia-diebold-schuermann-and-stroughair-liquidity-adjusted-var">1999 – Bangia, Diebold, Schuermann and Stroughair: Liquidity-Adjusted VaR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tasche-euler-risk-allocation">1999 – Tasche: Euler Risk Allocation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acerbi-and-tasche-expected-shortfall">2002 – Acerbi and Tasche: Expected Shortfall</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demarta-and-mcneil-the-t-copula">2005 – Demarta and McNeil: The t Copula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acerbi-and-szekely-backtesting-expected-shortfall">2014 – Acerbi and Szekely: Backtesting Expected Shortfall</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frtb-97-5-expected-shortfall-with-liquidity-horizons">2016 – FRTB: 97.5% Expected Shortfall with Liquidity Horizons</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
   </nav></div>
@@ -987,9 +1139,9 @@ Copulas,” <em>Int. Statist. Rev.</em> 73 (2005) 111-129.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1009,7 +1161,7 @@ Copulas,” <em>Int. Statist. Rev.</em> 73 (2005) 111-129.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1022,7 +1174,7 @@ Copulas,” <em>Int. Statist. Rev.</em> 73 (2005) 111-129.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

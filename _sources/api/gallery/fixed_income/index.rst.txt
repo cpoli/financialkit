@@ -5,7 +5,7 @@ Examples
 
 This gallery walks through every public feature of ``financialkit.fixed_income``:
 bond prices and yields, duration and convexity, yield-curve construction,
-immunization and swaps. Each script illustrates one dated breakthrough from
+immunization, swaps, Treasury futures and mortgage pass-throughs. Each script illustrates one dated breakthrough from
 the :doc:`history page </history/fixed_income_breakthroughs>`.
 
 See also the narrative tutorial:
@@ -23,12 +23,16 @@ Sections
 - **duration** -- Macaulay, modified and Fisher-Weil duration, convexity,
   and key rate durations.
 - **curves** -- forward rates, McCulloch splines, bootstrapping,
-  Nelson-Siegel and Svensson fits, and the principal components of curve
-  moves.
+  Nelson-Siegel and Svensson fits, the principal components of curve
+  moves, and OIS discounting with a separate forecasting curve.
 - **immunization** -- Redington's conditions and the Fong-Vasicek
   :math:`M^2` bound.
-- **swaps** -- the IBM-World Bank currency swap and the plain-vanilla
-  interest-rate swap.
+- **swaps** -- the IBM-World Bank currency swap, the plain-vanilla
+  interest-rate swap, and SOFR compounded in arrears.
+- **futures** -- Treasury bond futures: conversion factors and the
+  cheapest-to-deliver bond.
+- **mbs** -- mortgage pass-through cash flows under the PSA prepayment
+  benchmark.
 
 
 .. raw:: html
@@ -193,7 +197,7 @@ that move them.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Litterman and Scheinkman (1991) ran a principal component analysis of Treasury returns and found that three factors explain almost all of the variation. They named them level, steepness (slope) and curvature. The script repeats the analysis on synthetic daily yield changes and shows the three loadings and their shares of variance.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Litterman and Scheinkman (1991) ran a principal component analysis of Treasury returns and found that three factors explain almost all of the variation. They named them level, steepness (slope) and curvature. The script repeats the analysis on monthly changes in the U.S. Treasury constant-maturity yields from 3 months to 10 years (FRED, H.15) since 1981, and shows the three loadings and their shares of variance.">
 
 .. only:: html
 
@@ -222,6 +226,23 @@ that move them.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Svensson</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the LIBOR-OIS spread blew out in 2008, it showed that one LIBOR curve could not both project LIBOR coupons and discount every cash flow. Piterbarg (2010) showed that a trade under a collateral agreement grows at the collateral rate, so its cash flows are discounted on the OIS curve. LIBOR coupons come from a separate forecasting curve, which is solved so that every par swap, discounted on OIS, is worth zero.">
+
+.. only:: html
+
+  .. image:: /api/gallery/fixed_income/curves/images/thumb/sphx_glr_plot_07_ois_multi_curve_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/fixed_income/curves/plot_07_ois_multi_curve`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Piterbarg: OIS discounting of collateralized trades, with separate forecasting curves</div>
     </div>
 
 
@@ -339,6 +360,46 @@ From Macaulay's average time to payment to Ho's key rate durations.
 
     </div>
 
+Futures
+-------
+
+Treasury bond futures: conversion factors and the cheapest-to-deliver bond.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Chicago Board of Trade&#x27;s Treasury bond future, listed in 1977, lets the short deliver any bond in a basket. The short is paid the futures price times the bond&#x27;s conversion factor, which is the bond&#x27;s price per 1 of face at a 6% yield. If every bond yielded 6%, the factors would make the bonds equally cheap to deliver. At other yields one bond is cheapest, and which bond that is changes as yields move.">
+
+.. only:: html
+
+  .. image:: /api/gallery/fixed_income/futures/images/thumb/sphx_glr_plot_01_cheapest_to_deliver_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/fixed_income/futures/plot_01_cheapest_to_deliver`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Treasury bond futures: conversion factor and cheapest to deliver</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
 Immunization
 ------------
 
@@ -387,6 +448,46 @@ Protecting a surplus against parallel and non-parallel rate moves.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Fong-Vasicek M-squared</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Mortgage-backed securities
+--------------------------
+
+Mortgage pass-through cash flows under a prepayment assumption.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A mortgage pass-through passes the homeowners&#x27; payments on to investors, and homeowners may prepay early. In 1985 the Public Securities Association standardised the prepayment assumption. Under 100 PSA the annual prepayment rate (CPR) rises by 0.2% a month to 6% at month 30 and then stays there. Faster or slower speeds are multiples of that ramp. The speed sets the timing of the principal, and so the security&#x27;s average life and price.">
+
+.. only:: html
+
+  .. image:: /api/gallery/fixed_income/mbs/images/thumb/sphx_glr_plot_01_psa_prepayment_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/fixed_income/mbs/plot_01_psa_prepayment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The PSA prepayment benchmark and MBS cash flows</div>
     </div>
 
 
@@ -447,6 +548,23 @@ Swaps valued as the difference between two bonds.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The New York Fed first published the Secured Overnight Financing Rate on 3 April 2018, as the replacement for US dollar LIBOR. A LIBOR coupon was fixed at the start of its period. A SOFR coupon compounds each business day&#x27;s overnight rate over the period, so it is known only at the end. The ARRC conventions (a lookback, an observation shift, a lockout) move the observation window a few days earlier, so the payment amount is known in time to pay it.">
+
+.. only:: html
+
+  .. image:: /api/gallery/fixed_income/swaps/images/thumb/sphx_glr_plot_03_sofr_compounded_in_arrears_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/fixed_income/swaps/plot_03_sofr_compounded_in_arrears`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SOFR: compounding in arrears</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -462,7 +580,9 @@ Swaps valued as the difference between two bonds.
    /api/gallery/fixed_income/bonds/index.rst
    /api/gallery/fixed_income/curves/index.rst
    /api/gallery/fixed_income/duration/index.rst
+   /api/gallery/fixed_income/futures/index.rst
    /api/gallery/fixed_income/immunization/index.rst
+   /api/gallery/fixed_income/mbs/index.rst
    /api/gallery/fixed_income/swaps/index.rst
 
 

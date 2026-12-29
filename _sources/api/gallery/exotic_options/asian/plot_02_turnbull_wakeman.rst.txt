@@ -59,7 +59,7 @@ more skewed than a lognormal.
 Approximation against controlled Monte Carlo
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-48
+.. GENERATED FROM PYTHON SOURCE LINES 32-51
 
 .. code-block:: Python
 
@@ -78,6 +78,9 @@ Approximation against controlled Monte Carlo
     fig.tight_layout()
     for s, t, m in zip(sigmas, tw, mc, strict=True):
         print(f"sigma = {s:.1f}: TW {t:.4f}, MC {m.estimate:.4f} +/- {m.std_error:.4f}")
+    # Within 2% everywhere, but the overpricing grows with volatility.
+    assert np.all(np.abs(rel) < 0.02)
+    assert np.all(np.diff(rel) > 0)
     plt.show()
 
 
@@ -105,7 +108,7 @@ Approximation against controlled Monte Carlo
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.173 seconds)
+   **Total running time of the script:** (0 minutes 0.088 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_asian_plot_02_turnbull_wakeman.py:

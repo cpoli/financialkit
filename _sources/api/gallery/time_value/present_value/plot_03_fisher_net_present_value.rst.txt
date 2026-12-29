@@ -50,7 +50,7 @@ return over cost" between them.
 Two projects
 ------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-29
+.. GENERATED FROM PYTHON SOURCE LINES 23-30
 
 .. code-block:: Python
 
@@ -59,6 +59,7 @@ Two projects
     slow = np.array([-1000.0, 300.0, 300.0, 700.0])
     for r in (0.05, 0.12):
         print(f"at {r:.0%}: NPV quick = {npv(r, quick):7.2f}, NPV slow = {npv(r, slow):7.2f}")
+    assert npv(0.05, slow) > npv(0.05, quick) and npv(0.12, quick) > npv(0.12, slow)
 
 
 
@@ -74,19 +75,20 @@ Two projects
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-33
+.. GENERATED FROM PYTHON SOURCE LINES 31-34
 
 NPV profiles and the crossover rate
 -----------------------------------
 The crossover is the IRR of the difference between the two streams.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-49
+.. GENERATED FROM PYTHON SOURCE LINES 34-51
 
 .. code-block:: Python
 
 
     crossover = irr(slow - quick)
     print(f"crossover rate: {crossover:.4%}")
+    assert 0.05 < crossover < 0.12 and np.isclose(npv(crossover, quick), npv(crossover, slow))
 
     rates = np.linspace(0.0, 0.30, 121)
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -121,7 +123,7 @@ The crossover is the IRR of the difference between the two streams.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.030 seconds)
+   **Total running time of the script:** (0 minutes 0.039 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_value_present_value_plot_03_fisher_net_present_value.py:

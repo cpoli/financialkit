@@ -51,7 +51,7 @@ compared with Black-Scholes at a matched volatility.
 Monte Carlo under arithmetic Brownian motion
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-33
+.. GENERATED FROM PYTHON SOURCE LINES 24-35
 
 .. code-block:: Python
 
@@ -62,7 +62,9 @@ Monte Carlo under arithmetic Brownian motion
     for K in (90.0, 100.0, 110.0):
         payoff = np.maximum(S_T - K, 0.0)
         mc, se = payoff.mean(), payoff.std() / np.sqrt(payoff.size)
-        print(f"K = {K:5.1f}: Bachelier {bachelier_price(S0, K, T, 0.0, sigma_n):.4f}, Monte Carlo {mc:.4f} +/- {1.96 * se:.4f}")
+        exact = bachelier_price(S0, K, T, 0.0, sigma_n)
+        print(f"K = {K:5.1f}: Bachelier {exact:.4f}, Monte Carlo {mc:.4f} +/- {1.96 * se:.4f}")
+        assert abs(mc - exact) < 3 * se
 
 
 
@@ -79,7 +81,7 @@ Monte Carlo under arithmetic Brownian motion
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-40
+.. GENERATED FROM PYTHON SOURCE LINES 36-42
 
 The square-root-of-time law, and the comparison with Black-Scholes
 ------------------------------------------------------------------
@@ -88,12 +90,13 @@ With :math:`\sigma_N = \sigma S_0` the two models nearly agree near the
 money for short maturities; Bachelier's prices go negative only in the
 far tail of the normal, which lognormal Black-Scholes never does.
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-57
+.. GENERATED FROM PYTHON SOURCE LINES 42-60
 
 .. code-block:: Python
 
 
     maturities = np.linspace(0.01, 4.0, 100)
+    assert np.allclose(bachelier_price(S0, S0, maturities, 0.0, sigma_n), sigma_n * np.sqrt(maturities / (2 * np.pi)))
     K = np.linspace(40, 160, 121)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     axes[0].plot(maturities, bachelier_price(S0, S0, maturities, 0.0, sigma_n), label="Bachelier ATM")
@@ -124,7 +127,7 @@ far tail of the normal, which lognormal Black-Scholes never does.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.603 seconds)
+   **Total running time of the script:** (0 minutes 0.110 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_closed_form_plot_01_bachelier.py:

@@ -34,7 +34,7 @@ errors:
 The statistic measures how far the tangency portfolio of factors and
 test assets together beats the factors alone in squared Sharpe ratio.
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-42
+.. GENERATED FROM PYTHON SOURCE LINES 20-44
 
 .. code-block:: Python
 
@@ -59,6 +59,8 @@ test assets together beats the factors alone in squared Sharpe ratio.
     axes[0].set_xlabel("GRS statistic")
     axes[0].legend()
     print(f"rejection rate at 5% under H0: {np.mean(np.array(p_null) < 0.05):.3f}")
+    # Within three binomial standard errors (3.3 points with 400 draws) of 5%.
+    assert abs(np.mean(np.array(p_null) < 0.05) - 0.05) < 3 * np.sqrt(0.05 * 0.95 / 400)
 
 
 
@@ -78,12 +80,12 @@ test assets together beats the factors alone in squared Sharpe ratio.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-45
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 Power against mispricing
 ------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-61
+.. GENERATED FROM PYTHON SOURCE LINES 47-64
 
 .. code-block:: Python
 
@@ -96,6 +98,7 @@ Power against mispricing
             for p in (simulate_factor_model(T, betas, [0.006], [[0.002]], alphas=a * np.linspace(-1, 1, N), rng=rng) for _ in range(100))
         ]
         power.append(np.mean(pa))
+    assert power[-1] > power[0] + 0.2
     axes[1].plot(12 * alphas, power, "o-")
     axes[1].set_xlabel("largest |alpha| per year")
     axes[1].set_ylabel("rejection rate")
@@ -113,7 +116,7 @@ Power against mispricing
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.962 seconds)
+   **Total running time of the script:** (0 minutes 0.490 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_capm_plot_04_grs_test.py:

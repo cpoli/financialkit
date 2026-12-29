@@ -59,7 +59,7 @@ Series against mixing Monte Carlo
 The series is accurate while :math:`\xi^2 T` is small and drifts away as
 it grows; the mixing Monte Carlo has no such limit.
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-40
+.. GENERATED FROM PYTHON SOURCE LINES 32-45
 
 .. code-block:: Python
 
@@ -69,7 +69,12 @@ it grows; the mixing Monte Carlo has no such limit.
     print("   xi   series   mixing MC  (+/- 2 se)")
     for xi in (0.2, 0.4, 0.8, 1.2):
         mc = hull_white_mixing_mc(S, 100.0, T, r, sigma0, xi, n_paths=20_000, rng=0)
-        print(f"{xi:5.1f} {hull_white_price(S, 100.0, T, r, sigma0, xi):8.4f}   {mc.estimate:8.4f}   {2 * mc.std_error:.4f}")
+        series = hull_white_price(S, 100.0, T, r, sigma0, xi)
+        print(f"{xi:5.1f} {series:8.4f}   {mc.estimate:8.4f}   {2 * mc.std_error:.4f}")
+        assert mc.estimate < bs
+        if xi <= 0.4:
+            assert abs(series - mc.estimate) < 3 * mc.std_error
+    assert abs(series - mc.estimate) > 10 * mc.std_error  # xi^2 T = 1.44: the series has broken down
 
 
 
@@ -89,12 +94,12 @@ it grows; the mixing Monte Carlo has no such limit.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 46-48
 
 The symmetric smile
 -------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-53
+.. GENERATED FROM PYTHON SOURCE LINES 48-60
 
 .. code-block:: Python
 
@@ -105,6 +110,8 @@ The symmetric smile
     for xi in (0.2, 0.3, 0.4):
         vols = implied_volatility(hull_white_price(S, K, T, r, sigma0, xi), S, K, T, r)
         plot_smile(K, vols, forward=F, ax=ax, label=f"xi = {xi}")
+        assert np.allclose(vols, vols[::-1], atol=1e-8)
+        assert vols[8] < sigma0
     ax.axhline(sigma0, color="k", lw=0.8, ls="--")
 
     plt.show()
@@ -123,7 +130,7 @@ The symmetric smile
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.640 seconds)
+   **Total running time of the script:** (0 minutes 0.152 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_heston_plot_01_hull_white_mixing.py:

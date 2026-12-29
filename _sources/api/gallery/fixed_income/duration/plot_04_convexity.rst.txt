@@ -67,7 +67,7 @@ is more convex.
 Approximation errors
 --------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-40
+.. GENERATED FROM PYTHON SOURCE LINES 29-43
 
 .. code-block:: Python
 
@@ -76,8 +76,11 @@ Approximation errors
     dy = np.linspace(-0.03, 0.03, 61)
     exact = price_from_yield(cf, 0.04 + dy) - risk.price
     fig, ax = plt.subplots()
-    ax.plot(1e4 * dy, risk.price_change(dy, order=1) - exact, label="duration only")
-    ax.plot(1e4 * dy, risk.price_change(dy, order=2) - exact, label="duration + convexity")
+    error_1 = risk.price_change(dy, order=1) - exact
+    error_2 = risk.price_change(dy, order=2) - exact
+    assert np.abs(error_2).max() < 0.5 * np.abs(error_1).max()  # convexity removes most of the error
+    ax.plot(1e4 * dy, error_1, label="duration only")
+    ax.plot(1e4 * dy, error_2, label="duration + convexity")
     ax.set_xlabel("yield change (bp)")
     ax.set_ylabel("approximation error")
     ax.legend()
@@ -96,16 +99,16 @@ Approximation errors
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116b0b770>
+    <matplotlib.legend.Legend object at 0x1186f33b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 Bullet versus barbell of equal duration
 ---------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-52
+.. GENERATED FROM PYTHON SOURCE LINES 46-57
 
 .. code-block:: Python
 
@@ -114,9 +117,11 @@ Bullet versus barbell of equal duration
     bullet = CashFlows([10.0], [100.0])
     w = 0.5  # half in 2-year, half in 18-year zeros: Macaulay duration 10
     barbell = CashFlows([2.0, 18.0], [w * 100 * np.exp(-y * 8), (1 - w) * 100 * np.exp(y * 8)])
-    for name, port in (("bullet", bullet), ("barbell", barbell)):
-        r = bond_risk(port, y)
+    risks = {name: bond_risk(port, y) for name, port in (("bullet", bullet), ("barbell", barbell))}
+    for name, r in risks.items():
         print(f"{name:8s} D={r.macaulay_duration:.3f}  C={r.convexity:.2f}")
+    assert abs(risks["barbell"].macaulay_duration - risks["bullet"].macaulay_duration) < 1e-10
+    assert risks["barbell"].convexity > risks["bullet"].convexity
     plt.show()
 
 
@@ -135,7 +140,7 @@ Bullet versus barbell of equal duration
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.051 seconds)
+   **Total running time of the script:** (0 minutes 0.065 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_duration_plot_04_convexity.py:

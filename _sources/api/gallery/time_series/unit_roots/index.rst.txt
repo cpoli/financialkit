@@ -5,7 +5,7 @@
 Unit roots and cointegration
 ----------------------------
 
-The Dickey-Fuller distribution and the Engle-Granger two-step test.
+The Dickey-Fuller distribution, the Engle-Granger two-step test, Johansen's rank test and the KPSS stationarity test.
 
 
 .. raw:: html
@@ -53,6 +53,40 @@ The Dickey-Fuller distribution and the Engle-Granger two-step test.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Engle-Granger test regresses one series on the others and so finds at most one cointegrating relation, and which one depends on the choice of dependent variable. Søren Johansen (1988) estimated the whole cointegrating space by maximum likelihood. Writing the VAR in error-correction form, \Delta y_t = \mu + \alpha\beta&#x27; y_{t-1} + \Gamma\Delta y_{t-1} + u_t, the rank of \alpha\beta&#x27; is the number of cointegrating relations, and likelihood-ratio tests on the squared canonical correlations between \Delta y_t and y_{t-1} choose it. Here a stock, its depositary receipt and its futures contract share one stochastic trend, so they have two cointegrating relations: the two price gaps.">
+
+.. only:: html
+
+  .. image:: /api/gallery/time_series/unit_roots/images/thumb/sphx_glr_plot_03_johansen_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/time_series/unit_roots/plot_03_johansen`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Johansen cointegration test</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Unit-root tests take the random walk as the null hypothesis and are weak against persistent but stationary alternatives, so &quot;cannot reject a unit root&quot; is a common and uninformative verdict. Kwiatkowski, Phillips, Schmidt and Shin (1992) reversed the roles. They write a series as a deterministic part, a random walk and stationary noise, and test whether the random walk&#x27;s variance is zero, using the partial sums of the residuals. Large partial sums reject stationarity. Used together, the Dickey-Fuller and KPSS tests can say &quot;stationary&quot;, &quot;unit root&quot; or &quot;the data cannot tell&quot;.">
+
+.. only:: html
+
+  .. image:: /api/gallery/time_series/unit_roots/images/thumb/sphx_glr_plot_04_kpss_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/time_series/unit_roots/plot_04_kpss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">KPSS stationarity test</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -65,4 +99,6 @@ The Dickey-Fuller distribution and the Engle-Granger two-step test.
 
    /api/gallery/time_series/unit_roots/plot_01_dickey_fuller
    /api/gallery/time_series/unit_roots/plot_02_engle_granger
+   /api/gallery/time_series/unit_roots/plot_03_johansen
+   /api/gallery/time_series/unit_roots/plot_04_kpss
 

@@ -55,13 +55,14 @@ together.
 Strip prices and the bond they rebuild
 --------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-36
+.. GENERATED FROM PYTHON SOURCE LINES 28-37
 
 .. code-block:: Python
 
 
     value = strips_value(bond, quotes)
     print(f"{len(strips)} strips; replication cost {value:.4f}")
+    assert abs(value - bond.present_value(curve)) < 1e-10
     for market in (value - 0.25, value + 0.25):
         edge = value - market
         trade = "buy the bond, strip it, sell the strips" if edge > 0 else "buy the strips, reconstitute, sell the bond"
@@ -82,12 +83,12 @@ Strip prices and the bond they rebuild
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-39
+.. GENERATED FROM PYTHON SOURCE LINES 38-40
 
 One yield versus a curve of strip yields
 ----------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-50
+.. GENERATED FROM PYTHON SOURCE LINES 40-54
 
 .. code-block:: Python
 
@@ -100,7 +101,10 @@ One yield versus a curve of strip yields
     ax.set_xlabel("strip maturity (years)")
     ax.set_ylabel("continuously compounded yield (%)")
     ax.legend()
-    print("max strip-curve error vs the curve:", np.abs(implied.rates - curve.zero_rate(bond.times)).max())
+    strip_error = np.abs(implied.rates - curve.zero_rate(bond.times)).max()
+    print("max strip-curve error vs the curve:", strip_error)
+    assert strip_error < 1e-12
+    assert implied.rates.min() < ytm < implied.rates.max()  # one yield is a blend of the strip yields
     plt.show()
 
 
@@ -123,7 +127,7 @@ One yield versus a curve of strip yields
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.035 seconds)
+   **Total running time of the script:** (0 minutes 0.025 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_bonds_plot_02_strips_zero_coupon.py:

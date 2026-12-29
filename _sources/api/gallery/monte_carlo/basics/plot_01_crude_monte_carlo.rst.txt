@@ -56,7 +56,7 @@ Throwing darts at the unit square
 ---------------------------------
 A point lands inside the quarter disc with probability :math:`\pi / 4`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-42
+.. GENERATED FROM PYTHON SOURCE LINES 29-43
 
 .. code-block:: Python
 
@@ -66,6 +66,7 @@ A point lands inside the quarter disc with probability :math:`\pi / 4`.
     inside = np.sum(u**2, axis=1) < 1
     res = monte_carlo_integrate(lambda x: 4.0 * (np.sum(x**2, axis=1) < 1), 2000, dim=2, rng=0)
     print(f"pi ~ {res.estimate:.4f} +/- {res.std_error:.4f}, 95% CI ({res.ci[0]:.4f}, {res.ci[1]:.4f})")
+    assert abs(res.estimate - np.pi) < 3 * res.std_error
 
     fig, axes = plt.subplots(1, 3, figsize=(14, 4))
     axes[0].scatter(*u[inside].T, s=2, color="C0")
@@ -92,14 +93,14 @@ A point lands inside the quarter disc with probability :math:`\pi / 4`.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-47
+.. GENERATED FROM PYTHON SOURCE LINES 44-48
 
 The error falls like :math:`1/\sqrt n` in any dimension
 -------------------------------------------------------
 The volume of the unit ball in 6 dimensions, :math:`\pi^3/6`, from the cube
 :math:`[-1, 1]^6`: same rate, larger constant.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-54
+.. GENERATED FROM PYTHON SOURCE LINES 48-56
 
 .. code-block:: Python
 
@@ -108,6 +109,7 @@ The volume of the unit ball in 6 dimensions, :math:`\pi^3/6`, from the cube
     for d, exact in [(2, np.pi), (6, np.pi**3 / 6)]:
         errs = [abs(monte_carlo_integrate(lambda x: 2.0**d * (np.sum((2 * x - 1) ** 2, axis=1) < 1), n, dim=d, rng=n).estimate - exact) / exact for n in ns]
         plot_error_convergence(ns, errs, ax=axes[1], label=f"ball volume, d = {d}", rates=(0.5,) if d == 2 else ())
+        assert errs[-1] < 0.01
     axes[1].set_ylabel("relative error")
 
 
@@ -123,23 +125,32 @@ The volume of the unit ball in 6 dimensions, :math:`\pi^3/6`, from the cube
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-57
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
 
 Confidence intervals cover the truth 95% of the time
 ----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-62
+.. GENERATED FROM PYTHON SOURCE LINES 59-67
 
 .. code-block:: Python
 
 
     runs = [monte_carlo_integrate(lambda x: 4.0 * (np.sum(x**2, axis=1) < 1), 1000, dim=2, rng=s) for s in range(60)]
     plot_confidence_intervals(runs, exact=np.pi, ax=axes[2])
+    coverage = np.mean([run.ci[0] < np.pi < run.ci[1] for run in runs])
+    print(f"coverage of 60 intervals: {coverage:.2f}")
+    assert 0.85 < coverage
     fig.tight_layout()
     plt.show()
 
 
 
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    coverage of 60 intervals: 0.95
 
 
 
@@ -147,7 +158,7 @@ Confidence intervals cover the truth 95% of the time
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.650 seconds)
+   **Total running time of the script:** (0 minutes 0.141 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_basics_plot_01_crude_monte_carlo.py:

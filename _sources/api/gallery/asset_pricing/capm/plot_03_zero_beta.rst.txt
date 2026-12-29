@@ -36,7 +36,7 @@ line is flatter than Sharpe's, which matched Black, Jensen and Scholes's
 (1972) finding that low-beta stocks earn more, and high-beta ones less,
 than the CAPM predicts.
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-34
+.. GENERATED FROM PYTHON SOURCE LINES 22-36
 
 .. code-block:: Python
 
@@ -51,6 +51,8 @@ than the CAPM predicts.
     res = zero_beta_capm(mu, cov, zero_beta_rate=0.02)
     wz, wm = res.zero_beta_weights, res.market_weights
     print(f"E[r_z] = {res.zero_beta_rate:.4f},  cov(z, m) = {wz @ cov @ wm:.2e}")
+    assert abs(wz @ cov @ wm) < 1e-12
+    assert np.allclose(mu, res.zero_beta_rate + res.betas * (res.market_return - res.zero_beta_rate))
 
 
 
@@ -65,12 +67,12 @@ than the CAPM predicts.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
 
 The frontier, the market and its zero-beta portfolio
 ----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-53
+.. GENERATED FROM PYTHON SOURCE LINES 39-55
 
 .. code-block:: Python
 
@@ -104,16 +106,16 @@ The frontier, the market and its zero-beta portfolio
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116ab46e0>
+    <matplotlib.legend.Legend object at 0x116e3f3b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 The security market line starts at E[r_z]
 ------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-67
+.. GENERATED FROM PYTHON SOURCE LINES 58-69
 
 .. code-block:: Python
 
@@ -138,7 +140,7 @@ The security market line starts at E[r_z]
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.055 seconds)
+   **Total running time of the script:** (0 minutes 0.073 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_capm_plot_03_zero_beta.py:

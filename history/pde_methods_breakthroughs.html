@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/pde_methods_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/pde_methods_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -476,8 +516,9 @@ reservoirs applies to it. The schemes behind
 engineers between 1911 and 1955; finance adopted them in the 1970s, when
 Schwartz and Brennan priced warrants and American puts on a grid, and
 adapted them in the decades since to kinks in payoffs, knock-out
-barriers and early exercise. This chronology follows that path from
-stability and accuracy theory to the solvers in the code.</p>
+barriers, early exercise, correlated factors and stochastic volatility.
+This chronology follows that path from stability and accuracy theory to
+the solvers in the code.</p>
 <nav class="contents local" id="timeline">
 <p class="topic-title">Timeline</p>
 <ul class="simple">
@@ -494,10 +535,12 @@ stability and accuracy theory to the solvers in the code.</p>
 <li><p><a class="reference internal" href="#brennan-schwartz-american-put" id="id11">1977 – Brennan-Schwartz American Put</a></p></li>
 <li><p><a class="reference internal" href="#brennan-schwartz-explicit-schemes-are-trinomial-trees" id="id12">1978 – Brennan-Schwartz: Explicit Schemes Are Trinomial Trees</a></p></li>
 <li><p><a class="reference internal" href="#rannacher-smoothing" id="id13">1984 – Rannacher Smoothing</a></p></li>
-<li><p><a class="reference internal" href="#tavella-randall-non-uniform-grids" id="id14">2000 – Tavella-Randall Non-Uniform Grids</a></p></li>
-<li><p><a class="reference internal" href="#zvan-forsyth-vetzal-barrier-options" id="id15">2000 – Zvan-Forsyth-Vetzal Barrier Options</a></p></li>
-<li><p><a class="reference internal" href="#forsyth-vetzal-penalty-method" id="id16">2002 – Forsyth-Vetzal Penalty Method</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id17">See Also</a></p></li>
+<li><p><a class="reference internal" href="#craig-sneyd-adi-with-mixed-derivatives" id="id14">1988 – Craig-Sneyd ADI with Mixed Derivatives</a></p></li>
+<li><p><a class="reference internal" href="#tavella-randall-non-uniform-grids" id="id15">2000 – Tavella-Randall Non-Uniform Grids</a></p></li>
+<li><p><a class="reference internal" href="#zvan-forsyth-vetzal-barrier-options" id="id16">2000 – Zvan-Forsyth-Vetzal Barrier Options</a></p></li>
+<li><p><a class="reference internal" href="#forsyth-vetzal-penalty-method" id="id17">2002 – Forsyth-Vetzal Penalty Method</a></p></li>
+<li><p><a class="reference internal" href="#in-t-hout-foulon-the-heston-pde-by-adi" id="id18">2010 – In ‘t Hout-Foulon: the Heston PDE by ADI</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id19">See Also</a></p></li>
 </ul>
 </nav>
 <section id="richardson-extrapolation">
@@ -836,8 +879,42 @@ Rannacher Time-Marching,” <em>Journal of Computational Finance</em> 9 (2006)
 <p><a class="reference internal" href="../api/gallery/pde_methods/stability/plot_03_rannacher_smoothing.html"><span class="doc">Rannacher smoothing</span></a></p>
   <div class="sphx-glr-thumbnail-title">Rannacher smoothing</div>
 </div></div></section>
+<section id="craig-sneyd-adi-with-mixed-derivatives">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">1988 – Craig-Sneyd ADI with Mixed Derivatives</a><a class="headerlink" href="#craig-sneyd-adi-with-mixed-derivatives" title="Link to this heading">#</a></h2>
+<p>Peaceman and Rachford’s splitting has no place for a mixed derivative,
+and correlated factors always bring one. Taken explicitly, it keeps
+every sweep tridiagonal but drops the scheme to first order in time.
+Ian Craig and Alfred Sneyd, applied mathematicians at St Andrews, kept
+the Douglas scheme’s one-direction implicit sweeps and added a
+corrector: re-evaluate the mixed term at the new time level from the
+predicted solution, then sweep again. With <span class="math notranslate nohighlight">\(\theta = 1/2\)</span> the
+scheme is second order whatever the correlation and still costs only
+tridiagonal solves, and it became the starting point for the ADI
+schemes used on multi-factor option PDEs.</p>
+<div class="math notranslate nohighlight">
+\[\tilde Y_0 = Y_0 + \tfrac12\Delta\tau\bigl(F_0(\tau_n, Y_2) - F_0(\tau_{n-1}, U^{n-1})\bigr), \qquad
+\tilde Y_j = \tilde Y_{j-1} + \theta\Delta\tau\bigl(F_j(\tau_n, \tilde Y_j) - F_j(\tau_{n-1}, U^{n-1})\bigr)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.pde_methods.utils.splitting.adi_march()</span></code>
+steps the affine split <span class="math notranslate nohighlight">\(F = F_0 + F_1 + F_2\)</span> by the Douglas,
+Craig-Sneyd, modified Craig-Sneyd or Hundsdorfer-Verwer scheme, and
+<a class="reference internal" href="../api/pde_methods.html#financialkit.pde_methods.CraigSneydADI" title="financialkit.pde_methods.systems.adi.CraigSneydADI"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.pde_methods.systems.adi.CraigSneydADI</span></code></a> uses it to
+price a two-asset payoff on the Peaceman-Rachford grid, returning an
+<a class="reference internal" href="../api/pde_methods.html#financialkit.pde_methods.ADIResult" title="financialkit.pde_methods.core.base.ADIResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADIResult</span></code></a>. The example
+prices Margrabe’s exchange option and measures first order for Douglas
+and Peaceman-Rachford with an explicit mixed term against second order
+for Craig-Sneyd.</p>
+<p><em>References:</em> I. J. D. Craig and A. D. Sneyd, “An Alternating-Direction
+Implicit Scheme for Parabolic Equations with Mixed Derivatives,”
+<em>Computers &amp; Mathematics with Applications</em> 16 (1988) 341-350; J. Douglas
+and H. H. Rachford, “On the Numerical Solution of Heat Conduction
+Problems in Two and Three Space Variables,” <em>Transactions of the American
+Mathematical Society</em> 82 (1956) 421-439.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Peaceman and Rachford&#x27;s scheme has no room for a mixed derivative, and two correlated assets bring one, \rho\sigma_1\sigma_2 V_{xy}. Taking it explicitly keeps each half step tridiagonal but costs the scheme its second order. Ian Craig and Alfred Sneyd (1988) kept the one-direction implicit sweeps of the Douglas scheme and followed them with a corrector that re-evaluates the mixed term at the new time level and sweeps again, which restores second order in time for any correlation. CraigSneydADI prices Margrabe&#x27;s exchange option, and the time-step study compares it with the Douglas scheme it corrects and with Peaceman-Rachford&#x27;s explicit mixed term."><img alt="" src="../_images/sphx_glr_plot_02_craig_sneyd_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pde_methods/multi_factor/plot_02_craig_sneyd.html"><span class="doc">Craig-Sneyd ADI with mixed derivatives</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Craig-Sneyd ADI with mixed derivatives</div>
+</div></div></section>
 <section id="tavella-randall-non-uniform-grids">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">2000 – Tavella-Randall Non-Uniform Grids</a><a class="headerlink" href="#tavella-randall-non-uniform-grids" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2000 – Tavella-Randall Non-Uniform Grids</a><a class="headerlink" href="#tavella-randall-non-uniform-grids" title="Link to this heading">#</a></h2>
 <p>Domingo Tavella and Curt Randall’s book on finite-difference pricing
 made the case for non-uniform grids generated by a smooth coordinate
 map. A hyperbolic sine concentrates nodes around the strike, where the
@@ -860,7 +937,7 @@ The Finite Difference Method</em> (Wiley, 2000), Ch. 5.</p>
   <div class="sphx-glr-thumbnail-title">Tavella-Randall non-uniform grids</div>
 </div></div></section>
 <section id="zvan-forsyth-vetzal-barrier-options">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">2000 – Zvan-Forsyth-Vetzal Barrier Options</a><a class="headerlink" href="#zvan-forsyth-vetzal-barrier-options" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2000 – Zvan-Forsyth-Vetzal Barrier Options</a><a class="headerlink" href="#zvan-forsyth-vetzal-barrier-options" title="Link to this heading">#</a></h2>
 <p>Robert Zvan, Peter Forsyth and Kenneth Vetzal showed that finite
 differences price barrier options well only with care: a grid node must
 sit on the barrier, so that the knock-out condition is imposed exactly,
@@ -883,7 +960,7 @@ Pricing Barrier Options,” <em>Journal of Economic Dynamics and Control</em> 24
   <div class="sphx-glr-thumbnail-title">Zvan-Forsyth-Vetzal barrier options</div>
 </div></div></section>
 <section id="forsyth-vetzal-penalty-method">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">2002 – Forsyth-Vetzal Penalty Method</a><a class="headerlink" href="#forsyth-vetzal-penalty-method" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2002 – Forsyth-Vetzal Penalty Method</a><a class="headerlink" href="#forsyth-vetzal-penalty-method" title="Link to this heading">#</a></h2>
 <p>Peter Forsyth and Kenneth Vetzal replaced the American constraint by a
 penalty term that pushes the value up to the payoff wherever it falls
 below, and solved the resulting nonlinear equations by a Newton (policy)
@@ -906,8 +983,45 @@ Scientific Computing</em> 23 (2002) 2095-2122.</p>
 <p><a class="reference internal" href="../api/gallery/pde_methods/american/plot_03_penalty_method.html"><span class="doc">Forsyth-Vetzal penalty method</span></a></p>
   <div class="sphx-glr-thumbnail-title">Forsyth-Vetzal penalty method</div>
 </div></div></section>
+<section id="in-t-hout-foulon-the-heston-pde-by-adi">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2010 – In ‘t Hout-Foulon: the Heston PDE by ADI</a><a class="headerlink" href="#in-t-hout-foulon-the-heston-pde-by-adi" title="Link to this heading">#</a></h2>
+<p>Heston’s model has a semi-closed formula for vanillas, but barriers,
+American exercise and local-stochastic volatility need its PDE, and that
+PDE is hard. Its mixed derivative is large when the spot and variance are
+strongly correlated, its coefficients vanish at zero variance, and
+Feller’s condition often fails. Karel in ‘t Hout and Sven Foulon, at
+the University of Antwerp, discretised it on non-uniform grids, uniform
+around the strike and clustered at zero variance, with an upwind
+difference where the variance drifts down. They compared four ADI
+splittings on six parameter sets. The modified Craig-Sneyd scheme with
+<span class="math notranslate nohighlight">\(\theta = 1/3\)</span> and the Hundsdorfer-Verwer scheme were stable and
+second order throughout, and their paper became the reference recipe
+for two-factor option PDEs.</p>
+<div class="math notranslate nohighlight">
+\[u_\tau = \tfrac12 v s^2 u_{ss} + \rho\xi v s\, u_{sv} + \tfrac12 \xi^2 v\, u_{vv}
++ (r - q) s\, u_s + \kappa(\theta - v) u_v - r u\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pde_methods.html#financialkit.pde_methods.HestonADI" title="financialkit.pde_methods.systems.heston_adi.HestonADI"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.pde_methods.systems.heston_adi.HestonADI</span></code></a>
+builds the three operators on
+<code class="xref py py-func docutils literal notranslate"><span class="pre">heston_spot_grid()</span></code> and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">heston_variance_grid()</span></code>,
+with a Neumann condition at the largest spot and the degenerate PDE at
+<span class="math notranslate nohighlight">\(v = 0\)</span>. It steps them by any of the four schemes and returns a
+<a class="reference internal" href="../api/pde_methods.html#financialkit.pde_methods.HestonPDEResult" title="financialkit.pde_methods.core.base.HestonPDEResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">HestonPDEResult</span></code></a>. The example
+checks the price against Heston’s formula and compares the time-step
+convergence of the four schemes.</p>
+<p><em>References:</em> K. J. in ‘t Hout and S. Foulon, “ADI Finite Difference
+Schemes for Option Pricing in the Heston Model with Correlation,”
+<em>International Journal of Numerical Analysis and Modeling</em> 7 (2010)
+303-320; K. J. in ‘t Hout and B. D. Welfert, “Unconditional Stability of
+Second-Order ADI Schemes Applied to Multi-Dimensional Diffusion
+Equations with Mixed Derivative Terms,” <em>Applied Numerical Mathematics</em>
+59 (2009) 677-692.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Heston&#x27;s model adds a second state variable, the variance, and a strong correlation between it and the spot, so its pricing PDE has a large mixed derivative, coefficients that vanish at v = 0 and a boundary where Feller&#x27;s condition may fail. Karel in &#x27;t Hout and Sven Foulon (2010) put the ADI family on this problem: non-uniform grids clustered at the strike and at zero variance, an upwind difference where the variance drifts down, and four splittings, Douglas, Craig-Sneyd, modified Craig-Sneyd and Hundsdorfer-Verwer, compared on six parameter sets. HestonADI follows their recipe; Heston&#x27;s semi-closed formula checks it."><img alt="" src="../_images/sphx_glr_plot_03_heston_adi_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pde_methods/multi_factor/plot_03_heston_adi.html"><span class="doc">In ‘t Hout-Foulon: the Heston PDE by ADI</span></a></p>
+  <div class="sphx-glr-thumbnail-title">In 't Hout-Foulon: the Heston PDE by ADI</div>
+</div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/pde_methods.html"><span class="doc">financialkit.pde_methods</span></a></p></li>
 <li><p><a class="reference internal" href="options_breakthroughs.html"><span class="doc">Breakthroughs in Option Pricing</span></a></p></li>
@@ -951,7 +1065,7 @@ Scientific Computing</em> 23 (2002) 2095-2122.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -976,9 +1090,11 @@ Scientific Computing</em> 23 (2002) 2095-2122.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brennan-schwartz-american-put">1977 – Brennan-Schwartz American Put</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brennan-schwartz-explicit-schemes-are-trinomial-trees">1978 – Brennan-Schwartz: Explicit Schemes Are Trinomial Trees</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rannacher-smoothing">1984 – Rannacher Smoothing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#craig-sneyd-adi-with-mixed-derivatives">1988 – Craig-Sneyd ADI with Mixed Derivatives</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tavella-randall-non-uniform-grids">2000 – Tavella-Randall Non-Uniform Grids</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zvan-forsyth-vetzal-barrier-options">2000 – Zvan-Forsyth-Vetzal Barrier Options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forsyth-vetzal-penalty-method">2002 – Forsyth-Vetzal Penalty Method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-t-hout-foulon-the-heston-pde-by-adi">2010 – In ‘t Hout-Foulon: the Heston PDE by ADI</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
   </nav></div>
@@ -1004,9 +1120,9 @@ Scientific Computing</em> 23 (2002) 2095-2122.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1026,7 +1142,7 @@ Scientific Computing</em> 23 (2002) 2095-2122.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1039,7 +1155,7 @@ Scientific Computing</em> 23 (2002) 2095-2122.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

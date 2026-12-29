@@ -33,39 +33,42 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/time_value';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/time_value.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="financialkit.fixed_income" href="fixed_income.html" />
-    <link rel="prev" title="financialkit.integrators" href="integrators.html" />
+    <link rel="prev" title="financialkit.datasets" href="datasets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -366,6 +395,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
         
       </div>
@@ -387,6 +427,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="integrators.html">financialkit.integrators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">financialkit.datasets</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">financialkit.time_value</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fixed_income.html">financialkit.fixed_income</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options.html">financialkit.options</a></li>
@@ -438,7 +479,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -472,7 +513,10 @@ real rate; annuities, perpetuities, life annuities and sinking funds; the
 internal rate of return (<code class="docutils literal notranslate"><span class="pre">scipy.optimize.brentq</span></code>), every root of the
 NPV polynomial (<code class="docutils literal notranslate"><span class="pre">numpy.roots</span></code>) and the modified IRR; amortization
 schedules and the Truth-in-Lending APR; day counts, year fractions and
-accrued interest for every <code class="docutils literal notranslate"><span class="pre">DayCount</span></code> convention.</p>
+accrued interest for every <code class="docutils literal notranslate"><span class="pre">DayCount</span></code> convention; coupon schedules with
+short or long stubs and the end-of-month rule, business-day adjustments
+on a weekend calendar plus user-supplied holidays (<code class="docutils literal notranslate"><span class="pre">numpy.busday_offset</span></code>)
+and settlement lags.</p>
 <p id="module-financialkit.time_value">financialkit.time_value: the time value of money.</p>
 <p>Compounding at any frequency and the equivalence of rates (continuous by
 default); Pacioli’s rule of 72 and Witt’s compound-interest tables;
@@ -483,7 +527,10 @@ root of the NPV polynomial (<a class="reference external" href="https://numpy.or
 there are several, and Baldwin’s modified IRR; level-payment
 amortization schedules and the Truth-in-Lending APR; day counts, year
 fractions and accrued interest for every
-<code class="xref py py-class docutils literal notranslate"><span class="pre">DayCount</span></code> convention.</p>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DayCount</span></code> convention; coupon schedules
+with short or long stubs and the end-of-month rule, business-day
+adjustments on a weekend calendar plus user-supplied holidays
+(<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.busday_offset.html#numpy.busday_offset" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.busday_offset()</span></code></a>) and settlement lags.</p>
 <p>The year-fraction functions here are the package’s single
 implementation; later domains import them rather than redefining them.</p>
 <dl class="py class">
@@ -727,6 +774,174 @@ them is a meaningful rate of return.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">Schedule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unadjusted</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quasi_dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'short</span> <span class="pre">front'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_of_month</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convention</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unadjusted'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holidays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/core/base.html#Schedule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.Schedule" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Coupon or payment dates from a start date to an end date.</p>
+<p>Built by <a class="reference internal" href="#financialkit.time_value.coupon_schedule" title="financialkit.time_value.coupon_schedule"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.time_value.coupon_schedule()</span></code></a>. The
+unadjusted dates are the roll dates, which bonds accrue on; the
+adjusted dates are moved to business days, which is when payments are
+made and what swaps accrue on.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>unadjusted</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>quasi_dates</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>freq</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>stub</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>end_of_month</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>)</p></li>
+<li><p><strong>convention</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>holidays</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.accrual_fractions">
+<span class="sig-name descname"><span class="pre">accrual_fractions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">day_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adjusted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/core/base.html#Schedule.accrual_fractions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.Schedule.accrual_fractions" title="Link to this definition">#</a></dt>
+<dd><p>Year fraction of each accrual period.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>day_count</strong> (<em>DayCount</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">None</span></code> is ICMA actual/actual: <a class="reference internal" href="#financialkit.time_value.Schedule.periods_between" title="financialkit.time_value.Schedule.periods_between"><code class="xref py py-meth docutils literal notranslate"><span class="pre">periods_between()</span></code></a> over <cite>freq</cite>.</p></li>
+<li><p><strong>adjusted</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Accrue between the adjusted dates (swaps) or the unadjusted ones (bonds).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray, shape (n,)</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.convention">
+<span class="sig-name descname"><span class="pre">convention</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unadjusted'</span></span><a class="headerlink" href="#financialkit.time_value.Schedule.convention" title="Link to this definition">#</a></dt>
+<dd><p>The business-day convention behind <cite>dates</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.dates">
+<span class="sig-name descname"><span class="pre">dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.time_value.Schedule.dates" title="Link to this definition">#</a></dt>
+<dd><p><cite>unadjusted</cite> after the business-day convention.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="portfolio.html#financialkit.portfolio.FrontierConstants.D" title="financialkit.portfolio.FrontierConstants.D">D</a>], shape (n + 1,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.end_of_month">
+<span class="sig-name descname"><span class="pre">end_of_month</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#financialkit.time_value.Schedule.end_of_month" title="Link to this definition">#</a></dt>
+<dd><p>Whether the end-of-month rule was applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.freq">
+<span class="sig-name descname"><span class="pre">freq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#financialkit.time_value.Schedule.freq" title="Link to this definition">#</a></dt>
+<dd><p>Regular periods per year.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.holidays">
+<span class="sig-name descname"><span class="pre">holidays</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.time_value.Schedule.holidays" title="Link to this definition">#</a></dt>
+<dd><p>Holidays on top of Saturdays and Sundays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="portfolio.html#financialkit.portfolio.FrontierConstants.D" title="financialkit.portfolio.FrontierConstants.D">D</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.n_periods">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_periods</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#financialkit.time_value.Schedule.n_periods" title="Link to this definition">#</a></dt>
+<dd><p>Number of accrual periods.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.periods_between">
+<span class="sig-name descname"><span class="pre">periods_between</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/core/base.html#Schedule.periods_between"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.Schedule.periods_between" title="Link to this definition">#</a></dt>
+<dd><p>Coupon periods from <cite>start</cite> to <cite>end</cite>, counting a stub as a fraction of its quasi-coupon period.</p>
+<p>Each quasi-coupon period counts as one, and a partial period counts
+its share of the period’s days. This is how SIA prices and accrues
+odd coupons (Mayle, <em>Standard Securities Calculation Methods</em>, 3rd
+ed., 1993), and divided by <cite>freq</cite> it is the ICMA actual/actual year
+fraction (ISDA, <em>EMU and Market Conventions</em>, 1998, Sec. 3).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>) – Dates within one quasi-coupon period of the schedule.</p></li>
+<li><p><strong>end</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>) – Dates within one quasi-coupon period of the schedule.</p></li>
+<li><p><strong>day_count</strong> (<em>DayCount</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – How days are counted; <code class="docutils literal notranslate"><span class="pre">None</span></code> counts actual days.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float or ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.quasi_dates">
+<span class="sig-name descname"><span class="pre">quasi_dates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.time_value.Schedule.quasi_dates" title="Link to this definition">#</a></dt>
+<dd><p>The regular roll dates, extended past both
+ends, that a stub is measured against (SIA’s quasi-coupon dates).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="portfolio.html#financialkit.portfolio.FrontierConstants.D" title="financialkit.portfolio.FrontierConstants.D">D</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.stub">
+<span class="sig-name descname"><span class="pre">stub</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'short</span> <span class="pre">front'</span></span><a class="headerlink" href="#financialkit.time_value.Schedule.stub" title="Link to this definition">#</a></dt>
+<dd><p>Where the irregular period goes and whether it is short or long.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="financialkit.time_value.Schedule.unadjusted">
+<span class="sig-name descname"><span class="pre">unadjusted</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#financialkit.time_value.Schedule.unadjusted" title="Link to this definition">#</a></dt>
+<dd><p>Start, the roll dates and the end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of datetime64[<a class="reference internal" href="portfolio.html#financialkit.portfolio.FrontierConstants.D" title="financialkit.portfolio.FrontierConstants.D">D</a>], shape (n + 1,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="financialkit.time_value.SinkingFundSchedule">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">SinkingFundSchedule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">periods</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deposit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balance</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/core/base.html#SinkingFundSchedule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.SinkingFundSchedule" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
@@ -791,6 +1006,10 @@ them is a meaningful rate of return.</p>
 <dt class="sig sig-object py" id="financialkit.time_value.accrued_interest">
 <span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">accrued_interest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coupon_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_coupon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settlement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convention</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DayCount.THIRTY_360_US</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/systems/day_counts.html#accrued_interest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.accrued_interest" title="Link to this definition">#</a></dt>
 <dd><p>Coupon interest accrued from the last coupon date to settlement.</p>
+<p>This is the calendar version: the accrual period runs between two dates
+and is measured with a day-count <cite>convention</cite>. For a bond described by
+its time to maturity in years and a regular coupon frequency, use
+<a class="reference internal" href="fixed_income.html#financialkit.fixed_income.bond_accrued_interest" title="financialkit.fixed_income.bond_accrued_interest"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.fixed_income.bond_accrued_interest()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -810,6 +1029,63 @@ them is a meaningful rate of return.</p>
 and September 1, settling July 3, 2018 (30/360).</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">accrued_interest</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="s2">"2018-03-01"</span><span class="p">,</span> <span class="s2">"2018-07-03"</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
 <span class="go">3.3889</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.time_value.add_months">
+<span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">add_months</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_of_month</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/utils/dates.html#add_months"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.add_months" title="Link to this definition">#</a></dt>
+<dd><p>Shift dates by whole months, clamping the day to the target month’s length.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>d</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>)</p></li>
+<li><p><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>array-like</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Months to add; negative moves back.</p></li>
+<li><p><strong>end_of_month</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – If true, a date on the last day of its month lands on the last day
+of the target month (the end-of-month rule of the 2006 ISDA
+Definitions, Sec. 4.13).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray of datetime64[D]</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">add_months</span><span class="p">(</span><span class="s2">"2023-08-31"</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[datetime.date(2023, 2, 28), datetime.date(2024, 2, 29)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">add_months</span><span class="p">(</span><span class="s2">"2023-02-28"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">add_months</span><span class="p">(</span><span class="s2">"2023-02-28"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">end_of_month</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">('2023-05-28', '2023-05-31')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.time_value.adjust_date">
+<span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">adjust_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convention</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'following'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holidays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/systems/schedules.html#adjust_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.adjust_date" title="Link to this definition">#</a></dt>
+<dd><p>Move dates that are not business days by a business-day convention.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>)</p></li>
+<li><p><strong>convention</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;following&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;modified</span> <span class="pre">following&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;preceding&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;modified</span> <span class="pre">preceding&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;unadjusted&quot;</span></code> (2006 ISDA
+Definitions, Sec. 4.12).</p></li>
+<li><p><strong>holidays</strong> (<em>array-like</em><em> of </em><em>date-likes</em><em>, </em><em>optional</em>) – Holidays on top of Saturdays and Sundays.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>datetime64[D] or ndarray of datetime64[D]</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Saturday 30 September 2023: following crosses into October, so
+modified following goes back to Friday.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">adjust_date</span><span class="p">(</span><span class="s2">"2023-09-30"</span><span class="p">,</span> <span class="s2">"following"</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">adjust_date</span><span class="p">(</span><span class="s2">"2023-09-30"</span><span class="p">,</span> <span class="s2">"modified following"</span><span class="p">))</span>
+<span class="go">('2023-10-02', '2023-09-29')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1006,7 +1282,7 @@ could price a loan, a lease or an annuity by look-up and multiplication.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Annual rate, compounded <code class="docutils literal notranslate"><span class="pre">compounding</span></code> times a year.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">None</span></code> if <cite>rate</cite> is already continuous.</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – <code class="docutils literal notranslate"><span class="pre">None</span></code> if <cite>rate</cite> is already continuous.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1016,6 +1292,46 @@ could price a loan, a lease or an annuity by look-up and multiplication.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">continuous_rate</span><span class="p">(</span><span class="mf">0.10</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">0.09531</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.time_value.coupon_schedule">
+<span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">coupon_schedule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'short</span> <span class="pre">front'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_of_month</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convention</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unadjusted'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holidays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/systems/schedules.html#coupon_schedule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.coupon_schedule" title="Link to this definition">#</a></dt>
+<dd><p>Coupon dates from <cite>start</cite> to <cite>end</cite> at <cite>freq</cite> periods a year.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<em>date-like</em>) – Start of the first accrual period (a bond’s dated date, a swap’s
+effective date) and the maturity.</p></li>
+<li><p><strong>end</strong> (<em>date-like</em>) – Start of the first accrual period (a bond’s dated date, a swap’s
+effective date) and the maturity.</p></li>
+<li><p><strong>freq</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Periods per year: 1, 2, 3, 4, 6 or 12.</p></li>
+<li><p><strong>stub</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;short</span> <span class="pre">front&quot;</span></code> (the default) and <code class="docutils literal notranslate"><span class="pre">&quot;long</span> <span class="pre">front&quot;</span></code> roll back from
+<cite>end</cite>; <code class="docutils literal notranslate"><span class="pre">&quot;short</span> <span class="pre">back&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;long</span> <span class="pre">back&quot;</span></code> roll forward from
+<cite>start</cite>. A long stub absorbs the regular period next to it. On a
+whole number of periods every choice gives the same dates.</p></li>
+<li><p><strong>end_of_month</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Keep rolls from a month end on month ends (ISDA 2006, Sec. 4.13).</p></li>
+<li><p><strong>convention</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Business-day convention for the adjusted dates; see <a class="reference internal" href="#financialkit.time_value.adjust_date" title="financialkit.time_value.adjust_date"><code class="xref py py-func docutils literal notranslate"><span class="pre">adjust_date()</span></code></a>.</p></li>
+<li><p><strong>holidays</strong> (<em>array-like</em><em> of </em><em>date-likes</em><em>, </em><em>optional</em>) – Holidays on top of Saturdays and Sundays.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.time_value.Schedule" title="financialkit.time_value.core.base.Schedule"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Schedule</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A bond dated 1 February 2020 paying on 15 January and 15 July has a
+short first coupon:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">coupon_schedule</span><span class="p">(</span><span class="s2">"2020-02-01"</span><span class="p">,</span> <span class="s2">"2021-07-15"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">unadjusted</span><span class="p">]</span>
+<span class="go">['2020-02-01', '2020-07-15', '2021-01-15', '2021-07-15']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">coupon_schedule</span><span class="p">(</span><span class="s2">"2020-02-01"</span><span class="p">,</span> <span class="s2">"2021-07-15"</span><span class="p">,</span> <span class="n">stub</span><span class="o">=</span><span class="s2">"long front"</span><span class="p">)</span><span class="o">.</span><span class="n">unadjusted</span><span class="p">]</span>
+<span class="go">['2020-02-01', '2021-01-15', '2021-07-15']</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1101,7 +1417,7 @@ this is a piecewise-constant force of mortality <code class="docutils literal no
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Annual rate.</p></li>
 <li><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Time in years; broadcasts against <cite>rate</cite>.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Periods per year, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for continuous compounding.</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Periods per year, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for continuous compounding.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1125,7 +1441,7 @@ this is a piecewise-constant force of mortality <code class="docutils literal no
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Positive annual rate.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1147,7 +1463,7 @@ this is a piecewise-constant force of mortality <code class="docutils literal no
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>)</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1169,9 +1485,9 @@ this is a piecewise-constant force of mortality <code class="docutils literal no
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>)</p></li>
-<li><p><strong>from_compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Periods per year of the given and the requested rate (<code class="docutils literal notranslate"><span class="pre">None</span></code> is
+<li><p><strong>from_compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Periods per year of the given and the requested rate (<code class="docutils literal notranslate"><span class="pre">None</span></code> is
 continuous).</p></li>
-<li><p><strong>to_compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Periods per year of the given and the requested rate (<code class="docutils literal notranslate"><span class="pre">None</span></code> is
+<li><p><strong>to_compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Periods per year of the given and the requested rate (<code class="docutils literal notranslate"><span class="pre">None</span></code> is
 continuous).</p></li>
 </ul>
 </dd>
@@ -1244,7 +1560,7 @@ first-order approximation <span class="math notranslate nohighlight">\(i - \pi\)
 <li><p><strong>present_value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>)</p></li>
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Annual rate.</p></li>
 <li><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Time in years.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Periods per year, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for continuous compounding.</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Periods per year, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for continuous compounding.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1270,7 +1586,7 @@ first-order approximation <span class="math notranslate nohighlight">\(i - \pi\)
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cash_flows</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>)</p></li>
 <li><p><strong>times</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – Payment times; defaults to <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Compounding of the returned rate; default annual.</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Compounding of the returned rate; default annual.</p></li>
 <li><p><strong>bracket</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Search interval for the rate.</p></li>
 <li><p><strong>n_grid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Grid points used to bracket sign changes before root polishing.</p></li>
 </ul>
@@ -1316,6 +1632,53 @@ first-order approximation <span class="math notranslate nohighlight">\(i - \pi\)
 <p>Lorie and Savage’s oil pump (1955): 25% and 400%.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">irr_all</span><span class="p">([</span><span class="o">-</span><span class="mi">1600</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="o">-</span><span class="mi">10000</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[0.25, 4.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.time_value.is_business_day">
+<span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">is_business_day</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holidays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/systems/schedules.html#is_business_day"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.is_business_day" title="Link to this definition">#</a></dt>
+<dd><p>Whether each date is a weekday and not in <cite>holidays</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dates</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>)</p></li>
+<li><p><strong>holidays</strong> (<em>array-like</em><em> of </em><em>date-likes</em><em>, </em><em>optional</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool or ndarray of bool</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">is_business_day</span><span class="p">([</span><span class="s2">"2024-12-24"</span><span class="p">,</span> <span class="s2">"2024-12-25"</span><span class="p">,</span> <span class="s2">"2024-12-28"</span><span class="p">],</span> <span class="n">holidays</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-12-25"</span><span class="p">])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[True, False, False]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.time_value.is_end_of_month">
+<span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">is_end_of_month</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/utils/dates.html#is_end_of_month"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.is_end_of_month" title="Link to this definition">#</a></dt>
+<dd><p>Whether each date is the last day of its month.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray of bool</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">is_end_of_month</span><span class="p">([</span><span class="s2">"2024-02-28"</span><span class="p">,</span> <span class="s2">"2024-02-29"</span><span class="p">,</span> <span class="s2">"2023-02-28"</span><span class="p">])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[False, True, True]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1430,7 +1793,7 @@ compounded <cite>rate</cite>.</p>
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Discount rate (the opportunity cost of capital).</p></li>
 <li><p><strong>cash_flows</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>) – <code class="docutils literal notranslate"><span class="pre">cash_flows[0]</span></code> is usually the (negative) initial investment.</p></li>
 <li><p><strong>times</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – Payment times; defaults to <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Periods per year of <cite>rate</cite>; default 1.</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Periods per year of <cite>rate</cite>; default 1.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1518,6 +1881,11 @@ compounded <cite>rate</cite>.</p>
 <dt class="sig sig-object py" id="financialkit.time_value.plot_cash_flows">
 <span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">plot_cash_flows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cash_flows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Cash</span> <span class="pre">flows'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/visualizers/plots.html#plot_cash_flows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.plot_cash_flows" title="Link to this definition">#</a></dt>
 <dd><p>Bar timeline of a cash-flow stream, inflows up and outflows down.</p>
+<p>Takes plain arrays of amounts and times. To plot a
+<a class="reference internal" href="fixed_income.html#financialkit.fixed_income.CashFlows" title="financialkit.fixed_income.core.base.CashFlows"><code class="xref py py-class docutils literal notranslate"><span class="pre">CashFlows</span></code></a> stream with its
+present values under a curve, use
+<a class="reference internal" href="fixed_income.html#financialkit.fixed_income.plot_discounted_cash_flows" title="financialkit.fixed_income.plot_discounted_cash_flows"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.fixed_income.plot_discounted_cash_flows()</span></code></a>, which
+draws its bars with this function.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1561,7 +1929,7 @@ compounded <cite>rate</cite>.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>profile</strong> (<a class="reference internal" href="#financialkit.time_value.NPVProfile" title="financialkit.time_value.NPVProfile"><em>NPVProfile</em></a>) – From <code class="xref py py-func docutils literal notranslate"><span class="pre">npv_profile()</span></code>.</p></li>
 <li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
-<li><p><strong>label</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>label</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1580,7 +1948,7 @@ compounded <cite>rate</cite>.</p>
 <li><p><strong>cash_flows</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>)</p></li>
 <li><p><strong>times</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>) – Payment times in years.</p></li>
 <li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array-like</em>) – Annual discount rate; an array gives one present value per rate.</p></li>
-<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Periods per year, or <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) for continuous compounding.</p></li>
+<li><p><strong>compounding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span>) – Periods per year, or <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) for continuous compounding.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1617,6 +1985,31 @@ compounding.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rule_of_72</span><span class="p">(</span><span class="mf">0.06</span><span class="p">)</span>
 <span class="go">12.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.time_value.settlement_date">
+<span class="sig-prename descclassname"><span class="pre">financialkit.time_value.</span></span><span class="sig-name descname"><span class="pre">settlement_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trade_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holidays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/time_value/systems/schedules.html#settlement_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.time_value.settlement_date" title="Link to this definition">#</a></dt>
+<dd><p>Settlement <cite>lag</cite> business days after the trade date (T + <cite>lag</cite>).</p>
+<p>A trade date that is not a business day is first rolled forward.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trade_date</strong> (<em>date-like</em><em> or </em><em>array-like</em><em> of </em><em>date-likes</em>)</p></li>
+<li><p><strong>lag</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Business days to settlement, at least 0.</p></li>
+<li><p><strong>holidays</strong> (<em>array-like</em><em> of </em><em>date-likes</em><em>, </em><em>optional</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>datetime64[D] or ndarray of datetime64[D]</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A Friday trade settles T + 2 on Tuesday, or on Wednesday if Monday is a holiday.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">settlement_date</span><span class="p">(</span><span class="s2">"2024-03-08"</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">settlement_date</span><span class="p">(</span><span class="s2">"2024-03-08"</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-03-11"</span><span class="p">]))</span>
+<span class="go">('2024-03-12', '2024-03-13')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1733,12 +2126,12 @@ internal rates of return above -100%.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="integrators.html"
+       href="datasets.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">financialkit.integrators</p>
+        <p class="prev-next-title">financialkit.datasets</p>
       </div>
     </a>
     <a class="right-next"
@@ -1757,7 +2150,7 @@ internal rates of return above -100%.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1795,6 +2188,20 @@ internal rates of return above -100%.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.NPVProfile.rates"><code class="docutils literal notranslate"><span class="pre">NPVProfile.rates</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule"><code class="docutils literal notranslate"><span class="pre">Schedule</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.accrual_fractions"><code class="docutils literal notranslate"><span class="pre">Schedule.accrual_fractions()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.convention"><code class="docutils literal notranslate"><span class="pre">Schedule.convention</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.dates"><code class="docutils literal notranslate"><span class="pre">Schedule.dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.end_of_month"><code class="docutils literal notranslate"><span class="pre">Schedule.end_of_month</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.freq"><code class="docutils literal notranslate"><span class="pre">Schedule.freq</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.holidays"><code class="docutils literal notranslate"><span class="pre">Schedule.holidays</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.n_periods"><code class="docutils literal notranslate"><span class="pre">Schedule.n_periods</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.periods_between"><code class="docutils literal notranslate"><span class="pre">Schedule.periods_between()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.quasi_dates"><code class="docutils literal notranslate"><span class="pre">Schedule.quasi_dates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.stub"><code class="docutils literal notranslate"><span class="pre">Schedule.stub</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.Schedule.unadjusted"><code class="docutils literal notranslate"><span class="pre">Schedule.unadjusted</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.SinkingFundSchedule"><code class="docutils literal notranslate"><span class="pre">SinkingFundSchedule</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.SinkingFundSchedule.balance"><code class="docutils literal notranslate"><span class="pre">SinkingFundSchedule.balance</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.SinkingFundSchedule.deposit"><code class="docutils literal notranslate"><span class="pre">SinkingFundSchedule.deposit</span></code></a></li>
@@ -1803,6 +2210,8 @@ internal rates of return above -100%.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.accrued_interest"><code class="docutils literal notranslate"><span class="pre">accrued_interest()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.add_months"><code class="docutils literal notranslate"><span class="pre">add_months()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.adjust_date"><code class="docutils literal notranslate"><span class="pre">adjust_date()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.amortization_schedule"><code class="docutils literal notranslate"><span class="pre">amortization_schedule()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.annual_percentage_rate"><code class="docutils literal notranslate"><span class="pre">annual_percentage_rate()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.annuity_factor"><code class="docutils literal notranslate"><span class="pre">annuity_factor()</span></code></a></li>
@@ -1811,6 +2220,7 @@ internal rates of return above -100%.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.annuity_present_value"><code class="docutils literal notranslate"><span class="pre">annuity_present_value()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.compound_interest_table"><code class="docutils literal notranslate"><span class="pre">compound_interest_table()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.continuous_rate"><code class="docutils literal notranslate"><span class="pre">continuous_rate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.coupon_schedule"><code class="docutils literal notranslate"><span class="pre">coupon_schedule()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.day_count"><code class="docutils literal notranslate"><span class="pre">day_count()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.days_in_year"><code class="docutils literal notranslate"><span class="pre">days_in_year()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.de_witt_survival"><code class="docutils literal notranslate"><span class="pre">de_witt_survival()</span></code></a></li>
@@ -1823,6 +2233,8 @@ internal rates of return above -100%.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.future_value"><code class="docutils literal notranslate"><span class="pre">future_value()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.irr"><code class="docutils literal notranslate"><span class="pre">irr()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.irr_all"><code class="docutils literal notranslate"><span class="pre">irr_all()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.is_business_day"><code class="docutils literal notranslate"><span class="pre">is_business_day()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.is_end_of_month"><code class="docutils literal notranslate"><span class="pre">is_end_of_month()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.is_leap_year"><code class="docutils literal notranslate"><span class="pre">is_leap_year()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.life_annuity_value"><code class="docutils literal notranslate"><span class="pre">life_annuity_value()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.loan_payment"><code class="docutils literal notranslate"><span class="pre">loan_payment()</span></code></a></li>
@@ -1836,6 +2248,7 @@ internal rates of return above -100%.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.plot_npv_profile"><code class="docutils literal notranslate"><span class="pre">plot_npv_profile()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.present_value"><code class="docutils literal notranslate"><span class="pre">present_value()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.rule_of_72"><code class="docutils literal notranslate"><span class="pre">rule_of_72()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.settlement_date"><code class="docutils literal notranslate"><span class="pre">settlement_date()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.sign_changes"><code class="docutils literal notranslate"><span class="pre">sign_changes()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.sinking_fund_payment"><code class="docutils literal notranslate"><span class="pre">sinking_fund_payment()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.time_value.sinking_fund_schedule"><code class="docutils literal notranslate"><span class="pre">sinking_fund_schedule()</span></code></a></li>
@@ -1864,9 +2277,9 @@ internal rates of return above -100%.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1886,7 +2299,7 @@ internal rates of return above -100%.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1899,7 +2312,7 @@ internal rates of return above -100%.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

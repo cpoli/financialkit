@@ -90,12 +90,14 @@ The payoff is convex in the stock
 Terminal wealth against the stock's return: the discrete strategy
 hugs Black and Perold's closed form :math:`F_T + C_0 (S_T/S_0)^m e^{(1-m)(r + m\sigma^2/2)T}`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-52
+.. GENERATED FROM PYTHON SOURCE LINES 39-54
 
 .. code-block:: Python
 
 
     exact = cppi_continuous(S, times, sigma, floor=0.8, multiplier=4.0, r=r)
+    assert np.all(exact[:, -1] > res.floor[-1])
+    assert np.median(np.abs(res.wealth[:, -1] / exact[:, -1] - 1)) < 0.01
     fig, ax = plt.subplots(figsize=(7, 4))
     x = S[:, -1] / S[:, 0]
     ax.plot(x, res.wealth[:, -1], ".", ms=4, label="daily CPPI")
@@ -119,20 +121,24 @@ hugs Black and Perold's closed form :math:`F_T + C_0 (S_T/S_0)^m e^{(1-m)(r + m\
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-55
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 Gap risk grows with the multiplier and the rebalancing interval
 ---------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-65
+.. GENERATED FROM PYTHON SOURCE LINES 57-71
 
 .. code-block:: Python
 
 
     fig, ax = plt.subplots(figsize=(7, 3.5))
+    breaches = []
     for step, label in [(1, "daily"), (5, "weekly"), (21, "monthly")]:
         breach = [cppi(S[:, ::step], times[::step], 0.8, m, r).breached.mean() for m in [2, 4, 6, 8, 10]]
+        breaches.append(breach)
         ax.plot([2, 4, 6, 8, 10], breach, "o-", label=label)
+    breaches = np.array(breaches)
+    assert np.all(np.diff(breaches, axis=0) >= 0) and np.all(np.diff(breaches, axis=1) >= 0) and breaches[-1, -1] > 0
     ax.set_xlabel("multiplier m")
     ax.set_ylabel("fraction of paths breaching the floor")
     ax.legend()
@@ -153,7 +159,7 @@ Gap risk grows with the multiplier and the rebalancing interval
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.141 seconds)
+   **Total running time of the script:** (0 minutes 0.134 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_growth_plot_03_cppi.py:

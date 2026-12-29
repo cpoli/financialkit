@@ -61,7 +61,7 @@ spread can be read off a price series with no quotes at all:
 The bounce in the autocorrelations
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-47
+.. GENERATED FROM PYTHON SOURCE LINES 34-49
 
 .. code-block:: Python
 
@@ -70,6 +70,8 @@ The bounce in the autocorrelations
     acf = autocorrelation(np.diff(p), 5)
     print(f"first-order autocorrelation of price changes: {acf[1]:.3f}")
     print(f"Roll estimate {roll_spread(p):.4f} against a true spread of 0.1")
+    assert abs(acf[1] - (-(0.1**2) / 4) / (0.1**2 / 2 + 0.02**2)) < 4 / np.sqrt(p.size)
+    assert abs(roll_spread(p) - 0.1) < 0.005
 
     fig, ax = plt.subplots(figsize=(6, 3))
     ax.bar(range(1, 6), acf[1:], color="C0")
@@ -97,7 +99,7 @@ The bounce in the autocorrelations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-54
+.. GENERATED FROM PYTHON SOURCE LINES 50-56
 
 Accuracy across spreads and sample sizes
 ----------------------------------------
@@ -106,7 +108,7 @@ When value changes are large next to the bounce (here 5 cents a trade)
 the estimate is noisy, and in short samples with a tight spread the
 sample autocovariance is often positive and the estimator undefined.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-68
+.. GENERATED FROM PYTHON SOURCE LINES 56-71
 
 .. code-block:: Python
 
@@ -117,6 +119,7 @@ sample autocovariance is often positive and the estimator undefined.
         est = np.array([[roll_spread(trades(n, s, 0.05, rng)) for _ in range(200)] for s in spreads])
         ax.errorbar(spreads, np.nanmean(est, axis=1), yerr=np.nanstd(est, axis=1), fmt="o-", color=color, capsize=3, label=f"{n} trades")
         print(f"{n} trades: undefined in", ", ".join(f"{np.isnan(e).mean():.0%}" for e in est))
+    assert np.all(np.abs(np.nanmean(est, axis=1) - spreads) < 4 * np.nanstd(est, axis=1) / np.sqrt(est.shape[1]))  # 5000 trades
     ax.plot(spreads, spreads, "k--", label="true spread")
     ax.set_xlabel("true spread")
     ax.set_ylabel("Roll estimate (mean and sd)")
@@ -146,7 +149,7 @@ sample autocovariance is often positive and the estimator undefined.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.174 seconds)
+   **Total running time of the script:** (0 minutes 0.274 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_spreads_plot_02_roll_estimator.py:

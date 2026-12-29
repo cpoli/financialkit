@@ -6,7 +6,8 @@ Examples
 This gallery walks through every public feature of
 ``financialkit.interest_rate_models``: equilibrium and affine short-rate
 models, models fitted to today's curve, bond options, caps, floors and
-swaptions, and the Heath-Jarrow-Morton framework. Each script illustrates
+swaptions, the Heath-Jarrow-Morton framework, callable bonds and
+mortgage-backed securities. Each script illustrates
 one dated breakthrough from the
 :doc:`history page </history/interest_rate_models_breakthroughs>`.
 
@@ -23,10 +24,13 @@ Sections
 - **short_rate** -- Feynman-Kac bond prices by simulation, Feller's
   boundary condition, Merton's Gaussian rate, Vasicek, Cox-Ingersoll-Ross,
   Duffie-Kan affine models and the two-factor G2++.
-- **curve_fitted** -- Ho-Lee, Hull-White, the Black-Derman-Toy tree and
-  the futures convexity adjustment.
+- **curve_fitted** -- Ho-Lee, Hull-White, the Black-Derman-Toy tree, the
+  futures convexity adjustment, Hull-White calibration and the Hull-White
+  trinomial tree for callable bonds and the OAS.
 - **options** -- Jamshidian's bond options and swaptions, caps and floors
-  by Black's formula, and Black swaptions.
+  by Black's formula, Black swaptions and the Lyashenko-Mercurio forward
+  market model for backward-looking rates.
+- **mbs** -- mortgage pass-throughs with Richard-Roll prepayments.
 - **hjm** -- the Heath-Jarrow-Morton drift condition.
 
 
@@ -51,8 +55,9 @@ Curve-fitted models
 -------------------
 
 Arbitrage-free models that take today's yield curve as an input: Ho-Lee,
-Hull-White and the Black-Derman-Toy tree, and the convexity gap between
-futures and forward rates that they predict.
+Hull-White and the Black-Derman-Toy tree, the convexity gap between
+futures and forward rates that they predict, and Hull-White's trinomial
+tree for callable bonds and the option-adjusted spread.
 
 
 .. raw:: html
@@ -134,6 +139,40 @@ futures and forward rates that they predict.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hull-White fits today&#x27;s curve by construction, which leaves the mean reversion a and volatility \sigma to be chosen. In practice they are fitted to the options the model will hedge: caps, quoted as flat Black volatilities, and swaptions, quoted as Black volatilities of the forward swap rate. Each quote becomes a price with Black&#x27;s formula, and scipy.optimize.least_squares matches the model&#x27;s prices (caplets as puts on zero-coupon bonds, swaptions by Jamshidian&#x27;s decomposition), each error divided by its Black vega so the fit is in volatility points.">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/curve_fitted/images/thumb/sphx_glr_plot_05_hull_white_calibration_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/curve_fitted/plot_05_hull_white_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hull-White calibrated to caps and swaptions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hull and White (1994) built their model as a trinomial tree. The rate deviation sits on a grid j\Delta x, \Delta x = \sigma\sqrt{3\Delta t}, its branch probabilities match the mean reversion, and at |j| = j_{max} the branching turns inward, so the tree stops widening. A shift per time step, fitted by forward induction, makes the tree reprice today&#x27;s curve.">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/curve_fitted/images/thumb/sphx_glr_plot_06_callable_bond_oas_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/curve_fitted/plot_06_callable_bond_oas`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hull-White trinomial tree: callable bonds and the option-adjusted spread</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -181,12 +220,54 @@ absence of arbitrage imposes on it.
 
     </div>
 
+Mortgage-backed securities
+--------------------------
+
+Mortgage pass-throughs valued by Monte Carlo over short-rate paths, with
+prepayments that depend on the path of rates.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A mortgage pass-through passes the homeowners&#x27; payments to the investor, prepayments included, and homeowners prepay most when rates have fallen. Richard and Roll (1989) wrote the conditional prepayment rate as the product of four effects: a refinancing incentive (an S-curve in the gap between the mortgage rate and the refinancing rate), seasoning (young loans prepay slowly), seasonality (people move in summer) and burnout (once the eager refinancers are gone the rest prepay less).">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/mbs/images/thumb/sphx_glr_plot_01_richard_roll_prepayment_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/mbs/plot_01_richard_roll_prepayment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Richard-Roll: MBS prepayment under a short-rate model</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
 Rate options
 ------------
 
 Options on bonds, caps, floors and swaptions: Jamshidian's closed form
 and decomposition in Gaussian short-rate models, and Black's formula in
-the LIBOR and swap market models.
+the LIBOR and swap market models, and caplets on backward-looking rates
+in Lyashenko and Mercurio's forward market model.
 
 
 .. raw:: html
@@ -265,6 +346,23 @@ the LIBOR and swap market models.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Jamshidian's swap market model: Black swaptions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LIBOR was fixed at the start of its accrual period. Its replacements are overnight rates compounded in arrears, known only at the end of the period. Lyashenko and Mercurio (2019) extended the forward rate R_j(t) = [P(t, T_{j-1})/P(t, T_j) - 1]/\tau past T_{j-1}: it keeps moving as the overnight fixings arrive and ends at the compounded rate itself, a martingale under the T_j-forward measure throughout. Its volatility decays to zero over the accrual period, \sigma g_j(t), and with a linear decay a caplet on the compounded rate is Black&#x27;s formula with total variance">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/options/images/thumb/sphx_glr_plot_05_lyashenko_mercurio_fmm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/options/plot_05_lyashenko_mercurio_fmm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lyashenko-Mercurio forward market model for backward-looking rates</div>
     </div>
 
 
@@ -413,6 +511,23 @@ Monte Carlo.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A one-factor model moves the whole curve with one shock, so a swaption on a 1-year swap and one on a 10-year swap see the same source of risk; the model has nothing to trade off between short and long tenors. G2++&#x27;s two correlated factors do. Swaptions have no Jamshidian decomposition in two factors, but Brigo and Mercurio (2001) reduce the price to a one-dimensional integral: given the first factor at expiry, the swap is in the money on one side of a single level of the second, so the conditional price is a closed form in normal CDFs.">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/short_rate/images/thumb/sphx_glr_plot_08_g2pp_swaption_calibration_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/short_rate/plot_08_g2pp_swaption_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">G2++ calibrated to a swaption grid</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -427,6 +542,7 @@ Monte Carlo.
 
    /api/gallery/interest_rate_models/curve_fitted/index.rst
    /api/gallery/interest_rate_models/hjm/index.rst
+   /api/gallery/interest_rate_models/mbs/index.rst
    /api/gallery/interest_rate_models/options/index.rst
    /api/gallery/interest_rate_models/short_rate/index.rst
 

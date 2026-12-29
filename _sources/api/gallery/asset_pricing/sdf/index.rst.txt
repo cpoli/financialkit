@@ -5,8 +5,9 @@
 The stochastic discount factor
 ------------------------------
 
-No arbitrage as the existence of positive state prices, and the
-volatility a discount factor needs to price the assets.
+No arbitrage as the existence of positive state prices, the volatility
+a discount factor needs to price the assets, and Hansen's generalized
+method of moments for estimating and testing it.
 
 
 .. raw:: html
@@ -54,6 +55,23 @@ volatility a discount factor needs to price the assets.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen (1982) gave asset pricing its estimator. A model says that some pricing errors have mean zero, here those of a linear discount factor m = 1 - b f on ten excess returns, E[R^e_i (1 - b f)] = 0. GMM picks b to make the ten sample means as small as possible in the metric g_T&#x27; W g_T. There are ten moments and only one parameter, and the leftover nine are a free test of the model: J = T g_T&#x27; \hat S^{-1} g_T is \chi^2_9 when the model is right.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/sdf/images/thumb/sphx_glr_plot_03_hansen_gmm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/sdf/plot_03_hansen_gmm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hansen's generalized method of moments</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -66,4 +84,5 @@ volatility a discount factor needs to price the assets.
 
    /api/gallery/asset_pricing/sdf/plot_01_harrison_kreps
    /api/gallery/asset_pricing/sdf/plot_02_hansen_jagannathan
+   /api/gallery/asset_pricing/sdf/plot_03_hansen_gmm
 

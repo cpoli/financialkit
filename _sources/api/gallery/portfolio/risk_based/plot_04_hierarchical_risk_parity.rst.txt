@@ -65,7 +65,7 @@ minimum variance can still be less risky on average.
 The dendrogram and the quasi-diagonalized correlation matrix
 ------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-51
+.. GENERATED FROM PYTHON SOURCE LINES 38-53
 
 .. code-block:: Python
 
@@ -73,6 +73,8 @@ The dendrogram and the quasi-diagonalized correlation matrix
     X = rng.standard_normal((120, d)) @ L.T
     S = np.cov(X, rowvar=False)
     hrp = hierarchical_risk_parity(S)
+    # The reordering puts each hidden cluster in one contiguous block.
+    assert np.count_nonzero(np.diff(labels[perm][hrp.order])) == k - 1
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12, 3.8))
     dendrogram(hrp.linkage, ax=ax1, color_threshold=0.5)
     ax1.set_title("single-linkage dendrogram")
@@ -94,7 +96,7 @@ The dendrogram and the quasi-diagonalized correlation matrix
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-57
+.. GENERATED FROM PYTHON SOURCE LINES 54-59
 
 Stability out of sample
 -----------------------
@@ -102,7 +104,7 @@ Stability out of sample
 Re-estimate on 100 fresh samples of 60 observations and compare each
 portfolio's true volatility: HRP's spread is the narrower one.
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-73
+.. GENERATED FROM PYTHON SOURCE LINES 59-76
 
 .. code-block:: Python
 
@@ -121,6 +123,7 @@ portfolio's true volatility: HRP's spread is the narrower one.
     fig.tight_layout()
     for name, v in vols.items():
         print(f"{name:>16}: mean vol {np.mean(v):.3f}, spread {np.std(v):.3f}")
+    assert np.std(vols["HRP"]) < np.std(vols["minimum variance"])
     plt.show()
 
 
@@ -145,7 +148,7 @@ portfolio's true volatility: HRP's spread is the narrower one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.154 seconds)
+   **Total running time of the script:** (0 minutes 0.144 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_risk_based_plot_04_hierarchical_risk_parity.py:

@@ -57,7 +57,7 @@ failure is what motivated mean reversion.
 Yields collapse at long maturities
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-37
+.. GENERATED FROM PYTHON SOURCE LINES 30-38
 
 .. code-block:: Python
 
@@ -66,6 +66,7 @@ Yields collapse at long maturities
     for sigma in (0.0, 0.006, 0.012, 0.018):
         plot_model_yields(MertonShortRateModel(0.04, 0.001, sigma), t_max=50, ax=axes[0], label=f"sigma = {100 * sigma:.1f}%")
     axes[0].axhline(0, color="k", lw=0.5)
+    assert MertonShortRateModel(0.04, 0.001, 0.018).yields(50.0) < 0  # convexity drags the 50-year yield below zero
     axes[0].set_title("Merton yield curves")
 
 
@@ -86,12 +87,12 @@ Yields collapse at long maturities
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-40
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 Rates drift through zero
 ------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-52
+.. GENERATED FROM PYTHON SOURCE LINES 41-55
 
 .. code-block:: Python
 
@@ -100,8 +101,10 @@ Rates drift through zero
     plot_short_rate_paths(times, r, n_show=15, ax=axes[1])
     axes[1].axhline(0, color="k", lw=0.5)
     p_neg = norm.cdf(-(0.04 + 0.001 * times[1:]) / (0.012 * np.sqrt(times[1:])))
+    p_neg_mc = np.mean(r[:, 1:] < 0, axis=0)
+    assert np.max(np.abs(p_neg_mc - p_neg)) < 0.03  # 4000 paths: a binomial SE of at most 0.8%
     axes[2].plot(times[1:], 100 * p_neg, label="exact")
-    axes[2].plot(times[1:], 100 * np.mean(r[:, 1:] < 0, axis=0), ":", label="simulated")
+    axes[2].plot(times[1:], 100 * p_neg_mc, ":", label="simulated")
     axes[2].set_xlabel("t (years)")
     axes[2].set_ylabel("P(r(t) < 0) (%)")
     axes[2].legend()
@@ -114,12 +117,12 @@ Rates drift through zero
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-55
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 The closed form agrees with simulation
 --------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-61
+.. GENERATED FROM PYTHON SOURCE LINES 58-65
 
 .. code-block:: Python
 
@@ -127,6 +130,7 @@ The closed form agrees with simulation
     res = monte_carlo_bond_prices(model, [5.0, 15.0, 30.0], n_steps=300, n_paths=10_000, rng=1)
     for T, z in zip(res.maturities, res.z_scores, strict=True):
         print(f"T = {T:4.0f}: closed form {model.zero_coupon_bond(T):.5f}, Monte Carlo off by {z:+.2f} standard errors")
+    assert np.abs(res.z_scores).max() < 3
 
     plt.show()
 
@@ -147,7 +151,7 @@ The closed form agrees with simulation
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.140 seconds)
+   **Total running time of the script:** (0 minutes 0.249 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_short_rate_plot_03_merton_short_rate.py:

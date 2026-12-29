@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>financialkit.credit.systems.cds &#8212; financialkit 0.1.0 documentation</title>
+    <title>financialkit.credit.systems.cds &#8212; financialkit</title>
   
   
   
@@ -24,33 +24,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/credit/systems/cds';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/credit/systems/cds.html" />
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -78,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -93,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -104,7 +109,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -171,6 +176,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -182,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -194,14 +206,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -229,6 +241,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -238,10 +261,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -259,7 +282,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -302,6 +325,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -316,14 +346,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -350,6 +380,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -389,7 +430,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -434,9 +475,9 @@
 <span class="sd">Since the 2009 "Big Bang", contracts trade with a fixed coupon (100 or</span>
 <span class="sd">500 bp) plus an upfront payment, and the ISDA standard model bootstraps</span>
 <span class="sd">a piecewise-constant hazard curve from a term structure of quotes,</span>
-<span class="sd">solving one maturity at a time. Here the riskless curve is flat and</span>
-<span class="sd">payments fall on an even grid; the ISDA model's day counts and IMM</span>
-<span class="sd">dates are not modelled.</span>
+<span class="sd">solving one maturity at a time. The riskless rate ``r`` is a number or</span>
+<span class="sd">any ``fixed_income`` yield curve, and payments fall on an even grid;</span>
+<span class="sd">the ISDA model's day counts and IMM dates are not modelled.</span>
 
 <span class="sd">References: D. O'Kane and S. Turnbull, *Valuation of Credit Default</span>
 <span class="sd">Swaps*, Lehman Brothers Fixed Income Quantitative Credit Research</span>
@@ -450,20 +491,24 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimize</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit._deprecation</span><span class="w"> </span><span class="kn">import</span> <span class="n">renamed_parameter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CDSResult</span><span class="p">,</span> <span class="n">SurvivalCurve</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.systems.hazard</span><span class="w"> </span><span class="kn">import</span> <span class="n">HazardCurve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.utils.discounting</span><span class="w"> </span><span class="kn">import</span> <span class="n">discount_factors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income</span><span class="w"> </span><span class="kn">import</span> <span class="n">CurveLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cds_legs"</span><span class="p">,</span> <span class="s2">"cds_par_spread"</span><span class="p">,</span> <span class="s2">"cds_upfront"</span><span class="p">,</span> <span class="s2">"upfront_to_spread"</span><span class="p">,</span> <span class="s2">"bootstrap_hazard_curve"</span><span class="p">]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_payment_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">frequency</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">maturity</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">frequency</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_payment_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">freq</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">maturity</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">freq</span>
 
 
 <div class="viewcode-block" id="cds_legs">
 <a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.cds_legs">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CDSResult</span><span class="p">:</span>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.cds_legs"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CDSResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Value both legs of a CDS per unit notional, starting today.</span>
 
 <span class="sd">    Parameters</span>
@@ -472,11 +517,13 @@
 <span class="sd">        Risk-neutral survival curve of the reference entity.</span>
 <span class="sd">    maturity : float</span>
 <span class="sd">        Years to maturity.</span>
-<span class="sd">    r : float</span>
-<span class="sd">        Flat continuously compounded risk-free rate.</span>
+<span class="sd">    r : float or YieldCurve</span>
+<span class="sd">        Continuously compounded risk-free rate, or a ``fixed_income``</span>
+<span class="sd">        discount curve such as one from</span>
+<span class="sd">        :func:`~financialkit.fixed_income.bootstrap_par_curve`.</span>
 <span class="sd">    recovery : float</span>
 <span class="sd">        Recovery rate :math:`R`.</span>
-<span class="sd">    frequency : int</span>
+<span class="sd">    freq : int</span>
 <span class="sd">        Premium payments per year (4 for the standard quarterly schedule).</span>
 <span class="sd">    steps_per_year : int</span>
 <span class="sd">        Grid for the default integrals; each premium period gets at least one step.</span>
@@ -490,7 +537,7 @@
 <span class="sd">    Hull's (10th ed., Section 25.2) setting: hazard 2%, recovery 40%,</span>
 <span class="sd">    rate 5%, annual payments, defaults half-way through each year.</span>
 
-<span class="sd">    &gt;&gt;&gt; res = cds_legs(HazardCurve.flat(0.02), 5.0, 0.05, 0.4, frequency=1, steps_per_year=1)</span>
+<span class="sd">    &gt;&gt;&gt; res = cds_legs(HazardCurve.flat(0.02), 5.0, 0.05, 0.4, freq=1, steps_per_year=1)</span>
 <span class="sd">    &gt;&gt;&gt; round(res.rpv01 - res.accrued_on_default, 4), round(res.protection_leg, 4)</span>
 <span class="sd">    (4.0728, 0.0506)</span>
 <span class="sd">    &gt;&gt;&gt; round(1e4 * res.par_spread, 1)</span>
@@ -498,10 +545,10 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">maturity</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"maturity must be positive"</span><span class="p">)</span>
-    <span class="n">pay</span> <span class="o">=</span> <span class="n">_payment_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">frequency</span><span class="p">)</span>
+    <span class="n">pay</span> <span class="o">=</span> <span class="n">_payment_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
     <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">pay</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
     <span class="n">accrual</span> <span class="o">=</span> <span class="n">pay</span> <span class="o">-</span> <span class="n">starts</span>
-    <span class="n">premium</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">accrual</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r</span> <span class="o">*</span> <span class="n">pay</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">survival</span><span class="p">(</span><span class="n">pay</span><span class="p">))))</span>
+    <span class="n">premium</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">accrual</span> <span class="o">*</span> <span class="n">discount_factors</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">pay</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">survival</span><span class="p">(</span><span class="n">pay</span><span class="p">))))</span>
     <span class="n">accrued</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">protection</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">pay</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -509,7 +556,7 @@
         <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">dq</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">survival</span><span class="p">(</span><span class="n">u</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
         <span class="n">mid</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
-        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r</span> <span class="o">*</span> <span class="n">mid</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">discount_factors</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">mid</span><span class="p">)</span>
         <span class="n">accrued</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">mid</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">z</span> <span class="o">*</span> <span class="n">dq</span><span class="p">))</span>
         <span class="n">protection</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">z</span> <span class="o">*</span> <span class="n">dq</span><span class="p">))</span>
     <span class="n">protection</span> <span class="o">*=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">recovery</span>
@@ -520,12 +567,13 @@
 
 <div class="viewcode-block" id="cds_par_spread">
 <a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.cds_par_spread">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">cds_par_spread</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.cds_par_spread"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cds_par_spread</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Par spread of a CDS, ``protection_leg / rpv01``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    curve, maturity, r, recovery, frequency, steps_per_year</span>
+<span class="sd">    curve, maturity, r, recovery, freq, steps_per_year</span>
 <span class="sd">        As in :func:`cds_legs`.</span>
 
 <span class="sd">    Returns</span>
@@ -536,23 +584,24 @@
 <span class="sd">    --------</span>
 <span class="sd">    The credit triangle :math:`s = \\lambda(1 - R)` is the continuous-premium limit:</span>
 
-<span class="sd">    &gt;&gt;&gt; round(1e4 * cds_par_spread(HazardCurve.flat(0.02), 5.0, 0.05, 0.4, frequency=365, steps_per_year=365), 1)</span>
+<span class="sd">    &gt;&gt;&gt; round(1e4 * cds_par_spread(HazardCurve.flat(0.02), 5.0, 0.05, 0.4, freq=365, steps_per_year=365), 1)</span>
 <span class="sd">    120.0</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span><span class="o">.</span><span class="n">par_spread</span></div>
+    <span class="k">return</span> <span class="n">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span><span class="o">.</span><span class="n">par_spread</span></div>
 
 
 
 <div class="viewcode-block" id="cds_upfront">
 <a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.cds_upfront">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">cds_upfront</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.cds_upfront"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cds_upfront</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Upfront paid by the protection buyer of a fixed-coupon CDS, per unit notional.</span>
 
 <span class="sd">    ``protection_leg - coupon * rpv01``; negative when the buyer is paid.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    curve, maturity, r, recovery, frequency, steps_per_year</span>
+<span class="sd">    curve, maturity, r, recovery, freq, steps_per_year</span>
 <span class="sd">        As in :func:`cds_legs`.</span>
 <span class="sd">    coupon : float</span>
 <span class="sd">        Standard running coupon, e.g. ``0.01`` or ``0.05``.</span>
@@ -561,13 +610,14 @@
 <span class="sd">    -------</span>
 <span class="sd">    float</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span><span class="o">.</span><span class="n">mtm</span><span class="p">(</span><span class="n">coupon</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span><span class="o">.</span><span class="n">mtm</span><span class="p">(</span><span class="n">coupon</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="upfront_to_spread">
 <a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.upfront_to_spread">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">upfront_to_spread</span><span class="p">(</span><span class="n">upfront</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.upfront_to_spread"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">upfront_to_spread</span><span class="p">(</span><span class="n">upfront</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""ISDA quote conversion: the flat-hazard par spread equivalent to an upfront.</span>
 
 <span class="sd">    Finds the flat hazard rate that reproduces ``upfront`` at ``coupon``</span>
@@ -577,7 +627,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    upfront : float</span>
 <span class="sd">        Upfront per unit notional.</span>
-<span class="sd">    coupon, maturity, r, recovery, frequency, steps_per_year</span>
+<span class="sd">    coupon, maturity, r, recovery, freq, steps_per_year</span>
 <span class="sd">        As in :func:`cds_upfront`.</span>
 
 <span class="sd">    Returns</span>
@@ -586,17 +636,18 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">h</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">cds_upfront</span><span class="p">(</span><span class="n">HazardCurve</span><span class="o">.</span><span class="n">flat</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">coupon</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span> <span class="o">-</span> <span class="n">upfront</span>
+        <span class="k">return</span> <span class="n">cds_upfront</span><span class="p">(</span><span class="n">HazardCurve</span><span class="o">.</span><span class="n">flat</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">coupon</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span> <span class="o">-</span> <span class="n">upfront</span>
 
     <span class="n">h</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">brentq</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">cds_par_spread</span><span class="p">(</span><span class="n">HazardCurve</span><span class="o">.</span><span class="n">flat</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">cds_par_spread</span><span class="p">(</span><span class="n">HazardCurve</span><span class="o">.</span><span class="n">flat</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="bootstrap_hazard_curve">
 <a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.bootstrap_hazard_curve">[docs]</a>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.bootstrap_hazard_curve"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bootstrap_hazard_curve</span><span class="p">(</span>
-    <span class="n">maturities</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">spreads</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span>
+    <span class="n">maturities</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">spreads</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">52</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HazardCurve</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Bootstrap a piecewise-constant hazard curve from CDS par spreads.</span>
 
@@ -611,7 +662,7 @@
 <span class="sd">        Increasing CDS maturities, e.g. ``[1, 3, 5, 7, 10]``.</span>
 <span class="sd">    spreads : array_like, shape (n,)</span>
 <span class="sd">        Par spreads.</span>
-<span class="sd">    r, recovery, frequency, steps_per_year</span>
+<span class="sd">    r, recovery, freq, steps_per_year</span>
 <span class="sd">        As in :func:`cds_legs`.</span>
 
 <span class="sd">    Returns</span>
@@ -633,7 +684,7 @@
 
         <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">):</span>
             <span class="n">curve</span> <span class="o">=</span> <span class="n">HazardCurve</span><span class="p">(</span><span class="n">T</span><span class="p">[:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="o">*</span><span class="n">hazards</span><span class="p">,</span> <span class="n">h</span><span class="p">])</span>
-            <span class="k">return</span> <span class="n">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">T</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span><span class="o">.</span><span class="n">mtm</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+            <span class="k">return</span> <span class="n">cds_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">T</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">r</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">steps_per_year</span><span class="p">)</span><span class="o">.</span><span class="n">mtm</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
 
         <span class="k">if</span> <span class="n">f</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"spread </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">T</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">}</span><span class="s2">y is too low: it implies a negative hazard rate"</span><span class="p">)</span>
@@ -668,9 +719,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -690,7 +741,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -703,7 +754,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

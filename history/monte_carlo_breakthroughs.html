@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/monte_carlo_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/monte_carlo_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -477,7 +517,8 @@ neutron-diffusion calculations at Los Alamos became the standard tool
 for pricing path-dependent and multi-asset derivatives. Seventy years of
 work have gone into making the square root hurt less: variance
 reduction from survey statistics and operations research, quasi-random
-points from number theory, Greeks without finite differences, and a
+points from number theory, Greeks without finite differences (and,
+by adjoints, all of them for the price of one), and a
 multilevel decomposition borrowed from multigrid solvers. This
 chronology traces the ideas behind <a class="reference internal" href="../api/monte_carlo.html#module-financialkit.monte_carlo" title="financialkit.monte_carlo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.monte_carlo</span></code></a>.</p>
 <nav class="contents local" id="timeline">
@@ -500,8 +541,9 @@ chronology traces the ideas behind <a class="reference internal" href="../api/mo
 <li><p><a class="reference internal" href="#paskov-traub-qmc-in-high-dimension" id="id15">1995 – Paskov-Traub: QMC in High Dimension</a></p></li>
 <li><p><a class="reference internal" href="#broadie-glasserman-pathwise-greeks" id="id16">1996 – Broadie-Glasserman Pathwise Greeks</a></p></li>
 <li><p><a class="reference internal" href="#caflisch-moskowitz-brownian-bridge" id="id17">1996 – Caflisch-Moskowitz Brownian Bridge</a></p></li>
-<li><p><a class="reference internal" href="#giles-multilevel-monte-carlo" id="id18">2008 – Giles Multilevel Monte Carlo</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id19">See Also</a></p></li>
+<li><p><a class="reference internal" href="#giles-glasserman-adjoint-greeks" id="id18">2006 – Giles-Glasserman: Adjoint Greeks</a></p></li>
+<li><p><a class="reference internal" href="#giles-multilevel-monte-carlo" id="id19">2008 – Giles Multilevel Monte Carlo</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id20">See Also</a></p></li>
 </ul>
 </nav>
 <section id="neyman-stratification">
@@ -932,8 +974,42 @@ Carlo Integration,” <em>Journal of Computational Physics</em> 122 (1995)
 <p><a class="reference internal" href="../api/gallery/monte_carlo/quasi_monte_carlo/plot_06_brownian_bridge.html"><span class="doc">Caflisch-Moskowitz Brownian bridge</span></a></p>
   <div class="sphx-glr-thumbnail-title">Caflisch-Moskowitz Brownian bridge</div>
 </div></div></section>
+<section id="giles-glasserman-adjoint-greeks">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2006 – Giles-Glasserman: Adjoint Greeks</a><a class="headerlink" href="#giles-glasserman-adjoint-greeks" title="Link to this heading">#</a></h2>
+<p>Pathwise Greeks need one tangent per input, carried forward through
+every time step, so the deltas of a rates book to an 80-point forward
+curve cost about 80 simulations’ worth of work. Michael Giles and Paul
+Glasserman’s “Smoking Adjoints” in <em>Risk</em> imported the reverse mode of
+automatic differentiation, long used in aerodynamic design: store the
+path, then sweep one adjoint vector from the payoff back to time zero.
+Because the payoff is a scalar, the transposed chain rule gives its
+derivative to every input at once. In the LIBOR market model each
+backward step is two cumulative sums, and the full gradient cost a small
+multiple of the price alone. Within a few years adjoint algorithmic
+differentiation was how banks computed risk on large books.</p>
+<div class="math notranslate nohighlight">
+\[\bar L(n) = \left(\frac{\partial L(n+1)}{\partial L(n)}\right)^{\!\top} \bar L(n+1),
+\qquad \frac{\partial V}{\partial L(0)} = \bar L(0)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.monte_carlo.systems.adjoint.lmm_swaption_greeks()</span></code>
+simulates their one-factor LIBOR market model by Euler steps in log
+rates under the spot measure and returns the price of a payer-swaption
+book with its delta and vega to every forward rate in an
+<a class="reference internal" href="../api/monte_carlo.html#financialkit.monte_carlo.LMMGreeks" title="financialkit.monte_carlo.core.base.LMMGreeks"><code class="xref py py-class docutils literal notranslate"><span class="pre">LMMGreeks</span></code></a>, by the adjoint
+or, for comparison, by forward-mode tangents. The example uses their
+test case of 80 quarterly rates and 15 swaptions, checks the deltas
+against bump-and-reprice, and times both modes as the number of rates
+grows.</p>
+<p><em>References:</em> M. Giles and P. Glasserman, “Smoking Adjoints: Fast Monte
+Carlo Greeks,” <em>Risk</em> 19 (January 2006) 88-92; P. Glasserman, <em>Monte
+Carlo Methods in Financial Engineering</em> (Springer, 2004), Sections 3.7
+and 7.2; L. Capriotti and M. Giles, “Algorithmic Differentiation:
+Adjoint Greeks Made Easy,” <em>Risk</em> 25 (September 2012) 92-98.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A rates desk wants the delta of its swaption book to every point of the forward curve. Pathwise differentiation gives each one without bumping, but propagated forward through the simulation it needs one tangent per input: 80 forward rates means 80 tangents carried along every path. Michael Giles and Paul Glasserman (2006) ran the chain rule the other way. One adjoint vector \bar L = \partial V / \partial L, swept back from the payoff to time zero through the stored path, gives every delta (and every vega) at once:"><img alt="" src="../_images/sphx_glr_plot_03_adjoint_greeks_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/monte_carlo/greeks/plot_03_adjoint_greeks.html"><span class="doc">Giles-Glasserman adjoint Greeks (“smoking adjoints”)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Giles-Glasserman adjoint Greeks ("smoking adjoints")</div>
+</div></div></section>
 <section id="giles-multilevel-monte-carlo">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">2008 – Giles Multilevel Monte Carlo</a><a class="headerlink" href="#giles-multilevel-monte-carlo" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2008 – Giles Multilevel Monte Carlo</a><a class="headerlink" href="#giles-multilevel-monte-carlo" title="Link to this heading">#</a></h2>
 <p>Michael Giles combined the telescoping idea of multigrid solvers and of
 Heinrich’s multilevel integration with SDE discretisation. The
 expectation on the finest grid is written as the coarsest expectation
@@ -966,7 +1042,7 @@ LNCS 2179 (Springer, 2001) 58-67.</p>
   <div class="sphx-glr-thumbnail-title">Giles multilevel Monte Carlo</div>
 </div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id19" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/monte_carlo.html"><span class="doc">financialkit.monte_carlo</span></a></p></li>
 <li><p><a class="reference internal" href="../api/integrators.html"><span class="doc">financialkit.integrators</span></a></p></li>
@@ -1011,7 +1087,7 @@ LNCS 2179 (Springer, 2001) 58-67.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1040,6 +1116,7 @@ LNCS 2179 (Springer, 2001) 58-67.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paskov-traub-qmc-in-high-dimension">1995 – Paskov-Traub: QMC in High Dimension</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#broadie-glasserman-pathwise-greeks">1996 – Broadie-Glasserman Pathwise Greeks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caflisch-moskowitz-brownian-bridge">1996 – Caflisch-Moskowitz Brownian Bridge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#giles-glasserman-adjoint-greeks">2006 – Giles-Glasserman: Adjoint Greeks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#giles-multilevel-monte-carlo">2008 – Giles Multilevel Monte Carlo</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
@@ -1066,9 +1143,9 @@ LNCS 2179 (Springer, 2001) 58-67.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1088,7 +1165,7 @@ LNCS 2179 (Springer, 2001) 58-67.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1101,7 +1178,7 @@ LNCS 2179 (Springer, 2001) 58-67.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

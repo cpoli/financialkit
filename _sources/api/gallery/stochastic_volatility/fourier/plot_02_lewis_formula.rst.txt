@@ -35,7 +35,7 @@ instead of Heston's two, with an integrand that decays like
 :math:`u^{-2}` whatever the model. Here it is compared with Heston's
 two-probability formula: the integrands, and the prices they give.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-45
+.. GENERATED FROM PYTHON SOURCE LINES 21-47
 
 
 
@@ -82,6 +82,8 @@ two-probability formula: the integrands, and the prices they give.
         ax.set_title(name)
         ax.legend()
         print(f"{name}: Lewis {lewis_price(m, S, K, T, r):.8f}, Heston's formula {heston_price(m, S, K, T, r):.8f}")
+        assert abs(lewis_price(m, S, K, T, r) - heston_price(m, S, K, T, r)) < 1e-7
+        assert np.all(np.abs(lewis[u > 1]) <= 1.0 / u[u > 1] ** 2)
     fig.tight_layout()
 
     plt.show()
@@ -89,7 +91,7 @@ two-probability formula: the integrands, and the prices they give.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.124 seconds)
+   **Total running time of the script:** (0 minutes 0.163 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_fourier_plot_02_lewis_formula.py:

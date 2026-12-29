@@ -94,7 +94,7 @@ The decomposition of an at-the-money payer swaption
 Against Monte Carlo across strikes
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-59
+.. GENERATED FROM PYTHON SOURCE LINES 43-62
 
 .. code-block:: Python
 
@@ -106,6 +106,9 @@ Against Monte Carlo across strikes
     K = S + np.linspace(-0.015, 0.015, 7)
     closed = [jamshidian_swaption(hw, expiry, tenor, k, notional=100.0).price for k in K]
     pay = 100 * D[:, None] * np.maximum(1 - (0.5 * K[None, :] * P.sum(axis=1)[:, None] + P[:, -1:]), 0.0)
+    z = (pay.mean(0) - closed) / (pay.std(0) / np.sqrt(D.size))
+    print(f"largest |MC - Jamshidian| / SE: {np.abs(z).max():.2f}")
+    assert np.abs(z).max() < 3
     axes[1].plot(100 * K, closed, "k-", label="Jamshidian")
     axes[1].errorbar(100 * K, pay.mean(0), yerr=1.96 * pay.std(0) / np.sqrt(D.size), fmt="o", ms=3, capsize=2, label="Monte Carlo")
     axes[1].set_xlabel("fixed rate (%)")
@@ -118,13 +121,19 @@ Against Monte Carlo across strikes
 
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    largest |MC - Jamshidian| / SE: 2.07
+
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.077 seconds)
+   **Total running time of the script:** (0 minutes 0.110 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_options_plot_02_jamshidian_swaption.py:

@@ -5,8 +5,8 @@ Examples
 
 This gallery walks through every public feature of
 ``financialkit.stochastic_volatility``: local volatility, stochastic
-volatility, jumps, Fourier pricing, smile parametrisations and Heston
-simulation. Each script illustrates one dated breakthrough from the
+volatility, jumps, Fourier pricing, smile parametrisations, Heston
+simulation and rough volatility. Each script illustrates one dated breakthrough from the
 :doc:`history page </history/stochastic_volatility_breakthroughs>`.
 
 See also the narrative tutorials:
@@ -25,8 +25,10 @@ Sections
   Madan-Carr-Chang variance gamma, Bates and Kou.
 - **heston** -- Hull and White's mixing formula and the Heston model.
 - **fourier** -- Carr-Madan's FFT, Lewis's single integral and the COS method.
-- **smile** -- Hagan's SABR, Gatheral's SVI and Lee's moment formula.
+- **smile** -- Hagan's SABR, Gatheral's SVI, Lee's moment formula and SSVI.
 - **simulation** -- Andersen's QE scheme and full-truncation Euler.
+- **rough** -- rough Bergomi, the hybrid scheme and the roughness of
+  volatility.
 
 
 .. raw:: html
@@ -170,6 +172,23 @@ uncorrelated variance, and Heston's correlated square-root model.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">The Heston model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Heston&#x27;s closed-form characteristic function is what made the model usable in practice: a whole surface of strikes and maturities prices in milliseconds, so its five parameters can be fitted to the market by least squares. Each price error is divided by the option&#x27;s Black-Scholes vega, which turns it, to first order, into an implied-volatility error,">
+
+.. only:: html
+
+  .. image:: /api/gallery/stochastic_volatility/heston/images/thumb/sphx_glr_plot_03_heston_calibration_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/stochastic_volatility/heston/plot_03_heston_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibrating Heston to a smile</div>
     </div>
 
 
@@ -348,6 +367,83 @@ volatility off a surface of option prices.
 
     </div>
 
+Rough volatility
+----------------
+
+Volatility driven by a fractional kernel: Bayer, Friz and Gatheral's
+rough Bergomi model, Bennedsen, Lunde and Pakkanen's hybrid scheme for
+simulating it, and Gatheral, Jaisson and Rosenbaum's evidence that
+volatility is rough.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Classical stochastic volatility models such as Heston produce an at-the-money skew that flattens to a constant as the maturity shrinks, while in equity markets it keeps growing roughly like \tau^{-0.4}. Bayer, Friz and Gatheral (2016) drove the variance by a Volterra process with a singular power kernel,">
+
+.. only:: html
+
+  .. image:: /api/gallery/stochastic_volatility/rough/images/thumb/sphx_glr_plot_01_rough_bergomi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/stochastic_volatility/rough/plot_01_rough_bergomi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bayer, Friz and Gatheral's Rough Bergomi</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Exact Cholesky simulation of a Volterra process costs O(n^3) to factorise and O(n^2) per path. Approximating the integral \int_0^t (t - s)^{\alpha} dW_s by a Riemann sum is cheap but fails near s = t, where the kernel is singular: for H = 0.07 it loses about half the variance. Bennedsen, Lunde and Pakkanen (2017) integrated the kernel exactly over the last \kappa steps, as Wiener integrals jointly Gaussian with the Brownian increments, and evaluated it at optimal points">
+
+.. only:: html
+
+  .. image:: /api/gallery/stochastic_volatility/rough/images/thumb/sphx_glr_plot_02_hybrid_scheme_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/stochastic_volatility/rough/plot_02_hybrid_scheme`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bennedsen, Lunde and Pakkanen's Hybrid Scheme</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Gatheral, Jaisson and Rosenbaum (2018) took realized-variance estimates of daily volatility for thousands of days and many indices, and measured how log-volatility increments scale with the lag:">
+
+.. only:: html
+
+  .. image:: /api/gallery/stochastic_volatility/rough/images/thumb/sphx_glr_plot_03_volatility_is_rough_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/stochastic_volatility/rough/plot_03_volatility_is_rough`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
 Simulation
 ----------
 
@@ -410,7 +506,8 @@ Smile parametrisations
 ----------------------
 
 Shapes for the implied volatility smile: Hagan's SABR formula, Gatheral's
-SVI, and Lee's bound on how steep the wings can be.
+SVI, Lee's bound on how steep the wings can be, and Gatheral and
+Jacquier's arbitrage-free SSVI surface.
 
 
 .. raw:: html
@@ -475,6 +572,23 @@ SVI, and Lee's bound on how steep the wings can be.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fitting SVI one expiry at a time can leave calendar-spread arbitrage between slices and butterfly arbitrage inside them. Gatheral and Jacquier (2014) parametrised the whole surface at once by the at-the-money total variance \theta_T, a skew \rho and a curvature function \varphi(\theta),">
+
+.. only:: html
+
+  .. image:: /api/gallery/stochastic_volatility/smile/images/thumb/sphx_glr_plot_04_ssvi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/stochastic_volatility/smile/plot_04_ssvi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gatheral and Jacquier's Arbitrage-Free SSVI Surfaces</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -491,6 +605,7 @@ SVI, and Lee's bound on how steep the wings can be.
    /api/gallery/stochastic_volatility/heston/index.rst
    /api/gallery/stochastic_volatility/jumps/index.rst
    /api/gallery/stochastic_volatility/local_vol/index.rst
+   /api/gallery/stochastic_volatility/rough/index.rst
    /api/gallery/stochastic_volatility/simulation/index.rst
    /api/gallery/stochastic_volatility/smile/index.rst
 

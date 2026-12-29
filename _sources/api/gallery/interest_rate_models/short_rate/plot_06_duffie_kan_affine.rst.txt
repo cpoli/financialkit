@@ -57,7 +57,7 @@ no closed form at all.
 The Riccati ODEs recover Vasicek and CIR
 ----------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-43
+.. GENERATED FROM PYTHON SOURCE LINES 30-44
 
 .. code-block:: Python
 
@@ -70,6 +70,7 @@ The Riccati ODEs recover Vasicek and CIR
         err = np.abs(affine.zero_coupon_bond(T) / closed.zero_coupon_bond(T) - 1)
         axes[0].semilogy(T, np.maximum(err, 1e-16), label=name)
         print(f"{name}: largest relative error {err.max():.1e}")
+        assert err.max() < 1e-9
     axes[0].set_xlabel("maturity (years)")
     axes[0].set_ylabel("|Riccati / closed form - 1|")
     axes[0].legend()
@@ -90,11 +91,11 @@ The Riccati ODEs recover Vasicek and CIR
     Vasicek: largest relative error 8.8e-12
     CIR: largest relative error 1.4e-11
 
-    <matplotlib.legend.Legend object at 0x11a79f380>
+    <matplotlib.legend.Legend object at 0x12395e900>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-50
+.. GENERATED FROM PYTHON SOURCE LINES 45-51
 
 A two-factor model: a Gaussian factor plus a square-root factor
 ---------------------------------------------------------------
@@ -103,7 +104,7 @@ The Gaussian factor reverts fast and feeds the square-root factor's
 drift through :math:`K_1`, which no product of one-factor formulas
 can capture.
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-75
+.. GENERATED FROM PYTHON SOURCE LINES 51-76
 
 .. code-block:: Python
 
@@ -139,12 +140,12 @@ can capture.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-78
+.. GENERATED FROM PYTHON SOURCE LINES 77-79
 
 Riccati prices against simulation
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-84
+.. GENERATED FROM PYTHON SOURCE LINES 79-86
 
 .. code-block:: Python
 
@@ -152,6 +153,7 @@ Riccati prices against simulation
     res = monte_carlo_bond_prices(model, [1.0, 3.0, 5.0], n_steps=100, n_paths=8000, rng=0)
     for t, p, se, ex in zip(res.maturities, res.prices, res.std_errors, res.exact, strict=True):
         print(f"T = {t:.0f}: Riccati {ex:.5f}, Monte Carlo {p:.5f} +/- {se:.5f}")
+    assert np.abs(res.z_scores).max() < 3
 
     plt.show()
 
@@ -172,7 +174,7 @@ Riccati prices against simulation
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.867 seconds)
+   **Total running time of the script:** (0 minutes 0.216 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_short_rate_plot_06_duffie_kan_affine.py:

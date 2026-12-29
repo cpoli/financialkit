@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>financialkit.credit.systems.tranches &#8212; financialkit 0.1.0 documentation</title>
+    <title>financialkit.credit.systems.tranches &#8212; financialkit</title>
   
   
   
@@ -24,33 +24,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/credit/systems/tranches';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/credit/systems/tranches.html" />
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -78,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -93,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -104,7 +109,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -171,6 +176,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -182,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -194,14 +206,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -229,6 +241,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -238,10 +261,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -259,7 +282,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -302,6 +325,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -316,14 +346,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -350,6 +380,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -389,7 +430,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -431,10 +472,26 @@
 <span class="sd">tranche's outstanding notional. Raising correlation moves expected loss</span>
 <span class="sd">from the equity tranche to the senior ones.</span>
 
+<span class="sd">The market quoted tranches by the flat correlation that reprices each</span>
+<span class="sd">one, its *compound* correlation. A mezzanine tranche's spread is not</span>
+<span class="sd">monotonic in correlation, so some quotes have two compound correlations</span>
+<span class="sd">and some have none. McGinty, Beinstein, Ahluwalia and Watts (2004)</span>
+<span class="sd">quoted instead the *base* correlations of the equity tranches</span>
+<span class="sd">:math:`[0, K]`, whose expected loss falls monotonically with</span>
+<span class="sd">correlation. A tranche :math:`[A, D]` is the difference of two of them,</span>
+
+<span class="sd">.. math:: D\\,L_{[0, D]}(\\rho_D) - A\\,L_{[0, A]}(\\rho_A) = (D - A)\\,L_{[A, D]},</span>
+
+<span class="sd">so the skew :math:`\\rho(K)` is bootstrapped from the most junior</span>
+<span class="sd">tranche up, one root-find each, and bespoke tranches are priced by</span>
+<span class="sd">interpolating it.</span>
+
 <span class="sd">References: J. Hull and A. White, "Valuation of a CDO and an n-th to</span>
 <span class="sd">Default CDS Without Monte Carlo Simulation," *J. Derivatives* 12 (2004)</span>
-<span class="sd">8-23; D. O'Kane, *Modelling Single-name and Multi-name Credit</span>
-<span class="sd">Derivatives* (Wiley, 2008), Ch. 12-16.</span>
+<span class="sd">8-23; L. McGinty, E. Beinstein, R. Ahluwalia and M. Watts, *Introducing</span>
+<span class="sd">Base Correlations* (J.P. Morgan Credit Derivatives Strategy, 2004);</span>
+<span class="sd">D. O'Kane, *Modelling Single-name and Multi-name Credit Derivatives*</span>
+<span class="sd">(Wiley, 2008), Ch. 12-17.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -442,12 +499,18 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">TrancheResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit._deprecation</span><span class="w"> </span><span class="kn">import</span> <span class="n">renamed_parameter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseCorrelationResult</span><span class="p">,</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">TrancheResult</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.systems.vasicek</span><span class="w"> </span><span class="kn">import</span> <span class="n">conditional_default_probability</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.utils.discounting</span><span class="w"> </span><span class="kn">import</span> <span class="n">discount_factors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.utils.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">normal_factor_quadrature</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income</span><span class="w"> </span><span class="kn">import</span> <span class="n">CurveLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tranche_loss"</span><span class="p">,</span> <span class="s2">"expected_tranche_loss"</span><span class="p">,</span> <span class="s2">"tranche_spread"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tranche_loss"</span><span class="p">,</span> <span class="s2">"expected_tranche_loss"</span><span class="p">,</span> <span class="s2">"tranche_spread"</span><span class="p">,</span> <span class="s2">"base_correlation_spread"</span><span class="p">,</span> <span class="s2">"base_correlation"</span><span class="p">,</span> <span class="s2">"compound_correlations"</span><span class="p">]</span>
+
+<span class="n">_RHO_MIN</span><span class="p">,</span> <span class="n">_RHO_MAX</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="mf">0.999</span>
 
 
 <div class="viewcode-block" id="tranche_loss">
@@ -515,6 +578,8 @@
     <span class="k">if</span> <span class="n">n_names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">normal_factor_quadrature</span><span class="p">(</span><span class="n">n_nodes</span><span class="p">)</span>
         <span class="n">pM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">conditional_default_probability</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+        <span class="c1"># scipy's binomial overflows for p near the smallest normal double; below 1e-300 it is a point mass at 0</span>
+        <span class="n">pM</span><span class="p">[</span><span class="n">pM</span> <span class="o">&lt;</span> <span class="mf">1e-300</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_names</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">tl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tranche_loss</span><span class="p">(</span><span class="n">lgd</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n_names</span><span class="p">,</span> <span class="n">attachment</span><span class="p">,</span> <span class="n">detachment</span><span class="p">))</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">binom</span><span class="o">.</span><span class="n">pmf</span><span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="n">n_names</span><span class="p">,</span> <span class="n">pM</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">@</span> <span class="n">tl</span><span class="p">))</span>
@@ -540,15 +605,16 @@
 
 <div class="viewcode-block" id="tranche_spread">
 <a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.tranche_spread">[docs]</a>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.tranche_spread"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">tranche_spread</span><span class="p">(</span>
     <span class="n">attachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">detachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
     <span class="n">rho</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
     <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
-    <span class="n">frequency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
     <span class="n">n_names</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TrancheResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Par spread of a synthetic CDO tranche (Hull and White 2004).</span>
@@ -565,10 +631,10 @@
 <span class="sd">    rho : float</span>
 <span class="sd">        Copula correlation.</span>
 <span class="sd">    maturity : float</span>
-<span class="sd">    r : float</span>
-<span class="sd">        Flat risk-free rate.</span>
+<span class="sd">    r : float or YieldCurve</span>
+<span class="sd">        Continuously compounded risk-free rate, or a ``fixed_income`` discount curve.</span>
 <span class="sd">    recovery : float</span>
-<span class="sd">    frequency : int</span>
+<span class="sd">    freq : int</span>
 <span class="sd">        Premium payments per year.</span>
 <span class="sd">    n_names : int, optional</span>
 <span class="sd">        Pool size; the large homogeneous pool if omitted.</span>
@@ -577,13 +643,24 @@
 <span class="sd">    -------</span>
 <span class="sd">    TrancheResult</span>
 <span class="sd">    """</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">frequency</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">default_probability</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">_payment_grid</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
     <span class="n">el</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">expected_tranche_loss</span><span class="p">(</span><span class="n">attachment</span><span class="p">,</span> <span class="n">detachment</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">pi</span><span class="p">),</span> <span class="n">rho</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">)</span> <span class="k">for</span> <span class="n">pi</span> <span class="ow">in</span> <span class="n">p</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">_tranche_result</span><span class="p">(</span><span class="n">attachment</span><span class="p">,</span> <span class="n">detachment</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">el</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_payment_grid</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Premium dates from 0 to `maturity` and each name's default probability at them."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">freq</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">default_probability</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tranche_result</span><span class="p">(</span><span class="n">attachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">detachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">el</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TrancheResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Both legs from the expected tranche loss `el` at the dates `t`."""</span>
     <span class="n">dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
-    <span class="n">z_end</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
-    <span class="n">z_mid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">t</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">z_end</span> <span class="o">=</span> <span class="n">discount_factors</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+    <span class="n">z_mid</span> <span class="o">=</span> <span class="n">discount_factors</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">t</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
     <span class="n">rpv01</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dt</span> <span class="o">*</span> <span class="n">z_end</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">el</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">el</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))))</span>
     <span class="n">protection</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">z_mid</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">el</span><span class="p">)))</span>
     <span class="k">return</span> <span class="n">TrancheResult</span><span class="p">(</span>
@@ -594,7 +671,219 @@
         <span class="n">times</span><span class="o">=</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
         <span class="n">protection_leg</span><span class="o">=</span><span class="n">protection</span><span class="p">,</span>
         <span class="n">rpv01</span><span class="o">=</span><span class="n">rpv01</span><span class="p">,</span>
-    <span class="p">)</span></div>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_equity_loss</span><span class="p">(</span><span class="n">K</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rho</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n_names</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Expected loss of the equity tranche ``[0, K]`` at each probability in `p`, as a fraction of the pool."""</span>
+    <span class="k">if</span> <span class="n">K</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">K</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">expected_tranche_loss</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">pi</span><span class="p">),</span> <span class="n">rho</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">)</span> <span class="k">for</span> <span class="n">pi</span> <span class="ow">in</span> <span class="n">p</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="base_correlation_spread">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.base_correlation_spread">[docs]</a>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.base_correlation_spread"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">base_correlation_spread</span><span class="p">(</span>
+    <span class="n">attachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">detachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">rho_attachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">rho_detachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">n_names</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TrancheResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Par spread of the tranche ``[attachment, detachment]`` from two base correlations.</span>
+
+<span class="sd">    The tranche's expected loss is the difference of two equity tranches,</span>
+<span class="sd">    each in the one-factor Gaussian copula at its own correlation:</span>
+<span class="sd">    :math:`[D L_{[0, D]}(\\rho_D) - A L_{[0, A]}(\\rho_A)] / (D - A)`. With</span>
+<span class="sd">    ``rho_attachment == rho_detachment`` this is :func:`tranche_spread`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    attachment, detachment : float</span>
+<span class="sd">    rho_attachment, rho_detachment : float</span>
+<span class="sd">        Base correlations at the attachment and detachment points.</span>
+<span class="sd">    curve : SurvivalCurve</span>
+<span class="sd">        Survival curve shared by every name in the pool.</span>
+<span class="sd">    maturity : float</span>
+<span class="sd">    r : float or YieldCurve</span>
+<span class="sd">        Continuously compounded risk-free rate, or a ``fixed_income`` discount curve.</span>
+<span class="sd">    recovery : float</span>
+<span class="sd">    freq : int</span>
+<span class="sd">        Premium payments per year.</span>
+<span class="sd">    n_names : int, optional</span>
+<span class="sd">        Pool size; the large homogeneous pool if omitted.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    TrancheResult</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import HazardCurve</span>
+<span class="sd">    &gt;&gt;&gt; curve = HazardCurve.flat(0.01)</span>
+<span class="sd">    &gt;&gt;&gt; a = base_correlation_spread(0.03, 0.07, 0.3, 0.3, curve, 5.0, 0.03).par_spread</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(a, tranche_spread(0.03, 0.07, curve, 0.3, 5.0, 0.03).par_spread))</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">attachment</span> <span class="o">&lt;</span> <span class="n">detachment</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need 0 &lt;= attachment &lt; detachment &lt;= 1"</span><span class="p">)</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">_payment_grid</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="n">upper</span> <span class="o">=</span> <span class="n">_equity_loss</span><span class="p">(</span><span class="n">detachment</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">rho_detachment</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">)</span>
+    <span class="n">lower</span> <span class="o">=</span> <span class="n">_equity_loss</span><span class="p">(</span><span class="n">attachment</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">rho_attachment</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_tranche_result</span><span class="p">(</span><span class="n">attachment</span><span class="p">,</span> <span class="n">detachment</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">lower</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">detachment</span> <span class="o">-</span> <span class="n">attachment</span><span class="p">),</span> <span class="n">r</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="base_correlation">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.base_correlation">[docs]</a>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.base_correlation"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">base_correlation</span><span class="p">(</span>
+    <span class="n">detachments</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">spreads</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">n_names</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BaseCorrelationResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bootstrap the base correlation skew from a capital structure of tranche quotes.</span>
+
+<span class="sd">    The tranches are ``[0, K_1], [K_1, K_2], ...``, each quoted as a running</span>
+<span class="sd">    par spread. The first quote's flat correlation is the first base</span>
+<span class="sd">    correlation; each later one solves (:func:`scipy.optimize.brentq`) for</span>
+<span class="sd">    the :math:`\\rho_k` at which :func:`base_correlation_spread` with the</span>
+<span class="sd">    already known :math:`\\rho_{k-1}` matches the quote. Because an equity</span>
+<span class="sd">    tranche's expected loss falls with correlation, each root is unique.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    detachments : array_like, shape (k,)</span>
+<span class="sd">        Increasing detachment points.</span>
+<span class="sd">    spreads : array_like, shape (k,)</span>
+<span class="sd">        Par spread of each tranche ``[K_{i-1}, K_i]``. The equity tranche is</span>
+<span class="sd">        quoted as a running spread here, not as the market's upfront plus</span>
+<span class="sd">        500 bp.</span>
+<span class="sd">    curve : SurvivalCurve</span>
+<span class="sd">        Survival curve shared by every name in the pool, e.g. from the index spread.</span>
+<span class="sd">    maturity : float</span>
+<span class="sd">    r : float or YieldCurve</span>
+<span class="sd">    recovery : float</span>
+<span class="sd">    freq : int</span>
+<span class="sd">    n_names : int, optional</span>
+<span class="sd">        Pool size; the large homogeneous pool if omitted.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    BaseCorrelationResult</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If no correlation in ``(0, 1)`` reprices a quote.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Quotes from one flat correlation give a flat skew:</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import HazardCurve</span>
+<span class="sd">    &gt;&gt;&gt; curve = HazardCurve.flat(0.01)</span>
+<span class="sd">    &gt;&gt;&gt; K = [0.03, 0.07, 0.10]</span>
+<span class="sd">    &gt;&gt;&gt; s = [tranche_spread(a, d, curve, 0.25, 5.0, 0.03).par_spread for a, d in zip([0.0] + K[:-1], K)]</span>
+<span class="sd">    &gt;&gt;&gt; base_correlation(K, s, curve, 5.0, 0.03).base_correlations.round(6).tolist()</span>
+<span class="sd">    [0.25, 0.25, 0.25]</span>
+<span class="sd">    """</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">detachments</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">spreads</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">K</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">K</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">s</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"detachments and spreads must be 1-d arrays of equal length"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">K</span><span class="p">]))</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">K</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"detachments must increase within (0, 1]"</span><span class="p">)</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">_payment_grid</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="n">rhos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+    <span class="n">lower</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">quote</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">mtm</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="n">quote</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">):</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">_tranche_result</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="p">(</span><span class="n">_equity_loss</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">)</span> <span class="o">-</span> <span class="n">lower</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">D</span> <span class="o">-</span> <span class="n">A</span><span class="p">),</span> <span class="n">r</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">protection_leg</span> <span class="o">-</span> <span class="n">quote</span> <span class="o">*</span> <span class="n">res</span><span class="o">.</span><span class="n">rpv01</span>
+
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">mtm</span><span class="p">(</span><span class="n">_RHO_MIN</span><span class="p">),</span> <span class="n">mtm</span><span class="p">(</span><span class="n">_RHO_MAX</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lo</span> <span class="o">*</span> <span class="n">hi</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no base correlation reprices the tranche [</span><span class="si">{</span><span class="n">A</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">D</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">] at spread </span><span class="si">{</span><span class="n">quote</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">rhos</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">brentq</span><span class="p">(</span><span class="n">mtm</span><span class="p">,</span> <span class="n">_RHO_MIN</span><span class="p">,</span> <span class="n">_RHO_MAX</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+        <span class="n">lower</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">_equity_loss</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">rhos</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">),</span> <span class="n">D</span>
+    <span class="k">return</span> <span class="n">BaseCorrelationResult</span><span class="p">(</span><span class="n">detachments</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">base_correlations</span><span class="o">=</span><span class="n">rhos</span><span class="p">,</span> <span class="n">spreads</span><span class="o">=</span><span class="n">s</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="compound_correlations">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.compound_correlations">[docs]</a>
+<span class="nd">@renamed_parameter</span><span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">,</span> <span class="s2">"financialkit.credit.compound_correlations"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compound_correlations</span><span class="p">(</span>
+    <span class="n">spread</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">attachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">detachment</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">r</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">n_names</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_grid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Every flat (compound) correlation at which one tranche prices at `spread`.</span>
+
+<span class="sd">    A mezzanine tranche's par spread rises and then falls with</span>
+<span class="sd">    correlation, so a quote can have zero, one or two compound</span>
+<span class="sd">    correlations; this scans `n_grid` correlations for sign changes and</span>
+<span class="sd">    refines each with :func:`scipy.optimize.brentq`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spread : float</span>
+<span class="sd">        Quoted par spread.</span>
+<span class="sd">    attachment, detachment : float</span>
+<span class="sd">    curve : SurvivalCurve</span>
+<span class="sd">    maturity : float</span>
+<span class="sd">    r : float or YieldCurve</span>
+<span class="sd">    recovery : float</span>
+<span class="sd">    freq : int</span>
+<span class="sd">    n_names : int, optional</span>
+<span class="sd">    n_grid : int</span>
+<span class="sd">        Number of correlations scanned in ``(0, 1)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray</span>
+<span class="sd">        The roots in increasing order; empty when none exists.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import HazardCurve</span>
+<span class="sd">    &gt;&gt;&gt; curve = HazardCurve.flat(0.01)</span>
+<span class="sd">    &gt;&gt;&gt; s = tranche_spread(0.0, 0.03, curve, 0.2, 5.0, 0.03).par_spread</span>
+<span class="sd">    &gt;&gt;&gt; compound_correlations(s, 0.0, 0.03, curve, 5.0, 0.03).round(6).tolist()</span>
+<span class="sd">    [0.2]</span>
+<span class="sd">    """</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">_payment_grid</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">mtm</span><span class="p">(</span><span class="n">rho</span><span class="p">):</span>
+        <span class="n">el</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">expected_tranche_loss</span><span class="p">(</span><span class="n">attachment</span><span class="p">,</span> <span class="n">detachment</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">pi</span><span class="p">),</span> <span class="n">rho</span><span class="p">,</span> <span class="n">recovery</span><span class="p">,</span> <span class="n">n_names</span><span class="p">)</span> <span class="k">for</span> <span class="n">pi</span> <span class="ow">in</span> <span class="n">p</span><span class="p">])</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">_tranche_result</span><span class="p">(</span><span class="n">attachment</span><span class="p">,</span> <span class="n">detachment</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">el</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">protection_leg</span> <span class="o">-</span> <span class="n">spread</span> <span class="o">*</span> <span class="n">res</span><span class="o">.</span><span class="n">rpv01</span>
+
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">_RHO_MIN</span><span class="p">,</span> <span class="n">_RHO_MAX</span><span class="p">,</span> <span class="n">n_grid</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">mtm</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="k">for</span> <span class="n">rho</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">])</span>
+    <span class="n">roots</span> <span class="o">=</span> <span class="p">[</span><span class="n">brentq</span><span class="p">(</span><span class="n">mtm</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">fb</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">grid</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">grid</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">values</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">fa</span> <span class="o">*</span> <span class="n">fb</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">roots</span> <span class="o">+=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">roots</span><span class="p">))</span></div>
 
 </pre></div>
 
@@ -624,9 +913,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -646,7 +935,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -659,7 +948,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

@@ -83,7 +83,7 @@ Paths that touch the barrier
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1163b3e00>
+    <matplotlib.legend.Legend object at 0x13292d400>
 
 
 
@@ -92,7 +92,7 @@ Paths that touch the barrier
 First passage versus Merton
 ---------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-57
+.. GENERATED FROM PYTHON SOURCE LINES 41-60
 
 .. code-block:: Python
 
@@ -101,6 +101,9 @@ First passage versus Merton
     bc = black_cox_default_probability(V0, K, horizons, mu, sigma)
     merton = stats.norm.cdf((np.log(K / V0) - (mu - 0.5 * sigma**2) * horizons) / (sigma * np.sqrt(horizons)))
     p_bridge = first_passage_crossing_probability(paths, K, sigma, T / 100)
+    assert np.all(bc >= merton)
+    assert abs(p_bridge.mean() - bc[-1]) < 4 * p_bridge.std() / np.sqrt(p_bridge.size)
+    assert hit_grid.mean() < bc[-1] - 4 * p_bridge.std() / np.sqrt(p_bridge.size)
 
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(horizons, bc, lw=2, label="Black-Cox first passage")
@@ -127,7 +130,7 @@ First passage versus Merton
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.080 seconds)
+   **Total running time of the script:** (0 minutes 0.093 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_structural_plot_02_black_cox.py:

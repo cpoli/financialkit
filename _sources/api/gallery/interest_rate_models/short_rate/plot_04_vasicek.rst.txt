@@ -54,7 +54,7 @@ against the long yield :math:`\theta - \sigma^2/(2\kappa^2)`.
 Three curve shapes from one model
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-35
+.. GENERATED FROM PYTHON SOURCE LINES 27-37
 
 .. code-block:: Python
 
@@ -63,6 +63,8 @@ Three curve shapes from one model
     for r0, shape in ((0.01, "normal"), (0.0555, "humped"), (0.09, "inverted")):
         m = VasicekModel(r0, 0.25, 0.06, 0.02)
         plot_model_yields(m, t_max=30, ax=axes[0], label=f"r0 = {100 * r0:.2f}% ({shape})")
+        dy = np.diff(m.yields(np.linspace(0.1, 30, 300)))
+        assert {"normal": np.all(dy > 0), "inverted": np.all(dy < 0), "humped": dy[0] > 0 > dy[-1]}[shape]
     axes[0].axhline(100 * m.long_yield, color="k", ls=":", lw=1)
     axes[0].set_title("Vasicek yield curves")
 
@@ -84,12 +86,12 @@ Three curve shapes from one model
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-38
+.. GENERATED FROM PYTHON SOURCE LINES 38-40
 
 Exact simulation and mean reversion
 -----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-45
+.. GENERATED FROM PYTHON SOURCE LINES 40-47
 
 .. code-block:: Python
 
@@ -109,21 +111,22 @@ Exact simulation and mean reversion
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11b508440>
+    <matplotlib.legend.Legend object at 0x11baa3530>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-48
+.. GENERATED FROM PYTHON SOURCE LINES 48-50
 
 Closed form against Monte Carlo
 -------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-58
+.. GENERATED FROM PYTHON SOURCE LINES 50-61
 
 .. code-block:: Python
 
 
     res = monte_carlo_bond_prices(model, np.arange(1.0, 21.0), n_steps=200, n_paths=8000, rng=1)
+    assert np.abs(res.z_scores).max() < 3
     axes[2].errorbar(res.maturities, res.z_scores, yerr=1, fmt="o", ms=3)
     axes[2].axhspan(-2, 2, color="0.9")
     axes[2].set_xlabel("maturity (years)")
@@ -142,7 +145,7 @@ Closed form against Monte Carlo
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.116 seconds)
+   **Total running time of the script:** (0 minutes 0.197 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_short_rate_plot_04_vasicek.py:

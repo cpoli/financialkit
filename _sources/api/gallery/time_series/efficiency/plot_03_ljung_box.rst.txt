@@ -57,7 +57,7 @@ For 2,000 white-noise samples of length 50, the Ljung-Box statistic
 follows its :math:`\chi^2_{10}` reference closely; Box-Pierce falls short
 of it and rejects too rarely.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-47
+.. GENERATED FROM PYTHON SOURCE LINES 30-49
 
 .. code-block:: Python
 
@@ -76,7 +76,9 @@ of it and rejects too rarely.
     ax.set_xlabel("Q")
     ax.legend()
     crit = stats.chi2.ppf(0.95, h)
-    print(f"rejection rate at 5%: Box-Pierce {np.mean(qbp > crit):.3f}, Ljung-Box {np.mean(qlb > crit):.3f}")
+    rate_bp, rate_lb = np.mean(qbp > crit), np.mean(qlb > crit)
+    print(f"rejection rate at 5%: Box-Pierce {rate_bp:.3f}, Ljung-Box {rate_lb:.3f}")
+    assert rate_bp < 0.05 and abs(rate_lb - 0.05) < 0.02
 
 
 
@@ -96,7 +98,7 @@ of it and rejects too rarely.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-55
+.. GENERATED FROM PYTHON SOURCE LINES 50-57
 
 Returns versus squared returns
 ------------------------------
@@ -106,7 +108,7 @@ clustering. (The :math:`\chi^2` reference assumes independent data, so on
 heteroskedastic returns the test rejects somewhat more often than its
 nominal size.)
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-61
+.. GENERATED FROM PYTHON SOURCE LINES 57-64
 
 .. code-block:: Python
 
@@ -114,7 +116,8 @@ nominal size.)
     r = GARCH(omega=0.02, alpha=0.1, beta=0.88).simulate(2000, rng=2).returns
     for name, series in (("returns", r), ("squared returns", r**2)):
         res = ljung_box(series, 20)
-        print(f"{name:16s} Q(20) = {res.statistic:8.1f}, p = {res.pvalue:.3g}")
+        print(f"{name:16s} Q(20) = {res.statistic:8.1f}, p = {res.p_value:.3g}")
+    assert ljung_box(r, 20).p_value > 0.05 and ljung_box(r**2, 20).p_value < 1e-10
     plt.show()
 
 
@@ -133,7 +136,7 @@ nominal size.)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.217 seconds)
+   **Total running time of the script:** (0 minutes 0.139 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_efficiency_plot_03_ljung_box.py:

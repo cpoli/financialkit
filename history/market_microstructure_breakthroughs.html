@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/market_microstructure_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/market_microstructure_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -478,29 +518,34 @@ that some traders know more than others, which turned the order flow
 itself into information and the spread into insurance against it. The
 same ideas produced estimators of spreads and of informed trading that
 need nothing but prices or trade counts, and, once trading became
-electronic and algorithmic, models of how to execute a large order and
+electronic and algorithmic, models of how orders cluster, how the book
+itself evolves and moves the price, how to execute a large order and
 how to make markets by machine. This chronology traces the ideas behind
 <a class="reference internal" href="../api/market_microstructure.html#module-financialkit.market_microstructure" title="financialkit.market_microstructure"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.market_microstructure</span></code></a>.</p>
 <nav class="contents local" id="timeline">
 <p class="topic-title">Timeline</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#demsetz-the-cost-of-transacting" id="id1">1968 – Demsetz: The Cost of Transacting</a></p></li>
-<li><p><a class="reference internal" href="#garman-s-order-flow-dealer" id="id2">1976 – Garman’s Order-Flow Dealer</a></p></li>
-<li><p><a class="reference internal" href="#ho-and-stoll-dealer-inventory-risk" id="id3">1981 – Ho and Stoll: Dealer Inventory Risk</a></p></li>
-<li><p><a class="reference internal" href="#roll-s-implicit-spread" id="id4">1984 – Roll’s Implicit Spread</a></p></li>
-<li><p><a class="reference internal" href="#kyle-s-insider" id="id5">1985 – Kyle’s Insider</a></p></li>
-<li><p><a class="reference internal" href="#glosten-and-milgrom-adverse-selection" id="id6">1985 – Glosten and Milgrom: Adverse Selection</a></p></li>
-<li><p><a class="reference internal" href="#hasbrouck-s-trade-impact-var" id="id7">1991 – Hasbrouck’s Trade-Impact VAR</a></p></li>
-<li><p><a class="reference internal" href="#lee-and-ready-who-initiated-the-trade" id="id8">1991 – Lee and Ready: Who Initiated the Trade?</a></p></li>
-<li><p><a class="reference internal" href="#easley-kiefer-o-hara-and-paperman-pin" id="id9">1996 – Easley, Kiefer, O’Hara and Paperman: PIN</a></p></li>
-<li><p><a class="reference internal" href="#the-square-root-impact-law" id="id10">1997 – The Square-Root Impact Law</a></p></li>
-<li><p><a class="reference internal" href="#bertsimas-and-lo-optimal-control-of-execution-costs" id="id11">1998 – Bertsimas and Lo: Optimal Control of Execution Costs</a></p></li>
-<li><p><a class="reference internal" href="#almgren-and-chriss-efficient-execution" id="id12">2000 – Almgren and Chriss: Efficient Execution</a></p></li>
-<li><p><a class="reference internal" href="#amihud-s-illiquidity-ratio" id="id13">2002 – Amihud’s Illiquidity Ratio</a></p></li>
-<li><p><a class="reference internal" href="#avellaneda-and-stoikov-market-making-in-a-limit-order-book" id="id14">2008 – Avellaneda and Stoikov: Market Making in a Limit Order Book</a></p></li>
-<li><p><a class="reference internal" href="#corwin-and-schultz-spreads-from-highs-and-lows" id="id15">2012 – Corwin and Schultz: Spreads from Highs and Lows</a></p></li>
-<li><p><a class="reference internal" href="#easley-lopez-de-prado-and-o-hara-vpin" id="id16">2012 – Easley, López de Prado and O’Hara: VPIN</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id17">See Also</a></p></li>
+<li><p><a class="reference internal" href="#hawkes-self-exciting-order-flow" id="id2">1971 – Hawkes: Self-Exciting Order Flow</a></p></li>
+<li><p><a class="reference internal" href="#garman-s-order-flow-dealer" id="id3">1976 – Garman’s Order-Flow Dealer</a></p></li>
+<li><p><a class="reference internal" href="#ho-and-stoll-dealer-inventory-risk" id="id4">1981 – Ho and Stoll: Dealer Inventory Risk</a></p></li>
+<li><p><a class="reference internal" href="#roll-s-implicit-spread" id="id5">1984 – Roll’s Implicit Spread</a></p></li>
+<li><p><a class="reference internal" href="#kyle-s-insider" id="id6">1985 – Kyle’s Insider</a></p></li>
+<li><p><a class="reference internal" href="#glosten-and-milgrom-adverse-selection" id="id7">1985 – Glosten and Milgrom: Adverse Selection</a></p></li>
+<li><p><a class="reference internal" href="#hasbrouck-s-trade-impact-var" id="id8">1991 – Hasbrouck’s Trade-Impact VAR</a></p></li>
+<li><p><a class="reference internal" href="#lee-and-ready-who-initiated-the-trade" id="id9">1991 – Lee and Ready: Who Initiated the Trade?</a></p></li>
+<li><p><a class="reference internal" href="#easley-kiefer-o-hara-and-paperman-pin" id="id10">1996 – Easley, Kiefer, O’Hara and Paperman: PIN</a></p></li>
+<li><p><a class="reference internal" href="#the-square-root-impact-law" id="id11">1997 – The Square-Root Impact Law</a></p></li>
+<li><p><a class="reference internal" href="#bertsimas-and-lo-optimal-control-of-execution-costs" id="id12">1998 – Bertsimas and Lo: Optimal Control of Execution Costs</a></p></li>
+<li><p><a class="reference internal" href="#almgren-and-chriss-efficient-execution" id="id13">2000 – Almgren and Chriss: Efficient Execution</a></p></li>
+<li><p><a class="reference internal" href="#amihud-s-illiquidity-ratio" id="id14">2002 – Amihud’s Illiquidity Ratio</a></p></li>
+<li><p><a class="reference internal" href="#avellaneda-and-stoikov-market-making-in-a-limit-order-book" id="id15">2008 – Avellaneda and Stoikov: Market Making in a Limit Order Book</a></p></li>
+<li><p><a class="reference internal" href="#cont-stoikov-and-talreja-a-markov-order-book" id="id16">2010 – Cont, Stoikov and Talreja: A Markov Order Book</a></p></li>
+<li><p><a class="reference internal" href="#corwin-and-schultz-spreads-from-highs-and-lows" id="id17">2012 – Corwin and Schultz: Spreads from Highs and Lows</a></p></li>
+<li><p><a class="reference internal" href="#easley-lopez-de-prado-and-o-hara-vpin" id="id18">2012 – Easley, López de Prado and O’Hara: VPIN</a></p></li>
+<li><p><a class="reference internal" href="#obizhaeva-and-wang-transient-impact" id="id19">2013 – Obizhaeva and Wang: Transient Impact</a></p></li>
+<li><p><a class="reference internal" href="#cont-kukanov-and-stoikov-order-flow-imbalance" id="id20">2014 – Cont, Kukanov and Stoikov: Order-Flow Imbalance</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id21">See Also</a></p></li>
 </ul>
 </nav>
 <section id="demsetz-the-cost-of-transacting">
@@ -529,8 +574,41 @@ Auction Markets,” <em>J. Financial Economics</em> 41 (1996) 313-357.</p>
 <p><a class="reference internal" href="../api/gallery/market_microstructure/spreads/plot_01_demsetz_spreads.html"><span class="doc">Demsetz: the bid-ask spread as the price of immediacy</span></a></p>
   <div class="sphx-glr-thumbnail-title">Demsetz: the bid-ask spread as the price of immediacy</div>
 </div></div></section>
+<section id="hawkes-self-exciting-order-flow">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1971 – Hawkes: Self-Exciting Order Flow</a><a class="headerlink" href="#hawkes-self-exciting-order-flow" title="Link to this heading">#</a></h2>
+<p>Alan Hawkes, a statistician, wrote down a point process in which every
+event raises the probability of more: the intensity jumps by
+<span class="math notranslate nohighlight">\(\alpha\)</span> at each event and decays back at rate <span class="math notranslate nohighlight">\(\beta\)</span>. Each
+event triggers <span class="math notranslate nohighlight">\(n = \alpha/\beta\)</span> others on average, so the process
+is a cascade of immigrants and their descendants, stationary when
+<span class="math notranslate nohighlight">\(n &lt; 1\)</span>. Seismologists used it first, for aftershocks. When
+markets became electronic it turned out to fit order arrivals just as
+well, with branching ratios often close to one: most orders are
+reactions to earlier orders rather than to news.</p>
+<div class="math notranslate nohighlight">
+\[\lambda(t) = \mu + \sum_{t_i &lt; t} \alpha e^{-\beta(t - t_i)}, \qquad E[\lambda] = \frac{\mu}{1 - \alpha/\beta}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.market_microstructure.systems.order_flow.simulate_hawkes()</span></code>
+(by the Hawkes-Oakes cluster representation),
+<code class="xref py py-func docutils literal notranslate"><span class="pre">hawkes_intensity()</span></code>,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">hawkes_loglik()</span></code>
+(Ozaki’s recursion),
+<code class="xref py py-func docutils literal notranslate"><span class="pre">fit_hawkes()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">hawkes_compensator()</span></code>.
+The example fits a simulated order stream by maximum likelihood and
+uses Ogata’s residual test to tell it apart from a Poisson stream.</p>
+<p><em>References:</em> A. G. Hawkes, “Spectra of Some Self-Exciting and Mutually
+Exciting Point Processes,” <em>Biometrika</em> 58 (1971) 83-90; T. Ozaki,
+“Maximum Likelihood Estimation of Hawkes’ Self-Exciting Point
+Processes,” <em>Annals of the Institute of Statistical Mathematics</em> 31
+(1979) 145-155; E. Bacry, I. Mastromatteo and J.-F. Muzy, “Hawkes
+Processes in Finance,” <em>Market Microstructure and Liquidity</em> 1 (2015)
+1550005.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Alan Hawkes (1971) defined a point process whose intensity jumps by \alpha at every event and decays back at rate \beta,"><img alt="" src="../_images/sphx_glr_plot_01_hawkes_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/market_microstructure/order_flow/plot_01_hawkes.html"><span class="doc">Hawkes: self-exciting order flow</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hawkes: self-exciting order flow</div>
+</div></div></section>
 <section id="garman-s-order-flow-dealer">
-<h2><a class="toc-backref" href="#id2" role="doc-backlink">1976 – Garman’s Order-Flow Dealer</a><a class="headerlink" href="#garman-s-order-flow-dealer" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1976 – Garman’s Order-Flow Dealer</a><a class="headerlink" href="#garman-s-order-flow-dealer" title="Link to this heading">#</a></h2>
 <p>Mark Garman’s paper gave the field its name. Buyers and sellers arrive
 as Poisson streams whose rates depend on the ask and the bid, and a
 monopolist dealer clears them from its stock of shares and cash. The
@@ -552,7 +630,7 @@ Economics</em> 3 (1976) 257-275; M. O’Hara, <em>Market Microstructure Theory</
   <div class="sphx-glr-thumbnail-title">Garman's order-flow dealer</div>
 </div></div></section>
 <section id="ho-and-stoll-dealer-inventory-risk">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">1981 – Ho and Stoll: Dealer Inventory Risk</a><a class="headerlink" href="#ho-and-stoll-dealer-inventory-risk" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">1981 – Ho and Stoll: Dealer Inventory Risk</a><a class="headerlink" href="#ho-and-stoll-dealer-inventory-risk" title="Link to this heading">#</a></h2>
 <p>Thomas Ho and Hans Stoll made the dealer risk averse and the value of
 its inventory uncertain. A dealer who has bought too much now prefers
 selling to buying, so it lowers both quotes; one who is short raises
@@ -575,7 +653,7 @@ Markets,” <em>J. Finance</em> 33 (1978) 1133-1151.</p>
   <div class="sphx-glr-thumbnail-title">Ho and Stoll: the dealer's inventory problem</div>
 </div></div></section>
 <section id="roll-s-implicit-spread">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">1984 – Roll’s Implicit Spread</a><a class="headerlink" href="#roll-s-implicit-spread" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">1984 – Roll’s Implicit Spread</a><a class="headerlink" href="#roll-s-implicit-spread" title="Link to this heading">#</a></h2>
 <p>Richard Roll observed that if the value follows a random walk and each
 trade lands at the bid or the ask with equal probability, the bounce
 between them makes consecutive price changes negatively correlated,
@@ -598,7 +676,7 @@ Bid-Ask Spread in an Efficient Market,” <em>J. Finance</em> 39 (1984)
   <div class="sphx-glr-thumbnail-title">Roll's spread estimator</div>
 </div></div></section>
 <section id="kyle-s-insider">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">1985 – Kyle’s Insider</a><a class="headerlink" href="#kyle-s-insider" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">1985 – Kyle’s Insider</a><a class="headerlink" href="#kyle-s-insider" title="Link to this heading">#</a></h2>
 <p>Albert Kyle modelled a single insider who knows the asset’s value,
 noise traders whose random orders give it cover, and a competitive
 market maker who sees only the total order flow. In the linear
@@ -622,7 +700,7 @@ the insider’s profit.</p>
   <div class="sphx-glr-thumbnail-title">Kyle's insider and the price impact lambda</div>
 </div></div></section>
 <section id="glosten-and-milgrom-adverse-selection">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">1985 – Glosten and Milgrom: Adverse Selection</a><a class="headerlink" href="#glosten-and-milgrom-adverse-selection" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">1985 – Glosten and Milgrom: Adverse Selection</a><a class="headerlink" href="#glosten-and-milgrom-adverse-selection" title="Link to this heading">#</a></h2>
 <p>Lawrence Glosten and Paul Milgrom showed that a spread arises even when
 dealing is free and dealers are risk neutral. A buy order is more likely
 to come from someone who knows the value is high, so a competitive
@@ -644,7 +722,7 @@ Prices in a Specialist Market with Heterogeneously Informed Traders,”
   <div class="sphx-glr-thumbnail-title">Glosten and Milgrom: a spread from adverse selection alone</div>
 </div></div></section>
 <section id="hasbrouck-s-trade-impact-var">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">1991 – Hasbrouck’s Trade-Impact VAR</a><a class="headerlink" href="#hasbrouck-s-trade-impact-var" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">1991 – Hasbrouck’s Trade-Impact VAR</a><a class="headerlink" href="#hasbrouck-s-trade-impact-var" title="Link to this heading">#</a></h2>
 <p>Joel Hasbrouck measured how much information trades carry with a
 vector autoregression of quote revisions and signed trades. Order flow
 is persistent and quotes also respond to inventory, so the immediate
@@ -667,7 +745,7 @@ Trades,” <em>J. Finance</em> 46 (1991) 179-207.</p>
   <div class="sphx-glr-thumbnail-title">Hasbrouck's trade-impact VAR</div>
 </div></div></section>
 <section id="lee-and-ready-who-initiated-the-trade">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">1991 – Lee and Ready: Who Initiated the Trade?</a><a class="headerlink" href="#lee-and-ready-who-initiated-the-trade" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">1991 – Lee and Ready: Who Initiated the Trade?</a><a class="headerlink" href="#lee-and-ready-who-initiated-the-trade" title="Link to this heading">#</a></h2>
 <p>Spread, impact and informed-trading measures all need to know whether
 each trade was a buy or a sell, and trade records do not say. Charles
 Lee and Mark Ready combined the quote rule (above the midquote is a buy)
@@ -689,7 +767,7 @@ from Intraday Data,” <em>J. Finance</em> 46 (1991) 733-746.</p>
   <div class="sphx-glr-thumbnail-title">Lee and Ready's trade classification</div>
 </div></div></section>
 <section id="easley-kiefer-o-hara-and-paperman-pin">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">1996 – Easley, Kiefer, O’Hara and Paperman: PIN</a><a class="headerlink" href="#easley-kiefer-o-hara-and-paperman-pin" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1996 – Easley, Kiefer, O’Hara and Paperman: PIN</a><a class="headerlink" href="#easley-kiefer-o-hara-and-paperman-pin" title="Link to this heading">#</a></h2>
 <p>David Easley, Nicholas Kiefer, Maureen O’Hara and Joseph Paperman turned
 the Glosten-Milgrom model into something that could be estimated from
 daily counts of buys and sells. Each day news arrives with probability
@@ -713,7 +791,7 @@ stocks of different activity.</p>
   <div class="sphx-glr-thumbnail-title">Easley, Kiefer, O'Hara and Paperman: the probability of informed trading</div>
 </div></div></section>
 <section id="the-square-root-impact-law">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">1997 – The Square-Root Impact Law</a><a class="headerlink" href="#the-square-root-impact-law" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">1997 – The Square-Root Impact Law</a><a class="headerlink" href="#the-square-root-impact-law" title="Link to this heading">#</a></h2>
 <p>Executing a large order moves the price against the trader, and
 practitioners found that the impact of a whole metaorder grows like the
 square root of its size relative to daily volume, not linearly. Thomas
@@ -738,7 +816,7 @@ Liquidity in Financial Markets,” <em>Physical Review X</em> 1 (2011) 021006.</
   <div class="sphx-glr-thumbnail-title">The square-root impact law</div>
 </div></div></section>
 <section id="bertsimas-and-lo-optimal-control-of-execution-costs">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">1998 – Bertsimas and Lo: Optimal Control of Execution Costs</a><a class="headerlink" href="#bertsimas-and-lo-optimal-control-of-execution-costs" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">1998 – Bertsimas and Lo: Optimal Control of Execution Costs</a><a class="headerlink" href="#bertsimas-and-lo-optimal-control-of-execution-costs" title="Link to this heading">#</a></h2>
 <p>Dimitris Bertsimas and Andrew Lo posed best execution as stochastic
 dynamic programming. With a linear permanent price impact, a
 risk-neutral trader buying a block over several periods can do no
@@ -758,7 +836,7 @@ Costs,” <em>J. Financial Markets</em> 1 (1998) 1-50.</p>
   <div class="sphx-glr-thumbnail-title">Bertsimas and Lo: optimal control of execution costs</div>
 </div></div></section>
 <section id="almgren-and-chriss-efficient-execution">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">2000 – Almgren and Chriss: Efficient Execution</a><a class="headerlink" href="#almgren-and-chriss-efficient-execution" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2000 – Almgren and Chriss: Efficient Execution</a><a class="headerlink" href="#almgren-and-chriss-efficient-execution" title="Link to this heading">#</a></h2>
 <p>Robert Almgren and Neil Chriss separated permanent impact from the
 temporary impact of trading fast and added the trader’s aversion to the
 risk of holding the position. The optimal holdings decay as hyperbolic
@@ -780,7 +858,7 @@ Transactions,” <em>J. Risk</em> 3 (2000) 5-39.</p>
   <div class="sphx-glr-thumbnail-title">Almgren and Chriss: the efficient frontier of execution</div>
 </div></div></section>
 <section id="amihud-s-illiquidity-ratio">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">2002 – Amihud’s Illiquidity Ratio</a><a class="headerlink" href="#amihud-s-illiquidity-ratio" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2002 – Amihud’s Illiquidity Ratio</a><a class="headerlink" href="#amihud-s-illiquidity-ratio" title="Link to this heading">#</a></h2>
 <p>Yakov Amihud proposed measuring illiquidity as the average absolute
 daily return per dollar traded, a proxy for Kyle’s lambda that needs
 only daily returns and volume and so can be computed for every stock
@@ -799,7 +877,7 @@ and Time-Series Effects,” <em>J. Financial Markets</em> 5 (2002) 31-56.</p>
   <div class="sphx-glr-thumbnail-title">Amihud's illiquidity ratio</div>
 </div></div></section>
 <section id="avellaneda-and-stoikov-market-making-in-a-limit-order-book">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">2008 – Avellaneda and Stoikov: Market Making in a Limit Order Book</a><a class="headerlink" href="#avellaneda-and-stoikov-market-making-in-a-limit-order-book" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2008 – Avellaneda and Stoikov: Market Making in a Limit Order Book</a><a class="headerlink" href="#avellaneda-and-stoikov-market-making-in-a-limit-order-book" title="Link to this heading">#</a></h2>
 <p>Marco Avellaneda and Sasha Stoikov wrote down the electronic market
 maker’s problem: quote around a mid price that moves as Brownian
 motion, get filled at a rate that decays exponentially with distance
@@ -822,8 +900,33 @@ a Limit Order Book,” <em>Quantitative Finance</em> 8 (2008) 217-224.</p>
 <p><a class="reference internal" href="../api/gallery/market_microstructure/dealers/plot_03_avellaneda_stoikov.html"><span class="doc">Avellaneda and Stoikov: market making in a limit order book</span></a></p>
   <div class="sphx-glr-thumbnail-title">Avellaneda and Stoikov: market making in a limit order book</div>
 </div></div></section>
+<section id="cont-stoikov-and-talreja-a-markov-order-book">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2010 – Cont, Stoikov and Talreja: A Markov Order Book</a><a class="headerlink" href="#cont-stoikov-and-talreja-a-markov-order-book" title="Link to this heading">#</a></h2>
+<p>Rama Cont, Sasha Stoikov and Rishi Talreja modelled the whole limit
+order book as a continuous-time Markov chain. Limit orders arrive at
+each distance from the opposite best quote at a rate that decays as a
+power law, market orders at a constant rate, and resting orders are
+cancelled at a rate that depends on their distance. The model is simple
+enough to estimate from order counts and rich enough to answer
+practical questions: the book’s average shape, and the probability that
+the next price move is up, given the queues at the best bid and ask,
+which follows from a race between two birth-death processes.</p>
+<div class="math notranslate nohighlight">
+\[\lambda(i) = \frac{k}{i^{a}}, \qquad P(\text{mid moves up} \mid q^B = a, q^A = b) = P\left(\tau^A_b &lt; \tau^B_a\right)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.market_microstructure.systems.order_flow.simulate_cst()</span></code>
+simulates the book event by event, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">cst_mid_up_probability()</span></code>
+solves the backward equation of the race as a sparse linear system
+(the paper uses Laplace transforms). The example compares the
+simulated book’s shape and price moves with both.</p>
+<p><em>References:</em> R. Cont, S. Stoikov and R. Talreja, “A Stochastic Model
+for Order Book Dynamics,” <em>Operations Research</em> 58 (2010) 549-563.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Rama Cont, Sasha Stoikov and Rishi Talreja (2010) modelled a limit order book as a continuous-time Markov chain of unit orders. Limit orders arrive i ticks from the opposite best quote at rate \lambda(i) = k / i^{a}, market orders at rate \mu, and each resting order is cancelled at rate \theta(i). Everything about the book follows from these rates: its average shape, and the probability that the next mid-price move is up given the queues at the best bid and ask. The rates below are illustrative, of the shape the paper estimated (a power law with a \approx 0.5)."><img alt="" src="../_images/sphx_glr_plot_02_cont_stoikov_talreja_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/market_microstructure/order_flow/plot_02_cont_stoikov_talreja.html"><span class="doc">Cont, Stoikov and Talreja: a Markov limit order book</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Cont, Stoikov and Talreja: a Markov limit order book</div>
+</div></div></section>
 <section id="corwin-and-schultz-spreads-from-highs-and-lows">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">2012 – Corwin and Schultz: Spreads from Highs and Lows</a><a class="headerlink" href="#corwin-and-schultz-spreads-from-highs-and-lows" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2012 – Corwin and Schultz: Spreads from Highs and Lows</a><a class="headerlink" href="#corwin-and-schultz-spreads-from-highs-and-lows" title="Link to this heading">#</a></h2>
 <p>Shane Corwin and Paul Schultz noticed that daily highs are almost
 always buys at the ask and lows sells at the bid, so the high-low range
 contains both volatility and the spread. The volatility part of the
@@ -844,7 +947,7 @@ Bid-Ask Spreads from Daily High and Low Prices,” <em>J. Finance</em> 67 (2012)
   <div class="sphx-glr-thumbnail-title">Corwin and Schultz's high-low spread estimator</div>
 </div></div></section>
 <section id="easley-lopez-de-prado-and-o-hara-vpin">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">2012 – Easley, López de Prado and O’Hara: VPIN</a><a class="headerlink" href="#easley-lopez-de-prado-and-o-hara-vpin" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2012 – Easley, López de Prado and O’Hara: VPIN</a><a class="headerlink" href="#easley-lopez-de-prado-and-o-hara-vpin" title="Link to this heading">#</a></h2>
 <p>In high-frequency markets the PIN likelihood is impractical, and
 information arrives in volume rather than clock time. David Easley,
 Marcos López de Prado and Maureen O’Hara grouped trading into buckets of
@@ -866,8 +969,58 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
 <p><a class="reference internal" href="../api/gallery/market_microstructure/information/plot_05_vpin.html"><span class="doc">VPIN: flow toxicity in volume time</span></a></p>
   <div class="sphx-glr-thumbnail-title">VPIN: flow toxicity in volume time</div>
 </div></div></section>
+<section id="obizhaeva-and-wang-transient-impact">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2013 – Obizhaeva and Wang: Transient Impact</a><a class="headerlink" href="#obizhaeva-and-wang-transient-impact" title="Link to this heading">#</a></h2>
+<p>Anna Obizhaeva and Jiang Wang derived execution costs from the supply
+and demand in the book instead of assuming an impact function. A
+purchase eats into the sell side and displaces the ask; new orders then
+refill the book at a finite rate, its resilience, so most impact is
+transient. The optimal purchase is a block at the start, steady buying
+at the rate the book refills, and an equal block at the end. Its cost
+depends on the resilience, which models without a book cannot see, and
+the idea led to the propagator models of transient impact.</p>
+<div class="math notranslate nohighlight">
+\[x_0 = x_T = \frac{X}{\rho T + 2}, \qquad \dot x_t = \frac{\rho X}{\rho T + 2}, \qquad
+C = \frac{\kappa X^2}{\rho T + 2} + \frac{\lambda X^2}{2}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.market_microstructure.systems.execution.obizhaeva_wang()</span></code>
+gives the exact discrete-time schedule, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">transient_impact_cost()</span></code>
+costs any schedule. The example follows the ask’s displacement through
+the optimal and TWAP schedules and traces the cost against resilience.</p>
+<p><em>References:</em> A. A. Obizhaeva and J. Wang, “Optimal Trading Strategy
+and Supply/Demand Dynamics,” <em>J. Financial Markets</em> 16 (2013) 1-32; J.
+Gatheral, “No-Dynamic-Arbitrage and Market Impact,” <em>Quantitative
+Finance</em> 10 (2010) 749-759.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Anna Obizhaeva and Jiang Wang (2013) derived execution costs from the order book itself. A purchase of x shares walks up a book of density 1/\kappa and displaces the ask by \kappa x; new sell orders then refill the book, and the displacement decays at the resilience rate \rho. Impact is transient, so the trader should wait for the book to recover, but not too long. The optimal schedule buys a block at the start, trades steadily at the rate the book refills, and buys a second, equal block at the end:"><img alt="" src="../_images/sphx_glr_plot_04_obizhaeva_wang_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/market_microstructure/execution/plot_04_obizhaeva_wang.html"><span class="doc">Obizhaeva and Wang: transient impact and a refilling book</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Obizhaeva and Wang: transient impact and a refilling book</div>
+</div></div></section>
+<section id="cont-kukanov-and-stoikov-order-flow-imbalance">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2014 – Cont, Kukanov and Stoikov: Order-Flow Imbalance</a><a class="headerlink" href="#cont-kukanov-and-stoikov-order-flow-imbalance" title="Link to this heading">#</a></h2>
+<p>Rama Cont, Arseniy Kukanov and Sasha Stoikov asked which events in the
+book actually move prices. Trades had been the usual answer, but limit
+orders and cancellations at the best quotes change supply and demand
+just as much. Their order-flow imbalance adds what arrives at the best
+bid and subtracts what arrives at the best ask. Over ten-second
+intervals in 50 US stocks, price changes were linear in it, with
+<span class="math notranslate nohighlight">\(R^2\)</span> around 65% against far less for the imbalance of trades
+alone, and with a slope inversely proportional to the depth of the
+book.</p>
+<div class="math notranslate nohighlight">
+\[\Delta P_k = \beta\,\mathrm{OFI}_k + \varepsilon_k, \qquad \beta \approx \frac{c}{\text{depth}}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.market_microstructure.systems.order_flow.order_flow_imbalance()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">fit_ofi_impact()</span></code>,
+by <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.time_series.utils.ols()</span></code>. The example regresses
+the price changes of a simulated Cont-Stoikov-Talreja book on its OFI
+and its trade imbalance, and deepens the book.</p>
+<p><em>References:</em> R. Cont, A. Kukanov and S. Stoikov, “The Price Impact of
+Order Book Events,” <em>J. Financial Econometrics</em> 12 (2014) 47-88.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Rama Cont, Arseniy Kukanov and Sasha Stoikov (2014) asked which events in the book move the price. Their order-flow imbalance (OFI) adds the orders that arrive at the best bid and subtracts those that arrive at the best ask, counting limit orders, cancellations and market orders alike. Over short intervals the price change is linear in it, with a slope inversely proportional to the depth at the best quotes,"><img alt="" src="../_images/sphx_glr_plot_03_order_flow_imbalance_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/market_microstructure/order_flow/plot_03_order_flow_imbalance.html"><span class="doc">Cont, Kukanov and Stoikov: order-flow imbalance</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Cont, Kukanov and Stoikov: order-flow imbalance</div>
+</div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/market_microstructure.html"><span class="doc">financialkit.market_microstructure</span></a></p></li>
 <li><p><a class="reference internal" href="time_series_breakthroughs.html"><span class="doc">Breakthroughs in Financial Time Series</span></a></p></li>
@@ -911,7 +1064,7 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -924,6 +1077,7 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demsetz-the-cost-of-transacting">1968 – Demsetz: The Cost of Transacting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hawkes-self-exciting-order-flow">1971 – Hawkes: Self-Exciting Order Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#garman-s-order-flow-dealer">1976 – Garman’s Order-Flow Dealer</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ho-and-stoll-dealer-inventory-risk">1981 – Ho and Stoll: Dealer Inventory Risk</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#roll-s-implicit-spread">1984 – Roll’s Implicit Spread</a></li>
@@ -937,8 +1091,11 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#almgren-and-chriss-efficient-execution">2000 – Almgren and Chriss: Efficient Execution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amihud-s-illiquidity-ratio">2002 – Amihud’s Illiquidity Ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#avellaneda-and-stoikov-market-making-in-a-limit-order-book">2008 – Avellaneda and Stoikov: Market Making in a Limit Order Book</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cont-stoikov-and-talreja-a-markov-order-book">2010 – Cont, Stoikov and Talreja: A Markov Order Book</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#corwin-and-schultz-spreads-from-highs-and-lows">2012 – Corwin and Schultz: Spreads from Highs and Lows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#easley-lopez-de-prado-and-o-hara-vpin">2012 – Easley, López de Prado and O’Hara: VPIN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obizhaeva-and-wang-transient-impact">2013 – Obizhaeva and Wang: Transient Impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cont-kukanov-and-stoikov-order-flow-imbalance">2014 – Cont, Kukanov and Stoikov: Order-Flow Imbalance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
   </nav></div>
@@ -964,9 +1121,9 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -986,7 +1143,7 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -999,7 +1156,7 @@ and the Flash Crash,” <em>J. Financial Markets</em> 17 (2014) 1-46.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

@@ -186,7 +186,8 @@ Multi-factor
 ------------
 
 Two state variables without a two-dimensional linear solve: the
-alternating-direction implicit scheme.
+alternating-direction implicit schemes, from Peaceman-Rachford to the
+Craig-Sneyd family on correlated assets and the Heston PDE.
 
 
 .. raw:: html
@@ -214,6 +215,40 @@ alternating-direction implicit scheme.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Peaceman-Rachford ADI</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peaceman and Rachford&#x27;s scheme has no room for a mixed derivative, and two correlated assets bring one, \rho\sigma_1\sigma_2 V_{xy}. Taking it explicitly keeps each half step tridiagonal but costs the scheme its second order. Ian Craig and Alfred Sneyd (1988) kept the one-direction implicit sweeps of the Douglas scheme and followed them with a corrector that re-evaluates the mixed term at the new time level and sweeps again, which restores second order in time for any correlation. CraigSneydADI prices Margrabe&#x27;s exchange option, and the time-step study compares it with the Douglas scheme it corrects and with Peaceman-Rachford&#x27;s explicit mixed term.">
+
+.. only:: html
+
+  .. image:: /api/gallery/pde_methods/multi_factor/images/thumb/sphx_glr_plot_02_craig_sneyd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pde_methods/multi_factor/plot_02_craig_sneyd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Craig-Sneyd ADI with mixed derivatives</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Heston&#x27;s model adds a second state variable, the variance, and a strong correlation between it and the spot, so its pricing PDE has a large mixed derivative, coefficients that vanish at v = 0 and a boundary where Feller&#x27;s condition may fail. Karel in &#x27;t Hout and Sven Foulon (2010) put the ADI family on this problem: non-uniform grids clustered at the strike and at zero variance, an upwind difference where the variance drifts down, and four splittings, Douglas, Craig-Sneyd, modified Craig-Sneyd and Hundsdorfer-Verwer, compared on six parameter sets. HestonADI follows their recipe; Heston&#x27;s semi-closed formula checks it.">
+
+.. only:: html
+
+  .. image:: /api/gallery/pde_methods/multi_factor/images/thumb/sphx_glr_plot_03_heston_adi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pde_methods/multi_factor/plot_03_heston_adi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">In 't Hout-Foulon: the Heston PDE by ADI</div>
     </div>
 
 

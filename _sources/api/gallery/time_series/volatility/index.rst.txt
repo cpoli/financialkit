@@ -5,7 +5,7 @@
 Volatility
 ----------
 
-Range-based and realized volatility, and the ARCH family of conditional-variance models.
+Range-based and realized volatility, the ARCH family of conditional-variance models, Corsi's HAR and Engle's dynamic conditional correlations.
 
 
 .. raw:: html
@@ -138,6 +138,40 @@ Range-based and realized volatility, and the ARCH family of conditional-variance
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Realized variance is persistent far beyond what a short autoregression can capture: its autocorrelations decay slowly, almost hyperbolically, the signature of long memory. Fulvio Corsi (2009) obtained it with a regression on three averages of past realized variance, over the last day, week and month. The idea comes from the heterogeneous market hypothesis of Müller et al. (1997): intraday traders, swing traders and long-term investors each react to volatility at their own horizon. The HAR model has four coefficients, is fitted by least squares, and became the benchmark for volatility forecasting.">
+
+.. only:: html
+
+  .. image:: /api/gallery/time_series/volatility/images/thumb/sphx_glr_plot_08_corsi_har_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/time_series/volatility/plot_08_corsi_har`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Corsi's HAR model of realized volatility</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Diversification fails when it is needed most: correlations between assets rise in sell-offs. Multivariate GARCH models can capture this, but with a free covariance matrix their parameters grow with the fourth power of the number of assets. Robert Engle (2002) split the problem in two. Fit a univariate GARCH to each asset, standardize the returns, and let the correlation matrix of the standardized returns follow a scalar GARCH-like recursion with just two parameters, its intercept fixed at the sample correlation (correlation targeting).">
+
+.. only:: html
+
+  .. image:: /api/gallery/time_series/volatility/images/thumb/sphx_glr_plot_09_engle_dcc_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/time_series/volatility/plot_09_engle_dcc`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Engle's dynamic conditional correlation (DCC-GARCH)</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -155,4 +189,6 @@ Range-based and realized volatility, and the ARCH family of conditional-variance
    /api/gallery/time_series/volatility/plot_05_gjr_garch
    /api/gallery/time_series/volatility/plot_06_riskmetrics_ewma
    /api/gallery/time_series/volatility/plot_07_realized_volatility
+   /api/gallery/time_series/volatility/plot_08_corsi_har
+   /api/gallery/time_series/volatility/plot_09_engle_dcc
 

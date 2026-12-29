@@ -58,7 +58,7 @@ spot approaches the barrier, where the option is worth nothing.
 The call, its image and their difference
 ----------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-42
+.. GENERATED FROM PYTHON SOURCE LINES 31-45
 
 .. code-block:: Python
 
@@ -72,6 +72,9 @@ The call, its image and their difference
         S, {"vanilla call": call, "down-and-out call": knock_out, "image term": np.where(alive, call - knock_out, np.nan)}, ax=axes[0], markers=(H, K)
     )
     axes[0].set_title(f"barrier H = {H:g}")
+    # The knock-out never exceeds the call and is worthless at the barrier.
+    assert np.all(knock_out[alive] <= call[alive])
+    assert abs(merton_down_and_out_call(H, K, H, T, r, sigma)) < 1e-12
 
 
 
@@ -82,23 +85,17 @@ The call, its image and their difference
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    Text(0.5, 1.0, 'barrier H = 90')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-47
+.. GENERATED FROM PYTHON SOURCE LINES 46-50
 
 Lower barriers cost less
 ------------------------
 The ratio to the vanilla call rises to one as the barrier moves away.
 Bridge-corrected Monte Carlo confirms one point on each curve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-64
+.. GENERATED FROM PYTHON SOURCE LINES 50-68
 
 .. code-block:: Python
 
@@ -107,6 +104,7 @@ Bridge-corrected Monte Carlo confirms one point on each curve.
         ratio = np.where(S > H, merton_down_and_out_call(S, K, H, T, r, sigma) / call, 0.0)
         axes[1].plot(S, ratio, label=f"H = {H:g}")
         res = barrier_option_mc(110.0, K, H, T, r, sigma, n_steps=25, n_paths=20_000, rng=0)
+        assert abs(res.estimate - merton_down_and_out_call(110.0, K, H, T, r, sigma)) < 4 * res.std_error
         axes[1].errorbar(
             110.0,
             res.estimate / black_scholes_price(110.0, K, T, r, sigma),
@@ -129,7 +127,7 @@ Bridge-corrected Monte Carlo confirms one point on each curve.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.109 seconds)
+   **Total running time of the script:** (0 minutes 0.142 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_barriers_plot_01_merton_down_and_out.py:

@@ -54,7 +54,7 @@ Two defaultable bonds
 Each bond pays 2 if it survives and loses 100 on default. The 10,000
 equally likely states reproduce the joint default probabilities exactly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-42
+.. GENERATED FROM PYTHON SOURCE LINES 27-43
 
 .. code-block:: Python
 
@@ -72,6 +72,7 @@ equally likely states reproduce the joint default probabilities exactly.
             f"    subadditive {res.subadditivity}, monotone {res.monotonicity}, homogeneous {res.positive_homogeneity}, "
             f"translation invariant {res.translation_invariance}: coherent = {res.coherent}"
         )
+        assert res.coherent == res.subadditivity == isinstance(measure, ExpectedShortfall)
 
 
 
@@ -89,7 +90,7 @@ equally likely states reproduce the joint default probabilities exactly.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-49
+.. GENERATED FROM PYTHON SOURCE LINES 44-50
 
 Merging gets punished, at some levels only
 ------------------------------------------
@@ -98,7 +99,7 @@ The diversification benefit, :math:`\rho(A) + \rho(B) - \rho(A + B)`,
 is negative for VaR at confidence levels between 92.2% and 96%, and
 never for ES.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-65
+.. GENERATED FROM PYTHON SOURCE LINES 50-68
 
 .. code-block:: Python
 
@@ -108,6 +109,8 @@ never for ES.
         m: [(lambda r: r.rho_x + r.rho_y - r.rho_sum)(check_coherence(cls(a), A, B)) for a in levels]
         for m, cls in [("VaR", ValueAtRisk), ("ES", ExpectedShortfall)]
     }
+    punished = levels[np.array(benefit["VaR"]) < 0]
+    assert 0.92 < punished.min() and punished.max() < 0.96 and min(benefit["ES"]) >= -1e-9
     fig, ax = plt.subplots(figsize=(7, 3.8))
     for m, b in benefit.items():
         ax.plot(levels, b, label=m)
@@ -133,7 +136,7 @@ never for ES.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.167 seconds)
+   **Total running time of the script:** (0 minutes 0.328 seconds)
 
 
 .. _sphx_glr_download_api_gallery_risk_expected_shortfall_plot_01_coherence.py:

@@ -52,12 +52,14 @@ prices caps, floors and swaptions in
 Hull's futures put (Example 18.7)
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-28
+.. GENERATED FROM PYTHON SOURCE LINES 25-30
 
 .. code-block:: Python
 
 
-    print(f"four-month put on futures at 20, strike 20: {black76_price(20.0, 20.0, 4 / 12, 0.09, 0.25, 'put'):.4f} (Hull: 1.12)")
+    put = black76_price(20.0, 20.0, 4 / 12, 0.09, 0.25, "put")
+    print(f"four-month put on futures at 20, strike 20: {put:.4f} (Hull: 1.12)")
+    assert abs(put - 1.12) < 0.005
 
 
 
@@ -72,7 +74,7 @@ Hull's futures put (Example 18.7)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-34
+.. GENERATED FROM PYTHON SOURCE LINES 31-36
 
 Black-76 is Black-Scholes on the forward
 ----------------------------------------
@@ -80,7 +82,7 @@ Black-76 is Black-Scholes on the forward
 For a stock with dividend yield :math:`q` the forward is
 :math:`F = S e^{(r-q)T}`, and both formulas give the same price.
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-40
+.. GENERATED FROM PYTHON SOURCE LINES 36-44
 
 .. code-block:: Python
 
@@ -88,7 +90,9 @@ For a stock with dividend yield :math:`q` the forward is
     S, T, r, q, sigma = 100.0, 1.0, 0.05, 0.02, 0.25
     F = S * np.exp((r - q) * T)
     K = np.linspace(70, 140, 8)
-    print("max difference:", np.max(np.abs(black76_price(F, K, T, r, sigma) - black_scholes_price(S, K, T, r, sigma, q))))
+    difference = np.max(np.abs(black76_price(F, K, T, r, sigma) - black_scholes_price(S, K, T, r, sigma, q)))
+    print("max difference:", difference)
+    assert difference < 1e-12
 
 
 
@@ -103,12 +107,12 @@ For a stock with dividend yield :math:`q` the forward is
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 Calls and puts on futures across maturities
 -------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-56
+.. GENERATED FROM PYTHON SOURCE LINES 47-60
 
 .. code-block:: Python
 
@@ -140,7 +144,7 @@ Calls and puts on futures across maturities
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.045 seconds)
+   **Total running time of the script:** (0 minutes 0.064 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_closed_form_plot_05_black76.py:

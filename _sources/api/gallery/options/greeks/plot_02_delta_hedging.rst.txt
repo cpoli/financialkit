@@ -53,7 +53,7 @@ Hedging error against rebalancing frequency
 The stock drifts at 12% a year, far from the 5% risk-free rate, yet
 the hedged P&L is centred near zero.
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-46
+.. GENERATED FROM PYTHON SOURCE LINES 26-50
 
 .. code-block:: Python
 
@@ -66,10 +66,14 @@ the hedged P&L is centred near zero.
         res = delta_hedge(S0, K, T, r, sigma, n_rebalance=n, n_paths=4000, mu=0.12, rng=1)
         stds.append(res.pnl.std())
         print(f"n = {n:3d}: mean P&L {res.pnl.mean():+.3f}, std {res.pnl.std():.3f}  (premium {res.option_price:.3f})")
+        assert abs(res.pnl.mean()) < 3 * res.pnl.std() / np.sqrt(res.pnl.size)
         if n in (16, 256):
             plot_hedge_pnl(res, ax=axes[0])
     axes[0].set_title("terminal P&L of the hedged short call")
 
+    slope = np.polyfit(np.log(counts), np.log(stds), 1)[0]
+    print(f"std falls like n^{slope:.2f}")
+    assert abs(slope + 0.5) < 0.05
     axes[1].loglog(counts, stds, "o-", label="std of hedged P&L")
     axes[1].loglog(counts, stds[0] * np.sqrt(counts[0] / np.array(counts)), "k:", label=r"$\propto 1/\sqrt{n}$")
     axes[1].set_xlabel("rebalances n")
@@ -94,16 +98,17 @@ the hedged P&L is centred near zero.
     n =  16: mean P&L +0.011, std 1.171  (premium 6.889)
     n =  64: mean P&L +0.001, std 0.588  (premium 6.889)
     n = 256: mean P&L +0.008, std 0.304  (premium 6.889)
+    std falls like n^-0.49
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-49
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 One path: the hedge tracks the option
 -------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-60
+.. GENERATED FROM PYTHON SOURCE LINES 53-64
 
 .. code-block:: Python
 
@@ -133,7 +138,7 @@ One path: the hedge tracks the option
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.271 seconds)
+   **Total running time of the script:** (0 minutes 0.387 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_greeks_plot_02_delta_hedging.py:

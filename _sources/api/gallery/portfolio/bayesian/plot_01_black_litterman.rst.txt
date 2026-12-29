@@ -67,13 +67,15 @@ the UK, and leaves the other countries' weights alone.
 Reverse optimization
 --------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-44
+.. GENERATED FROM PYTHON SOURCE LINES 40-46
 
 .. code-block:: Python
 
 
     pi = implied_equilibrium_returns(cov, w_mkt, delta=2.5)
     print("equilibrium returns (%):", np.round(100 * pi, 1))
+    # He and Litterman's Table 2, to the printed 0.1%.
+    assert np.allclose(100 * pi, [3.9, 6.9, 8.4, 9.0, 4.3, 6.8, 7.6], atol=0.05)
 
 
 
@@ -88,12 +90,12 @@ Reverse optimization
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-47
+.. GENERATED FROM PYTHON SOURCE LINES 47-49
 
 One relative view
 -----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-66
+.. GENERATED FROM PYTHON SOURCE LINES 49-72
 
 .. code-block:: Python
 
@@ -115,6 +117,10 @@ One relative view
     fig.tight_layout()
     print("posterior returns (%):", np.round(100 * res.posterior_returns, 1))
     print("optimal weights (%):  ", np.round(100 * res.weights, 1))
+    # Only the countries in the view move away from w_mkt / (1 + tau).
+    untouched = [0, 1, 4, 6]
+    assert np.allclose(res.weights[untouched], w_mkt[untouched] / 1.05)
+    assert res.weights[3] > w_mkt[3] and np.all(res.weights[[2, 5]] < w_mkt[[2, 5]] / 1.05)
 
 
 
@@ -135,7 +141,7 @@ One relative view
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-73
+.. GENERATED FROM PYTHON SOURCE LINES 73-79
 
 Confidence in the view
 ----------------------
@@ -144,7 +150,7 @@ Scaling :math:`\Omega` moves the German weight continuously between
 the market weight (no confidence) and the weight that makes the view
 hold exactly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-85
+.. GENERATED FROM PYTHON SOURCE LINES 79-92
 
 .. code-block:: Python
 
@@ -152,6 +158,7 @@ hold exactly.
     scales = np.logspace(-3, 3, 40)
     base = (P @ (0.05 * cov) @ P.T)[0, 0]
     germany = [black_litterman(cov, w_mkt, P, [0.05], omega=[[s * base]]).weights[3] for s in scales]
+    assert np.all(np.diff(germany) < 0) and np.isclose(germany[-1], w_mkt[3] / 1.05, atol=1e-3)
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.semilogx(scales, 100 * np.array(germany))
     ax.axhline(100 * w_mkt[3] / 1.05, color="0.4", ls=":", label="market weight / (1 + tau)")
@@ -175,7 +182,7 @@ hold exactly.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.194 seconds)
+   **Total running time of the script:** (0 minutes 0.114 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_bayesian_plot_01_black_litterman.py:

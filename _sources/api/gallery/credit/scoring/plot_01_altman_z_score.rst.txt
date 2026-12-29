@@ -72,7 +72,7 @@ re-estimated from the same ratios gives weights in the same direction.
 Z-scores and Altman's zones
 ---------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-63
+.. GENERATED FROM PYTHON SOURCE LINES 45-64
 
 .. code-block:: Python
 
@@ -93,6 +93,7 @@ Z-scores and Altman's zones
     for name, z in (("survivors", z_good), ("failed", z_bad)):
         zones = altman_zone(z)
         print(f"{name:9s}: " + ", ".join(f"{k} {np.mean(zones == k):.0%}" for k in ("distress", "grey", "safe")))
+    assert np.mean(altman_zone(z_good) == "safe") > 0.95 and np.mean(altman_zone(z_bad) == "distress") > 0.8
 
 
 
@@ -113,7 +114,7 @@ Z-scores and Altman's zones
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-69
+.. GENERATED FROM PYTHON SOURCE LINES 65-70
 
 Re-estimating the discriminant
 ------------------------------
@@ -121,7 +122,7 @@ Re-estimating the discriminant
 Fisher's linear discriminant is defined only up to scale, so compare
 directions: normalise both weight vectors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-75
+.. GENERATED FROM PYTHON SOURCE LINES 70-77
 
 .. code-block:: Python
 
@@ -129,6 +130,7 @@ directions: normalise both weight vectors.
     w, cutoff = linear_discriminant(altman_ratios(*good), altman_ratios(*bad))
     print("Altman weights (normalised):", np.round(ALTMAN_COEFFICIENTS / np.linalg.norm(ALTMAN_COEFFICIENTS), 2))
     print("Fisher weights (normalised):", np.round(w / np.linalg.norm(w), 2))
+    assert w @ ALTMAN_COEFFICIENTS / (np.linalg.norm(w) * np.linalg.norm(ALTMAN_COEFFICIENTS)) > 0.95
 
     plt.show()
 
@@ -148,7 +150,7 @@ directions: normalise both weight vectors.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.055 seconds)
+   **Total running time of the script:** (0 minutes 0.052 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_scoring_plot_01_altman_z_score.py:

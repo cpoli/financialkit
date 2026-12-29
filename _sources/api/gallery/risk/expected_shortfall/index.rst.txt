@@ -6,7 +6,8 @@ Expected shortfall and coherence
 --------------------------------
 
 What makes a risk measure coherent, why VaR is not, and how expected
-shortfall is estimated and allocated to positions.
+shortfall is estimated, allocated to positions and scaled to liquidity
+horizons under the FRTB.
 
 
 .. raw:: html
@@ -71,6 +72,23 @@ shortfall is estimated and allocated to positions.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Basel Committee&#x27;s Fundamental Review of the Trading Book (2016) made two changes to internal-model capital. The 99% VaR became a 97.5% expected shortfall, the same figure for normal returns but much larger when the tail is fat. And the single ten-day horizon became five liquidity horizons, 10 to 120 days, one for each risk factor. Ten-day ES figures are computed with the shocks of ever fewer, ever less liquid factors, and cascaded:">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/expected_shortfall/images/thumb/sphx_glr_plot_04_frtb_expected_shortfall_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/expected_shortfall/plot_04_frtb_expected_shortfall`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FRTB: 97.5% expected shortfall with liquidity horizons</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -84,4 +102,5 @@ shortfall is estimated and allocated to positions.
    /api/gallery/risk/expected_shortfall/plot_01_coherence
    /api/gallery/risk/expected_shortfall/plot_02_euler_allocation
    /api/gallery/risk/expected_shortfall/plot_03_acerbi_tasche
+   /api/gallery/risk/expected_shortfall/plot_04_frtb_expected_shortfall
 

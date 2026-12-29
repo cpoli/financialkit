@@ -36,7 +36,7 @@ with risk than the classical corner solutions.
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from financialkit.portfolio import resampled_frontier
+    from financialkit.portfolio import efficient_portfolio, resampled_frontier
     from financialkit.portfolio.visualizers import plot_weights
 
     names = ["bonds", "credit", "US equity", "intl equity", "emerging"]
@@ -67,12 +67,14 @@ Classical and resampled compositions
 
 40 resamples of ten years of annual-scale data, 12 ranks each.
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-52
+.. GENERATED FROM PYTHON SOURCE LINES 40-54
 
 .. code-block:: Python
 
 
     res = resampled_frontier(mu, cov, n_obs=10, n_resamples=40, n_points=12, rng=0)
+    # Resampling spreads the weight: the largest holding is smaller on average.
+    assert res.weights.max(axis=1).mean() < res.frontier.weights.max(axis=1).mean()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
     plot_weights(res.frontier.weights, x=np.arange(12), ax=ax1)
     ax1.get_legend().remove()
@@ -95,7 +97,7 @@ Classical and resampled compositions
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-59
+.. GENERATED FROM PYTHON SOURCE LINES 55-61
 
 The resampled frontier lies inside the true one
 -----------------------------------------------
@@ -104,7 +106,7 @@ Under the true inputs the averaged portfolios are slightly
 inefficient, the price of robustness; each resample's own frontier,
 evaluated at the truth, is far worse.
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-71
+.. GENERATED FROM PYTHON SOURCE LINES 61-77
 
 .. code-block:: Python
 
@@ -115,6 +117,10 @@ evaluated at the truth, is far worse.
         ax.plot(np.sqrt(np.einsum("ij,jk,ik->i", W, cov, W)), W @ mu, color="0.8", lw=0.7)
     ax.plot(res.frontier.volatilities, res.frontier.returns, lw=2, label="true frontier")
     ax.plot(res.volatilities, res.returns, "o-", color="C3", label="resampled frontier")
+    # Each averaged portfolio is long-only, so it is at least as risky as the
+    # true minimum-variance portfolio with the same expected return.
+    best = np.array([efficient_portfolio(mu, cov, r, long_only=True).volatility for r in res.returns])
+    assert np.all(res.volatilities >= best - 1e-6)
     ax.set_xlabel("volatility")
     ax.set_ylabel("expected return")
     ax.legend()
@@ -135,7 +141,7 @@ evaluated at the truth, is far worse.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.201 seconds)
+   **Total running time of the script:** (0 minutes 0.209 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_bayesian_plot_02_michaud_resampling.py:

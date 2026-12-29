@@ -5,7 +5,7 @@
 Portfolio losses
 ----------------
 
-Correlated defaults, loss distributions, regulatory capital and tranches.
+Correlated defaults, loss distributions, regulatory capital, tranches and correlation skews.
 
 
 .. raw:: html
@@ -104,6 +104,40 @@ Correlated defaults, loss distributions, regulatory capital and tranches.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Real CDO pools mix names with different default probabilities, correlations and notionals, so the binomial formula of the homogeneous pool no longer applies. Andersen, Sidenius and Basu (2003) kept the one-factor copula and noticed that, given the factor, defaults are independent, so the loss distribution can be built exactly by adding one name at a time:">
+
+.. only:: html
+
+  .. image:: /api/gallery/credit/portfolio_loss/images/thumb/sphx_glr_plot_06_andersen_sidenius_basu_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/credit/portfolio_loss/plot_06_andersen_sidenius_basu`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Andersen, Sidenius and Basu: the loss recursion</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After 2003 dealers quoted index tranches by the flat copula correlation that reprices each one, its compound correlation. The equity and senior tranches have unique compound correlations, but a mezzanine tranche&#x27;s spread first rises and then falls with correlation, so a quote can have two compound correlations or none. McGinty, Beinstein, Ahluwalia and Watts (2004) at J.P. Morgan quoted base correlations instead: the correlation of each equity tranche [0, K], whose expected loss falls monotonically with correlation. A tranche [A, D] is the difference of the equity tranches [0, D] and [0, A], each at its own correlation, so the skew is bootstrapped from the bottom of the capital structure up.">
+
+.. only:: html
+
+  .. image:: /api/gallery/credit/portfolio_loss/images/thumb/sphx_glr_plot_07_base_correlation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/credit/portfolio_loss/plot_07_base_correlation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Base correlation</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -119,4 +153,6 @@ Correlated defaults, loss distributions, regulatory capital and tranches.
    /api/gallery/credit/portfolio_loss/plot_03_li_gaussian_copula
    /api/gallery/credit/portfolio_loss/plot_04_basel_irb
    /api/gallery/credit/portfolio_loss/plot_05_tranche_expected_loss
+   /api/gallery/credit/portfolio_loss/plot_06_andersen_sidenius_basu
+   /api/gallery/credit/portfolio_loss/plot_07_base_correlation
 

@@ -55,7 +55,7 @@ historical simulation's distribution-free tail: "the best of both worlds".
 Rolling forecasts through a turbulent spell
 -------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-42
+.. GENERATED FROM PYTHON SOURCE LINES 28-44
 
 .. code-block:: Python
 
@@ -63,6 +63,8 @@ Rolling forecasts through a turbulent spell
     days = np.arange(window, pnl.size)
     hs = [historical_var(pnl[t - window : t], 0.99).var for t in days]
     bw = [hybrid_var(pnl[t - window : t], 0.99, lam=0.98).var for t in days]
+    true = 2.326 * vol[days]
+    assert np.mean(np.abs(np.array(bw) - true)) < 0.8 * np.mean(np.abs(np.array(hs) - true))
     fig, ax = plt.subplots(figsize=(8, 3.8))
     ax.plot(np.arange(pnl.size), pnl, color="0.75", lw=0.6)
     ax.plot(days, -np.array(hs), label="historical (equal weights)")
@@ -85,7 +87,7 @@ Rolling forecasts through a turbulent spell
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-48
+.. GENERATED FROM PYTHON SOURCE LINES 45-50
 
 The weighted distribution on the first turbulent days
 -----------------------------------------------------
@@ -93,7 +95,7 @@ The weighted distribution on the first turbulent days
 Twenty days into the turbulent period the hybrid method already puts
 a third of its probability mass on them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-55
+.. GENERATED FROM PYTHON SOURCE LINES 50-58
 
 .. code-block:: Python
 
@@ -101,6 +103,7 @@ a third of its probability mass on them.
     t = 520
     res = hybrid_var(pnl[t - window : t], 0.99, 0.98)
     print(f"weight on last 20 days: {res.weights[-20:].sum():.2f}  (equal weighting: {20 / window:.2f})")
+    assert np.isclose(res.weights.sum(), 1.0) and np.isclose(res.weights[-20:].sum(), (1 - 0.98**20) / (1 - 0.98**window))
     plot_var(res)
 
     plt.show()
@@ -125,7 +128,7 @@ a third of its probability mass on them.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.099 seconds)
+   **Total running time of the script:** (0 minutes 0.116 seconds)
 
 
 .. _sphx_glr_download_api_gallery_risk_var_plot_05_hybrid_var.py:

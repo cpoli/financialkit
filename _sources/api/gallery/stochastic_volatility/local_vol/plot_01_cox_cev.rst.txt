@@ -38,7 +38,7 @@ at-the-money local volatility.
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from financialkit.integrators import euler_maruyama, njit
+    from financialkit.integrators import euler_maruyama
     from financialkit.options import implied_volatility
     from financialkit.stochastic_volatility import cev_local_vol, cev_price
     from financialkit.stochastic_volatility.visualizers import plot_smile
@@ -57,18 +57,16 @@ at-the-money local volatility.
 Closed form against simulation
 ------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-49
+.. GENERATED FROM PYTHON SOURCE LINES 30-48
 
 .. code-block:: Python
 
 
 
-    @njit
     def drift(x, t, p):
         return p[0] * x
 
 
-    @njit
     def diffusion(x, t, p):
         return p[1] * np.maximum(x, 0.0) ** p[2]
 
@@ -79,6 +77,7 @@ Closed form against simulation
     for K in (80.0, 100.0, 120.0):
         pay = np.exp(-r * T) * np.maximum(paths[:, -1] - K, 0.0)
         print(f"K = {K:5.0f}: Schroder {cev_price(S, K, T, r, sigma, beta):.4f}, Euler MC {pay.mean():.4f} +/- {2 * pay.std() / np.sqrt(pay.size):.4f}")
+        assert abs(cev_price(S, K, T, r, sigma, beta) - pay.mean()) < 3 * pay.std() / np.sqrt(pay.size)
 
 
 
@@ -95,12 +94,12 @@ Closed form against simulation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-52
+.. GENERATED FROM PYTHON SOURCE LINES 49-51
 
 The skew
 --------
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-67
+.. GENERATED FROM PYTHON SOURCE LINES 51-67
 
 .. code-block:: Python
 
@@ -113,6 +112,7 @@ The skew
         ax1.plot(grid, cev_local_vol(grid, sigma, beta), label=f"beta = {beta:g}")
         vols = implied_volatility(cev_price(S, K, T, r, sigma, beta), S, K, T, r)
         plot_smile(K, vols, ax=ax2, label=f"beta = {beta:g}")
+        assert np.all(np.diff(vols) < 0) if beta < 1 else vols[-1] > vols[0]
     ax1.set_xlabel("spot S")
     ax1.set_ylabel("local volatility")
     ax1.legend()
@@ -134,7 +134,7 @@ The skew
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.542 seconds)
+   **Total running time of the script:** (0 minutes 0.091 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_local_vol_plot_01_cox_cev.py:

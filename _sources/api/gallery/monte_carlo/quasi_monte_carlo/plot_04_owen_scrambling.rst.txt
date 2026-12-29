@@ -82,7 +82,7 @@ Scrambling keeps the net structure
 Error bars and convergence
 --------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-44
+.. GENERATED FROM PYTHON SOURCE LINES 31-47
 
 .. code-block:: Python
 
@@ -97,6 +97,9 @@ Error bars and convergence
     plot_error_convergence(ns, [m.std_error for m in mc], ax=axes[2], label="Monte Carlo (SE)", rates=(0.5,))
     res = rqmc[-1]
     print(f"N = {ns[-1]} x 16 scramblings: {res.estimate:.8f} +/- {res.std_error:.1e}, exact 1")
+    slope = np.polyfit(np.log(ns), np.log([r.std_error for r in rqmc]), 1)[0]
+    print(f"fitted RMSE rate: N^{slope:.2f}")
+    assert abs(res.estimate - 1) < 4 * res.std_error and slope < -1.3
     fig.tight_layout()
     plt.show()
 
@@ -108,6 +111,7 @@ Error bars and convergence
  .. code-block:: none
 
     N = 8192 x 16 scramblings: 0.99999989 +/- 1.5e-07, exact 1
+    fitted RMSE rate: N^-1.68
 
 
 
@@ -115,7 +119,7 @@ Error bars and convergence
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.106 seconds)
+   **Total running time of the script:** (0 minutes 0.174 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_quasi_monte_carlo_plot_04_owen_scrambling.py:

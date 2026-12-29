@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/asset_pricing_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/asset_pricing_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -481,8 +521,11 @@ moved to multifactor models built from the data itself. In parallel,
 economists rebuilt the theory from the investor’s consumption and the
 absence of arbitrage, arriving at one equation, <span class="math notranslate nohighlight">\(p = E[m x]\)</span>,
 whose discount factor <span class="math notranslate nohighlight">\(m\)</span> every model specifies differently, and
-at puzzles that no simple specification of <span class="math notranslate nohighlight">\(m\)</span> resolves. This
-chronology traces the ideas behind <a class="reference internal" href="../api/asset_pricing.html#module-financialkit.asset_pricing" title="financialkit.asset_pricing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.asset_pricing</span></code></a>.</p>
+at puzzles that no simple specification of <span class="math notranslate nohighlight">\(m\)</span> resolves. Hansen’s
+GMM made every such model testable, habits and long-run risks
+rebuilt the discount factor, and the factor zoo raised the bar for
+calling a new factor real. This chronology traces the ideas behind
+<a class="reference internal" href="../api/asset_pricing.html#module-financialkit.asset_pricing" title="financialkit.asset_pricing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.asset_pricing</span></code></a>.</p>
 <nav class="contents local" id="timeline">
 <p class="topic-title">Timeline</p>
 <ul class="simple">
@@ -498,12 +541,19 @@ chronology traces the ideas behind <a class="reference internal" href="../api/as
 <li><p><a class="reference internal" href="#harrison-and-kreps-the-stochastic-discount-factor" id="id10">1979 – Harrison and Kreps: the Stochastic Discount Factor</a></p></li>
 <li><p><a class="reference internal" href="#breeden-s-consumption-capm" id="id11">1979 – Breeden’s Consumption CAPM</a></p></li>
 <li><p><a class="reference internal" href="#shiller-s-excess-volatility" id="id12">1981 – Shiller’s Excess Volatility</a></p></li>
-<li><p><a class="reference internal" href="#mehra-and-prescott-s-equity-premium-puzzle" id="id13">1985 – Mehra and Prescott’s Equity Premium Puzzle</a></p></li>
-<li><p><a class="reference internal" href="#the-gibbons-ross-shanken-test" id="id14">1989 – The Gibbons-Ross-Shanken Test</a></p></li>
-<li><p><a class="reference internal" href="#the-hansen-jagannathan-bound" id="id15">1991 – The Hansen-Jagannathan Bound</a></p></li>
-<li><p><a class="reference internal" href="#the-fama-french-three-factors" id="id16">1993 – The Fama-French Three Factors</a></p></li>
-<li><p><a class="reference internal" href="#carhart-s-momentum-factor" id="id17">1997 – Carhart’s Momentum Factor</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id18">See Also</a></p></li>
+<li><p><a class="reference internal" href="#hansen-s-generalized-method-of-moments" id="id13">1982 – Hansen’s Generalized Method of Moments</a></p></li>
+<li><p><a class="reference internal" href="#hansen-singleton-the-euler-equation-estimated" id="id14">1982 – Hansen-Singleton: the Euler Equation Estimated</a></p></li>
+<li><p><a class="reference internal" href="#mehra-and-prescott-s-equity-premium-puzzle" id="id15">1985 – Mehra and Prescott’s Equity Premium Puzzle</a></p></li>
+<li><p><a class="reference internal" href="#campbell-shiller-log-linear-present-value" id="id16">1988 – Campbell-Shiller Log-Linear Present Value</a></p></li>
+<li><p><a class="reference internal" href="#the-gibbons-ross-shanken-test" id="id17">1989 – The Gibbons-Ross-Shanken Test</a></p></li>
+<li><p><a class="reference internal" href="#the-hansen-jagannathan-bound" id="id18">1991 – The Hansen-Jagannathan Bound</a></p></li>
+<li><p><a class="reference internal" href="#the-fama-french-three-factors" id="id19">1993 – The Fama-French Three Factors</a></p></li>
+<li><p><a class="reference internal" href="#carhart-s-momentum-factor" id="id20">1997 – Carhart’s Momentum Factor</a></p></li>
+<li><p><a class="reference internal" href="#campbell-cochrane-habit-formation" id="id21">1999 – Campbell-Cochrane Habit Formation</a></p></li>
+<li><p><a class="reference internal" href="#bansal-yaron-long-run-risk" id="id22">2004 – Bansal-Yaron Long-Run Risk</a></p></li>
+<li><p><a class="reference internal" href="#the-fama-french-five-factors" id="id23">2015 – The Fama-French Five Factors</a></p></li>
+<li><p><a class="reference internal" href="#harvey-liu-zhu-the-factor-zoo-and-multiple-testing" id="id24">2016 – Harvey-Liu-Zhu: the Factor Zoo and Multiple Testing</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id25">See Also</a></p></li>
 </ul>
 </nav>
 <section id="williams-s-dividend-discount-model">
@@ -783,8 +833,66 @@ Justified by Subsequent Changes in Dividends?” <em>Am. Econ. Rev.</em> 71
 <p><a class="reference internal" href="../api/gallery/asset_pricing/valuation/plot_04_shiller_excess_volatility.html"><span class="doc">Shiller’s excess volatility</span></a></p>
   <div class="sphx-glr-thumbnail-title">Shiller's excess volatility</div>
 </div></div></section>
+<section id="hansen-s-generalized-method-of-moments">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">1982 – Hansen’s Generalized Method of Moments</a><a class="headerlink" href="#hansen-s-generalized-method-of-moments" title="Link to this heading">#</a></h2>
+<p>Lars Peter Hansen showed how to estimate a model from nothing more than
+the moment conditions it implies. Choose the parameters to make the
+sample means of the pricing errors as small as possible in a quadratic
+metric, and the estimates are consistent and asymptotically normal under
+stationarity alone, with no distribution assumed for returns or
+consumption. With more moments than parameters, the minimised objective
+is a <span class="math notranslate nohighlight">\(\chi^2\)</span> test of the model. OLS, instrumental variables and
+maximum likelihood are special cases. GMM became the estimator of
+empirical asset pricing, and it was cited in Hansen’s 2013 Nobel prize.</p>
+<div class="math notranslate nohighlight">
+\[\hat\theta = \arg\min_\theta\, g_T(\theta)' W g_T(\theta), \qquad
+J = T\, g_T(\hat\theta)' \hat S^{-1} g_T(\hat\theta) \sim \chi^2_{q-p}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.gmm.gmm()</span></code>
+minimises the objective with <code class="docutils literal notranslate"><span class="pre">scipy.optimize.least_squares</span></code> using
+identity, two-step or iterated efficient weighting. It returns sandwich
+standard errors and Hansen’s J test in a
+<a class="reference internal" href="../api/asset_pricing.html#financialkit.asset_pricing.GMMResult" title="financialkit.asset_pricing.core.base.GMMResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GMMResult</span></code></a>, with the
+long-run covariance from
+<code class="xref py py-func docutils literal notranslate"><span class="pre">newey_west()</span></code>. The example
+estimates a linear discount factor from ten portfolios and checks the
+J test’s size and power.</p>
+<p><em>References:</em> L. P. Hansen, “Large Sample Properties of Generalized
+Method of Moments Estimators,” <em>Econometrica</em> 50 (1982) 1029-1054;
+W. K. Newey and K. D. West, <em>Econometrica</em> 55 (1987) 703-708.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen (1982) gave asset pricing its estimator. A model says that some pricing errors have mean zero, here those of a linear discount factor m = 1 - b f on ten excess returns, E[R^e_i (1 - b f)] = 0. GMM picks b to make the ten sample means as small as possible in the metric g_T&#x27; W g_T. There are ten moments and only one parameter, and the leftover nine are a free test of the model: J = T g_T&#x27; \hat S^{-1} g_T is \chi^2_9 when the model is right."><img alt="" src="../_images/sphx_glr_plot_03_hansen_gmm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/sdf/plot_03_hansen_gmm.html"><span class="doc">Hansen’s generalized method of moments</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hansen's generalized method of moments</div>
+</div></div></section>
+<section id="hansen-singleton-the-euler-equation-estimated">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">1982 – Hansen-Singleton: the Euler Equation Estimated</a><a class="headerlink" href="#hansen-singleton-the-euler-equation-estimated" title="Link to this heading">#</a></h2>
+<p>Lars Peter Hansen and Kenneth Singleton applied GMM to the
+consumption-based model without solving it. The Euler equation
+says that the pricing error <span class="math notranslate nohighlight">\(\beta G^{-\gamma} R - 1\)</span> cannot be
+forecast by anything the investor knows. Interacting it with lagged
+instruments gives enough moment conditions to estimate time preference
+and risk aversion from the first-order condition alone. On US
+consumption and returns, the estimates of risk aversion were small and
+imprecise, and the overidentifying restrictions were rejected once
+several assets were used. These were the first formal signs of the
+puzzles that Mehra and Prescott would make vivid.</p>
+<div class="math notranslate nohighlight">
+\[E_t\left[\beta \left(\frac{C_{t+1}}{C_t}\right)^{-\gamma} R_{i,t+1} - 1\right] = 0
+\;\Rightarrow\; E\left[\left(\beta G_{t+1}^{-\gamma} R_{i,t+1} - 1\right) z_t\right] = 0\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.consumption.hansen_singleton()</span></code>
+builds the moment conditions for any assets and instruments and
+estimates them with <code class="xref py py-func docutils literal notranslate"><span class="pre">gmm()</span></code>.
+The example recovers the parameters of a simulated Lucas tree and shows
+the ridge along which <span class="math notranslate nohighlight">\(\beta\)</span> and <span class="math notranslate nohighlight">\(\gamma\)</span> trade off. It
+then shows the extreme estimates that an unexplained 6% premium forces.</p>
+<p><em>References:</em> L. P. Hansen and K. J. Singleton, “Generalized
+Instrumental Variables Estimation of Nonlinear Rational Expectations
+Models,” <em>Econometrica</em> 50 (1982) 1269-1286.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen and Kenneth Singleton (1982) estimated the consumption-based model without solving it. Whatever drives consumption and returns, a power-utility investor&#x27;s first-order condition says that the pricing error \beta G_{t+1}^{-\gamma} R_{t+1} - 1 cannot be predicted by anything known at t. Each asset times each instrument is a moment condition, and GMM estimates the time preference \beta and the risk aversion \gamma directly."><img alt="" src="../_images/sphx_glr_plot_04_hansen_singleton_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/consumption/plot_04_hansen_singleton.html"><span class="doc">Hansen-Singleton: the Euler equation estimated</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hansen-Singleton: the Euler equation estimated</div>
+</div></div></section>
 <section id="mehra-and-prescott-s-equity-premium-puzzle">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">1985 – Mehra and Prescott’s Equity Premium Puzzle</a><a class="headerlink" href="#mehra-and-prescott-s-equity-premium-puzzle" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">1985 – Mehra and Prescott’s Equity Premium Puzzle</a><a class="headerlink" href="#mehra-and-prescott-s-equity-premium-puzzle" title="Link to this heading">#</a></h2>
 <p>Rajnish Mehra and Edward Prescott calibrated a two-state Markov version
 of Lucas’s economy to US consumption from 1889 to 1978 and asked how
 large an equity premium it could produce. With risk aversion up to ten
@@ -806,8 +914,39 @@ Puzzle,” <em>J. Monet. Econ.</em> 15 (1985) 145-161.</p>
 <p><a class="reference internal" href="../api/gallery/asset_pricing/consumption/plot_03_equity_premium_puzzle.html"><span class="doc">The equity premium puzzle</span></a></p>
   <div class="sphx-glr-thumbnail-title">The equity premium puzzle</div>
 </div></div></section>
+<section id="campbell-shiller-log-linear-present-value">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">1988 – Campbell-Shiller Log-Linear Present Value</a><a class="headerlink" href="#campbell-shiller-log-linear-present-value" title="Link to this heading">#</a></h2>
+<p>John Campbell and Robert Shiller linearised the log stock return
+around the average dividend-price ratio. Iterated forward, the
+approximation turns the present-value relation into an identity that
+holds in every model: the log dividend-price ratio equals the
+discounted sum of future returns minus future dividend growth. A
+dividend yield that moves must therefore forecast returns, dividend
+growth, or both. The identity became the standard tool for decomposing
+price movements into news about cash flows and news about discount
+rates. Cochrane (2008) used it to show that in US data almost all of
+the variation is in expected returns.</p>
+<div class="math notranslate nohighlight">
+\[r_{t+1} \approx k + dp_t - \rho\, dp_{t+1} + \Delta d_{t+1}, \qquad
+dp_t \approx \text{const} + \sum_{j \ge 1} \rho^{j-1}\left(r_{t+j} - \Delta d_{t+j}\right)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.valuation.log_linear_return()</span></code>,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">campbell_shiller_rho()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">campbell_shiller_decomposition()</span></code>,
+which returns the long-run return and dividend-growth coefficients in a
+<a class="reference internal" href="../api/asset_pricing.html#financialkit.asset_pricing.PresentValueDecomposition" title="financialkit.asset_pricing.core.base.PresentValueDecomposition"><code class="xref py py-class docutils literal notranslate"><span class="pre">PresentValueDecomposition</span></code></a>.
+The example measures the linearisation error on exact returns and
+splits the variance of the dividend-price ratio in two simulated
+economies.</p>
+<p><em>References:</em> J. Y. Campbell and R. J. Shiller, “The Dividend-Price
+Ratio and Expectations of Future Dividends and Discount Factors,”
+<em>Rev. Financ. Stud.</em> 1 (1988) 195-228; J. H. Cochrane, “The Dog That
+Did Not Bark,” <em>Rev. Financ. Stud.</em> 21 (2008) 1533-1575.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="John Campbell and Robert Shiller (1988) linearised the log return around the average dividend-price ratio,"><img alt="" src="../_images/sphx_glr_plot_05_campbell_shiller_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/valuation/plot_05_campbell_shiller.html"><span class="doc">Campbell-Shiller log-linear present value</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Campbell-Shiller log-linear present value</div>
+</div></div></section>
 <section id="the-gibbons-ross-shanken-test">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">1989 – The Gibbons-Ross-Shanken Test</a><a class="headerlink" href="#the-gibbons-ross-shanken-test" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">1989 – The Gibbons-Ross-Shanken Test</a><a class="headerlink" href="#the-gibbons-ross-shanken-test" title="Link to this heading">#</a></h2>
 <p>Testing the CAPM means asking whether the market portfolio is
 mean-variance efficient, or equivalently whether the time-series alphas
 of all test assets are jointly zero. Michael Gibbons, Stephen Ross and
@@ -828,7 +967,7 @@ Efficiency of a Given Portfolio,” <em>Econometrica</em> 57 (1989) 1121-1152.</
   <div class="sphx-glr-thumbnail-title">The Gibbons-Ross-Shanken test</div>
 </div></div></section>
 <section id="the-hansen-jagannathan-bound">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">1991 – The Hansen-Jagannathan Bound</a><a class="headerlink" href="#the-hansen-jagannathan-bound" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">1991 – The Hansen-Jagannathan Bound</a><a class="headerlink" href="#the-hansen-jagannathan-bound" title="Link to this heading">#</a></h2>
 <p>Lars Peter Hansen and Ravi Jagannathan asked what asset returns alone
 reveal about the discount factor. Any <span class="math notranslate nohighlight">\(m\)</span> that prices the returns
 must be volatile enough: <span class="math notranslate nohighlight">\(\sigma(m)/E(m)\)</span> is at least the highest
@@ -851,7 +990,7 @@ Security Market Data for Models of Dynamic Economies,” <em>J. Polit. Econ.</em
   <div class="sphx-glr-thumbnail-title">The Hansen-Jagannathan bound</div>
 </div></div></section>
 <section id="the-fama-french-three-factors">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">1993 – The Fama-French Three Factors</a><a class="headerlink" href="#the-fama-french-three-factors" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">1993 – The Fama-French Three Factors</a><a class="headerlink" href="#the-fama-french-three-factors" title="Link to this heading">#</a></h2>
 <p>By the early 1990s the CAPM had failed on two simple characteristics:
 small stocks and stocks with high book-to-market ratios earned more
 than their betas implied. Eugene Fama and Kenneth French built two
@@ -875,7 +1014,7 @@ Returns on Stocks and Bonds,” <em>J. Financ. Econ.</em> 33 (1993) 3-56.</p>
   <div class="sphx-glr-thumbnail-title">Fama-French three factors</div>
 </div></div></section>
 <section id="carhart-s-momentum-factor">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">1997 – Carhart’s Momentum Factor</a><a class="headerlink" href="#carhart-s-momentum-factor" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">1997 – Carhart’s Momentum Factor</a><a class="headerlink" href="#carhart-s-momentum-factor" title="Link to this heading">#</a></h2>
 <p>Narasimhan Jegadeesh and Sheridan Titman (1993) showed that stocks with
 the best returns over the past year keep outperforming for months, an
 anomaly the three factors could not absorb. Mark Carhart added a
@@ -897,8 +1036,115 @@ Performance,” <em>J. Finance</em> 52 (1997) 57-82; N. Jegadeesh and S. Titman,
 <p><a class="reference internal" href="../api/gallery/asset_pricing/factors/plot_04_carhart_momentum.html"><span class="doc">Carhart’s momentum factor</span></a></p>
   <div class="sphx-glr-thumbnail-title">Carhart's momentum factor</div>
 </div></div></section>
+<section id="campbell-cochrane-habit-formation">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">1999 – Campbell-Cochrane Habit Formation</a><a class="headerlink" href="#campbell-cochrane-habit-formation" title="Link to this heading">#</a></h2>
+<p>John Campbell and John Cochrane kept i.i.d. consumption growth and
+power utility, but applied the utility to consumption above a slowly
+moving external habit. As consumption falls toward the habit in a
+recession, the investor’s effective risk aversion <span class="math notranslate nohighlight">\(\gamma / S_t\)</span>
+soars, prices fall and expected returns rise. The habit’s sensitivity
+to consumption shocks was chosen to hold the riskless rate constant.
+With a curvature of only two, the model matched the equity premium, the
+volatility of stock returns and the predictability of returns by the
+dividend yield.</p>
+<div class="math notranslate nohighlight">
+\[s_{t+1} = (1-\phi)\bar s + \phi s_t + \lambda(s_t)(\Delta c_{t+1} - g), \qquad
+m_{t+1} = \beta \left(\frac{S_{t+1} C_{t+1}}{S_t C_t}\right)^{-\gamma}\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/asset_pricing.html#financialkit.asset_pricing.CampbellCochrane" title="financialkit.asset_pricing.systems.consumption.CampbellCochrane"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.consumption.CampbellCochrane</span></code></a>
+solves the price-consumption ratio on a grid in the surplus ratio as one
+linear system, using Gauss-Hermite quadrature, and simulates the economy
+monthly. The example shows procyclical prices and countercyclical
+Sharpe ratios, and compares the premium with Lucas’s tree at the same
+risk aversion.</p>
+<p><em>References:</em> J. Y. Campbell and J. H. Cochrane, “By Force of Habit: A
+Consumption-Based Explanation of Aggregate Stock Market Behavior,”
+<em>J. Polit. Econ.</em> 107 (1999) 205-251.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="John Campbell and John Cochrane (1999) kept Mehra and Prescott&#x27;s i.i.d. consumption growth and power utility, but applied the utility to consumption above a slowly moving habit X_t. The surplus ratio S_t = (C_t - X_t)/C_t sets the local curvature \gamma / S_t. In bad times consumption falls toward the habit and the investor becomes very risk averse, so prices fall and expected returns rise. The habit&#x27;s sensitivity \lambda(s) is chosen to keep the riskless rate constant, which avoids the volatile interest rates of earlier habit models."><img alt="" src="../_images/sphx_glr_plot_05_campbell_cochrane_habit_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/consumption/plot_05_campbell_cochrane_habit.html"><span class="doc">Campbell-Cochrane habit formation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Campbell-Cochrane habit formation</div>
+</div></div></section>
+<section id="bansal-yaron-long-run-risk">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">2004 – Bansal-Yaron Long-Run Risk</a><a class="headerlink" href="#bansal-yaron-long-run-risk" title="Link to this heading">#</a></h2>
+<p>Ravi Bansal and Amir Yaron added to consumption growth a small but very
+persistent predictable component, invisible in a century of data, and
+slowly varying volatility. With Epstein-Zin preferences and an
+elasticity of intertemporal substitution above one, the investor
+dreads news about long-run growth. Dividends are a levered claim on
+that news, so stocks earn a large premium while the riskless rate
+stays low and stable. Long-run risk became, with habits and rare
+disasters, one of the three main resolutions of the equity premium
+puzzle.</p>
+<div class="math notranslate nohighlight">
+\[g_{t+1} = \mu + x_t + \sigma_t\eta_{t+1}, \quad x_{t+1} = \rho x_t + \varphi_e\sigma_t e_{t+1}, \qquad
+E_t[r_{m,t+1} - r_{f,t}] = \beta_{m,e}\lambda_e\sigma_t^2 + \beta_{m,w}\lambda_w\sigma_w^2 - \tfrac12\mathrm{Var}_t(r_{m,t+1})\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/asset_pricing.html#financialkit.asset_pricing.BansalYaron" title="financialkit.asset_pricing.systems.consumption.BansalYaron"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.consumption.BansalYaron</span></code></a>
+solves the log-linear price-consumption and price-dividend ratios as
+fixed points in the Campbell-Shiller constants, and simulates the
+economy. The example splits the premium into its long-run and
+volatility parts and shows why it collapses when <span class="math notranslate nohighlight">\(\psi &lt; 1\)</span>.</p>
+<p><em>References:</em> R. Bansal and A. Yaron, “Risks for the Long Run: A
+Potential Resolution of Asset Pricing Puzzles,” <em>J. Finance</em> 59 (2004)
+1481-1509.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ravi Bansal and Amir Yaron (2004) gave consumption growth a small, very persistent predictable component x_t, too small to detect in a century of data, plus slowly moving volatility. With Epstein-Zin preferences, a risk aversion of 10 and an elasticity of intertemporal substitution \psi = 1.5, the investor fears news about long-run growth much more than a shock to today&#x27;s consumption. Dividends load three times on x_t, so stocks are very exposed to that news. The model produces a large equity premium, a low and stable riskless rate, and volatile prices."><img alt="" src="../_images/sphx_glr_plot_06_bansal_yaron_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/consumption/plot_06_bansal_yaron.html"><span class="doc">Bansal-Yaron long-run risk</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bansal-Yaron long-run risk</div>
+</div></div></section>
+<section id="the-fama-french-five-factors">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">2015 – The Fama-French Five Factors</a><a class="headerlink" href="#the-fama-french-five-factors" title="Link to this heading">#</a></h2>
+<p>Robert Novy-Marx (2013) and others had shown that profitable firms and
+firms that invest little earn more than the three factors predict.
+Eugene Fama and Kenneth French motivated both effects with the dividend
+discount model. At a given price-to-book ratio, higher expected
+profitability or lower investment means a higher expected return. They
+added RMW (robust minus weak profitability) and CMA (conservative minus
+aggressive investment), built like HML from 2 x 3 sorts on size. The
+five factors priced the profitability and investment anomalies, and
+HML turned out to be redundant: its average return was explained by
+its exposure to the other four, mainly CMA.</p>
+<div class="math notranslate nohighlight">
+\[r^e_{it} = \alpha_i + b_i\,MKT_t + s_i\,SMB_t + h_i\,HML_t + r_i\,RMW_t + c_i\,CMA_t + \varepsilon_{it}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.factors.fama_french_five()</span></code>
+builds the factors from
+<code class="xref py py-func docutils literal notranslate"><span class="pre">two_by_three_portfolios()</span></code>.
+The example prices profitability and investment deciles with three and
+five factors, using GRS tests, and shows that HML is spanned by the
+other four.</p>
+<p><em>References:</em> E. F. Fama and K. R. French, “A Five-Factor Asset Pricing
+Model,” <em>J. Financ. Econ.</em> 116 (2015) 1-22; R. Novy-Marx, <em>J. Financ.
+Econ.</em> 108 (2013) 1-28.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Rewriting the dividend discount model as M/B = \sum_t E[Y_t - dB_t]/(1 + r)^t / B shows that, holding price-to-book fixed, firms with higher profitability Y or lower investment dB must have higher expected returns. Eugene Fama and Kenneth French (2015) added two factors built from those characteristics to their three. RMW is robust minus weak operating profitability, and CMA is conservative minus aggressive investment. Each comes from a 2 x 3 sort on size and the characteristic. The five-factor model priced the profitability and investment anomalies, and HML became redundant: its average return was explained by its loadings on the other four."><img alt="" src="../_images/sphx_glr_plot_05_fama_french_five_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/factors/plot_05_fama_french_five.html"><span class="doc">Fama-French five factors</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fama-French five factors</div>
+</div></div></section>
+<section id="harvey-liu-zhu-the-factor-zoo-and-multiple-testing">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">2016 – Harvey-Liu-Zhu: the Factor Zoo and Multiple Testing</a><a class="headerlink" href="#harvey-liu-zhu-the-factor-zoo-and-multiple-testing" title="Link to this heading">#</a></h2>
+<p>Campbell Harvey, Yan Liu and Heng Zhu catalogued 316 factors published
+as explaining the cross-section of returns, nearly all with a
+t-statistic above two. When hundreds of hypotheses are tested, many
+will pass a 5% test by chance. Controlling the family-wise error rate
+(Bonferroni, Holm) or the false discovery rate (Benjamini, Hochberg and
+Yekutieli) raises the bar. They concluded that a newly proposed factor
+should clear a t-statistic of about 3.0, and that many published
+factors were likely false discoveries.</p>
+<div class="math notranslate nohighlight">
+\[p^{\text{Bonf}}_i = \min(M p_i, 1), \qquad
+p^{\text{BHY}}_{(i)} = \min_{k \ge i} \min\!\left(\frac{M c(M)}{k}\, p_{(k)}, 1\right), \quad c(M) = \sum_{j=1}^M \frac1j\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.asset_pricing.systems.factors.adjusted_p_values()</span></code>
+(Bonferroni, Holm, Benjamini-Hochberg and Benjamini-Yekutieli) and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">t_hurdle()</span></code>. The
+example sets a zoo of 316 factors, 30 of them real, against each
+correction, and traces the Bonferroni hurdle as the number of factors
+grows.</p>
+<p><em>References:</em> C. R. Harvey, Y. Liu and H. Zhu, “… and the
+Cross-Section of Expected Returns,” <em>Rev. Financ. Stud.</em> 29 (2016)
+5-68; Y. Benjamini and D. Yekutieli, <em>Ann. Statist.</em> 29 (2001)
+1165-1188.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="By 2012 more than 300 factors had been published as explaining the cross-section of expected returns, each with a t-statistic above 2. Campbell Harvey, Yan Liu and Heng Zhu (2016) pointed out that a 5% test applied 300 times will find about 15 factors by luck alone. Methods that control the family-wise error rate (Bonferroni, Holm) or the false discovery rate (Benjamini-Hochberg-Yekutieli, valid under any dependence) raise the hurdle. Their recommendation was that a new factor should clear a t-statistic of about 3.0."><img alt="" src="../_images/sphx_glr_plot_06_harvey_liu_zhu_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/asset_pricing/factors/plot_06_harvey_liu_zhu.html"><span class="doc">Harvey-Liu-Zhu: the factor zoo and multiple testing</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Harvey-Liu-Zhu: the factor zoo and multiple testing</div>
+</div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/asset_pricing.html"><span class="doc">financialkit.asset_pricing</span></a></p></li>
 <li><p><a class="reference internal" href="risk_breakthroughs.html"><span class="doc">Breakthroughs in Risk Measurement</span></a></p></li>
@@ -943,7 +1189,7 @@ Performance,” <em>J. Finance</em> 52 (1997) 57-82; N. Jegadeesh and S. Titman,
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -967,11 +1213,18 @@ Performance,” <em>J. Finance</em> 52 (1997) 57-82; N. Jegadeesh and S. Titman,
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#harrison-and-kreps-the-stochastic-discount-factor">1979 – Harrison and Kreps: the Stochastic Discount Factor</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breeden-s-consumption-capm">1979 – Breeden’s Consumption CAPM</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shiller-s-excess-volatility">1981 – Shiller’s Excess Volatility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hansen-s-generalized-method-of-moments">1982 – Hansen’s Generalized Method of Moments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hansen-singleton-the-euler-equation-estimated">1982 – Hansen-Singleton: the Euler Equation Estimated</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mehra-and-prescott-s-equity-premium-puzzle">1985 – Mehra and Prescott’s Equity Premium Puzzle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#campbell-shiller-log-linear-present-value">1988 – Campbell-Shiller Log-Linear Present Value</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gibbons-ross-shanken-test">1989 – The Gibbons-Ross-Shanken Test</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hansen-jagannathan-bound">1991 – The Hansen-Jagannathan Bound</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fama-french-three-factors">1993 – The Fama-French Three Factors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#carhart-s-momentum-factor">1997 – Carhart’s Momentum Factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#campbell-cochrane-habit-formation">1999 – Campbell-Cochrane Habit Formation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bansal-yaron-long-run-risk">2004 – Bansal-Yaron Long-Run Risk</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fama-french-five-factors">2015 – The Fama-French Five Factors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#harvey-liu-zhu-the-factor-zoo-and-multiple-testing">2016 – Harvey-Liu-Zhu: the Factor Zoo and Multiple Testing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
   </nav></div>
@@ -997,9 +1250,9 @@ Performance,” <em>J. Finance</em> 52 (1997) 57-82; N. Jegadeesh and S. Titman,
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1019,7 +1272,7 @@ Performance,” <em>J. Finance</em> 52 (1997) 57-82; N. Jegadeesh and S. Titman,
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1032,7 +1285,7 @@ Performance,” <em>J. Finance</em> 52 (1997) 57-82; N. Jegadeesh and S. Titman,
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

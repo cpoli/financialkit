@@ -67,7 +67,7 @@ curve, which the script verifies by repricing on shifted curves.
 Parallel shifts of the zero curve
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-44
+.. GENERATED FROM PYTHON SOURCE LINES 32-45
 
 .. code-block:: Python
 
@@ -82,6 +82,7 @@ Parallel shifts of the zero curve
     ax.legend()
     slope = (actual[21] - actual[19]) / (shifts[21] - shifts[19]) / P
     print(f"-dP/ds / P by finite difference: {-slope:.4f}")
+    assert abs(-slope - d_fw) < 1e-4 * d_fw  # even with 10 bp steps
     plt.show()
 
 
@@ -104,7 +105,7 @@ Parallel shifts of the zero curve
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.027 seconds)
+   **Total running time of the script:** (0 minutes 0.177 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_duration_plot_03_fisher_weil_duration.py:

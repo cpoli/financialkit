@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>financialkit.interest_rate_models.systems.mbs &#8212; financialkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/interest_rate_models/systems/mbs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/interest_rate_models/systems/mbs.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/financialkit_logo_transparent.png" class="logo__image only-light" alt="financialkit logo"/>
+    <img src="../../../../_static/financialkit_logo_transparent.png" class="logo__image only-dark pst-js-only" alt="financialkit logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">financialkit.interest_rate_models.systems.mbs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for financialkit.interest_rate_models.systems.mbs</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Mortgage pass-throughs valued under a short-rate model, with Richard and Roll's prepayment model.</span>
+
+<span class="sd">A homeowner can repay the mortgage at any time, and does so mostly when</span>
+<span class="sd">rates have fallen far enough to refinance. The investor in a pass-through</span>
+<span class="sd">is therefore short a prepayment option, and its cash flows depend on the</span>
+<span class="sd">path of rates. Richard and Roll (1989), at Goldman Sachs, split the</span>
+<span class="sd">monthly prepayment rate into four effects, multiplied together:</span>
+
+<span class="sd">* refinancing incentive: an S-shaped function of the gap between the</span>
+<span class="sd">  pool's mortgage rate (WAC) and the current refinancing rate;</span>
+<span class="sd">* seasoning: new loans prepay slowly, ramping up over 30 months;</span>
+<span class="sd">* seasonality: more moves, and so more prepayments, in late summer;</span>
+<span class="sd">* burnout: once the most rate-sensitive borrowers have refinanced, the</span>
+<span class="sd">  rest prepay less, measured by the pool factor.</span>
+
+<span class="sd">:func:`richard_roll_cpr` uses the arctangent parameterisation of these</span>
+<span class="sd">effects that textbooks and the Numerix model use. :func:`mbs_price`</span>
+<span class="sd">simulates the short rate with any one-factor</span>
+<span class="sd">:class:`~financialkit.interest_rate_models.core.base.ShortRateModel`, takes</span>
+<span class="sd">the refinancing rate to be the model's 10-year zero yield on each path,</span>
+<span class="sd">runs the pool's amortisation month by month, and discounts each path's</span>
+<span class="sd">cash flows with its own short rates (Schwartz and Torous 1989).</span>
+
+<span class="sd">References: S. F. Richard and R. Roll, "Prepayments on Fixed-Rate</span>
+<span class="sd">Mortgage-Backed Securities," Journal of Portfolio Management 15(3) (1989)</span>
+<span class="sd">73-82; E. S. Schwartz and W. N. Torous, "Prepayment and the Valuation of</span>
+<span class="sd">Mortgage-Backed Securities," Journal of Finance 44(2) (1989) 375-392;</span>
+<span class="sd">F. J. Fabozzi (ed.), *The Handbook of Mortgage-Backed Securities*, 7th ed.</span>
+<span class="sd">(Oxford, 2016), Ch. 23.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">in_interval</span><span class="p">,</span> <span class="n">nonnegative</span><span class="p">,</span> <span class="n">positive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.integrators</span><span class="w"> </span><span class="kn">import</span> <span class="n">RNGLike</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">MBSResult</span><span class="p">,</span> <span class="n">ShortRateModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models.utils.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">path_discount_factors</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"SEASONALITY"</span><span class="p">,</span> <span class="s2">"richard_roll_cpr"</span><span class="p">,</span> <span class="s2">"mbs_price"</span><span class="p">]</span>
+
+<span class="n">SEASONALITY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.94</span><span class="p">,</span> <span class="mf">0.76</span><span class="p">,</span> <span class="mf">0.74</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span> <span class="mf">1.10</span><span class="p">,</span> <span class="mf">1.18</span><span class="p">,</span> <span class="mf">1.22</span><span class="p">,</span> <span class="mf">1.23</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">])</span>
+<span class="sd">"""Monthly seasonality multipliers, January to December."""</span>
+
+
+<div class="viewcode-block" id="richard_roll_cpr">
+<a class="viewcode-back" href="../../../../api/interest_rate_models.html#financialkit.interest_rate_models.richard_roll_cpr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">richard_roll_cpr</span><span class="p">(</span><span class="n">wac</span><span class="p">,</span> <span class="n">refi_rate</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">pool_factor</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Richard and Roll's (1989) conditional prepayment rate (CPR, annualised).</span>
+
+<span class="sd">    .. math:: \text{CPR} = \underbrace{\left[0.28 + 0.14\arctan\big(-8.57 + 430(\text{WAC} - R)\big)\right]}_{\text{refinancing}}</span>
+<span class="sd">              \cdot \underbrace{\min(1, t/30)}_{\text{seasoning}}</span>
+<span class="sd">              \cdot \underbrace{s_m}_{\text{seasonality}}</span>
+<span class="sd">              \cdot \underbrace{(0.3 + 0.7 B_{t-1}/B_0)}_{\text{burnout}}</span>
+
+<span class="sd">    with :math:`R` the refinancing (10-year) rate, :math:`t` the loan age</span>
+<span class="sd">    in months, :math:`s_m` the :data:`SEASONALITY` multiplier of calendar</span>
+<span class="sd">    month :math:`m` and :math:`B_{t-1}/B_0` the pool factor. The incentive</span>
+<span class="sd">    curve rises steeply around :math:`\text{WAC} - R = 2\%`, a typical</span>
+<span class="sd">    spread of mortgage rates over the 10-year rate, from about 7% CPR</span>
+<span class="sd">    (turnover) to 50% when refinancing is very profitable.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    wac : array_like</span>
+<span class="sd">        Weighted-average coupon of the mortgages (decimal).</span>
+<span class="sd">    refi_rate : array_like</span>
+<span class="sd">        Refinancing rate (decimal).</span>
+<span class="sd">    age : array_like</span>
+<span class="sd">        Loan age in months.</span>
+<span class="sd">    month : array_like of int</span>
+<span class="sd">        Calendar month, 1 (January) to 12.</span>
+<span class="sd">    pool_factor : array_like</span>
+<span class="sd">        Remaining principal as a fraction of the original.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A seasoned, untouched pool in January whose WAC is 2% above the</span>
+<span class="sd">    10-year rate, the middle of the S-curve:</span>
+
+<span class="sd">    &gt;&gt;&gt; round(float(richard_roll_cpr(0.08, 0.06, 60, 1)), 4)</span>
+<span class="sd">    0.2671</span>
+<span class="sd">    """</span>
+    <span class="n">wac</span><span class="p">,</span> <span class="n">refi_rate</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">pool_factor</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">wac</span><span class="p">,</span> <span class="n">refi_rate</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">pool_factor</span><span class="p">))</span>
+    <span class="n">nonnegative</span><span class="p">(</span><span class="n">age</span><span class="o">=</span><span class="n">age</span><span class="p">,</span> <span class="n">pool_factor</span><span class="o">=</span><span class="n">pool_factor</span><span class="p">)</span>
+    <span class="n">incentive</span> <span class="o">=</span> <span class="mf">0.28</span> <span class="o">+</span> <span class="mf">0.14</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="o">-</span><span class="mf">8.57</span> <span class="o">+</span> <span class="mf">430.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">wac</span> <span class="o">-</span> <span class="n">refi_rate</span><span class="p">))</span>
+    <span class="n">seasoning</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">age</span> <span class="o">/</span> <span class="mf">30.0</span><span class="p">)</span>
+    <span class="n">seasonality</span> <span class="o">=</span> <span class="n">SEASONALITY</span><span class="p">[(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span><span class="p">]</span>
+    <span class="n">burnout</span> <span class="o">=</span> <span class="mf">0.3</span> <span class="o">+</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">pool_factor</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">incentive</span> <span class="o">*</span> <span class="n">seasoning</span> <span class="o">*</span> <span class="n">seasonality</span> <span class="o">*</span> <span class="n">burnout</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="mbs_price">
+<a class="viewcode-back" href="../../../../api/interest_rate_models.html#financialkit.interest_rate_models.mbs_price">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mbs_price</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">ShortRateModel</span><span class="p">,</span>
+    <span class="n">wac</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">coupon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">term_months</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">360</span><span class="p">,</span>
+    <span class="n">n_paths</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
+    <span class="n">face</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
+    <span class="n">age</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">start_month</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">refi_tenor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">spread</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">prepayment</span><span class="p">:</span> <span class="n">Callable</span> <span class="o">=</span> <span class="n">richard_roll_cpr</span><span class="p">,</span>
+    <span class="n">rng</span><span class="p">:</span> <span class="n">RNGLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MBSResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Value a mortgage pass-through by Monte Carlo over short-rate paths.</span>
+
+<span class="sd">    Each month :math:`k` the pool of balance :math:`B` pays the level</span>
+<span class="sd">    mortgage payment on its remaining term at rate :math:`c = \text{WAC}/12`,</span>
+
+<span class="sd">    .. math:: \text{scheduled principal} = B\,\frac{c}{1 - (1 + c)^{-(N - k + 1)}} - cB,</span>
+
+<span class="sd">    and borrowers prepay a fraction</span>
+<span class="sd">    :math:`\text{SMM} = 1 - (1 - \text{CPR})^{1/12}` of what remains. The</span>
+<span class="sd">    investor receives interest at the pass-through `coupon` (the rest is</span>
+<span class="sd">    the servicing fee) plus all principal. The CPR is set at the start of</span>
+<span class="sd">    the month from the model's ``refi_tenor``-year zero yield on that path,</span>
+<span class="sd">    and each cash flow is discounted by</span>
+<span class="sd">    :math:`e^{-\int_0^t (r_s + s)\,ds}` along its own path.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model : ShortRateModel</span>
+<span class="sd">        A one-factor model; its state is the short rate.</span>
+<span class="sd">    wac : float</span>
+<span class="sd">        Mortgage rate paid by the borrowers.</span>
+<span class="sd">    coupon : float</span>
+<span class="sd">        Pass-through rate paid to the investor.</span>
+<span class="sd">    term_months : int</span>
+<span class="sd">        Remaining term in months.</span>
+<span class="sd">    n_paths : int</span>
+<span class="sd">    face : float</span>
+<span class="sd">        Current principal.</span>
+<span class="sd">    age : int</span>
+<span class="sd">        Loan age in months today, for seasoning.</span>
+<span class="sd">    start_month : int</span>
+<span class="sd">        Calendar month of the first payment, 1 to 12.</span>
+<span class="sd">    refi_tenor : float</span>
+<span class="sd">        Maturity of the zero yield used as the refinancing rate.</span>
+<span class="sd">    spread : float</span>
+<span class="sd">        Spread over the model's short rate in the discounting (an OAS).</span>
+<span class="sd">    prepayment : callable</span>
+<span class="sd">        ``prepayment(wac, refi_rate, age, month, pool_factor)`` giving the</span>
+<span class="sd">        CPR, :func:`richard_roll_cpr` by default; a constant gives a</span>
+<span class="sd">        deterministic schedule.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    MBSResult</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    With no prepayment the cash flows are a level annuity and the price is</span>
+<span class="sd">    their present value on the model's curve:</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.interest_rate_models.systems.curve_fitted import HullWhiteModel</span>
+<span class="sd">    &gt;&gt;&gt; res = mbs_price(HullWhiteModel(0.05, 0.1, 0.01), 0.06, 0.06, prepayment=lambda *a: 0.0, rng=0)</span>
+<span class="sd">    &gt;&gt;&gt; annuity = 100 * 0.005 / (1 - 1.005**-360) * np.exp(-0.05 * np.arange(1, 361) / 12).sum()</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(res.price - annuity) &lt; 4 * res.std_error)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">n_factors</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"mbs_price needs a one-factor model"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">term_months</span><span class="p">)</span> <span class="o">!=</span> <span class="n">term_months</span> <span class="ow">or</span> <span class="n">term_months</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"term_months must be a positive integer"</span><span class="p">)</span>
+    <span class="n">positive</span><span class="p">(</span><span class="n">face</span><span class="o">=</span><span class="n">face</span><span class="p">,</span> <span class="n">refi_tenor</span><span class="o">=</span><span class="n">refi_tenor</span><span class="p">)</span>
+    <span class="n">in_interval</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span> <span class="n">start_month</span><span class="o">=</span><span class="n">start_month</span><span class="p">)</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">term_months</span><span class="p">)</span>
+    <span class="n">times</span><span class="p">,</span> <span class="n">rates</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">N</span> <span class="o">/</span> <span class="mf">12.0</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">n_paths</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+    <span class="n">discount</span> <span class="o">=</span> <span class="n">path_discount_factors</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">rates</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">spread</span> <span class="o">*</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">wac</span> <span class="o">/</span> <span class="mf">12.0</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">face</span><span class="p">))</span>
+    <span class="n">flows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">rates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">N</span><span class="p">))</span>
+    <span class="n">cprs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">rates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">N</span><span class="p">))</span>
+    <span class="n">balances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">balances</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">face</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">refi</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">yields</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">refi_tenor</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">rates</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+        <span class="n">cpr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">prepayment</span><span class="p">(</span><span class="n">wac</span><span class="p">,</span> <span class="n">refi</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="n">k</span><span class="p">,</span> <span class="n">start_month</span> <span class="o">+</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">balance</span> <span class="o">/</span> <span class="n">face</span><span class="p">),</span> <span class="n">balance</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">smm</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">cpr</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">12.0</span><span class="p">)</span>
+        <span class="n">remaining</span> <span class="o">=</span> <span class="n">N</span> <span class="o">-</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">scheduled</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">remaining</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">balance</span> <span class="o">/</span> <span class="n">remaining</span>
+        <span class="n">prepaid</span> <span class="o">=</span> <span class="p">(</span><span class="n">balance</span> <span class="o">-</span> <span class="n">scheduled</span><span class="p">)</span> <span class="o">*</span> <span class="n">smm</span>
+        <span class="n">flows</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">coupon</span> <span class="o">/</span> <span class="mf">12.0</span> <span class="o">*</span> <span class="n">balance</span> <span class="o">+</span> <span class="n">scheduled</span> <span class="o">+</span> <span class="n">prepaid</span>
+        <span class="n">cprs</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">cpr</span>
+        <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">scheduled</span> <span class="o">-</span> <span class="n">prepaid</span>
+        <span class="n">balances</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">balance</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">flows</span> <span class="o">*</span> <span class="n">discount</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">MBSResult</span><span class="p">(</span>
+        <span class="n">price</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+        <span class="n">std_error</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">)),</span>
+        <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+        <span class="n">expected_cash_flows</span><span class="o">=</span><span class="n">flows</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+        <span class="n">expected_cpr</span><span class="o">=</span><span class="n">cprs</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+        <span class="n">expected_balance</span><span class="o">=</span><span class="n">balances</span><span class="p">,</span>
+        <span class="n">n_paths</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, financialkit contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

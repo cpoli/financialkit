@@ -65,7 +65,7 @@ the sample covariance.
 Fitted betas from three years of monthly data
 ---------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-49
+.. GENERATED FROM PYTHON SOURCE LINES 38-50
 
 .. code-block:: Python
 
@@ -79,6 +79,7 @@ Fitted betas from three years of monthly data
     ax.set_ylabel("estimated beta")
     fig.tight_layout()
     print(f"parameters: sample {sample_covariance(X).n_params}, single index {si.n_params}")
+    assert (sample_covariance(X).n_params, si.n_params) == (d * (d + 1) // 2, 3 * d + 1)
 
 
 
@@ -98,12 +99,12 @@ Fitted betas from three years of monthly data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-52
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 Estimation error against the length of history
 ----------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-71
+.. GENERATED FROM PYTHON SOURCE LINES 53-73
 
 .. code-block:: Python
 
@@ -118,6 +119,7 @@ Estimation error against the length of history
             esi.append(np.linalg.norm(single_index_covariance(X, m).cov - true))
         err_s.append(np.mean(es))
         err_si.append(np.mean(esi))
+    assert np.all(np.array(err_si) < np.array(err_s))
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.loglog(months, err_s, "o-", label="sample covariance")
     ax.loglog(months, err_si, "s-", label="single-index model")
@@ -141,7 +143,7 @@ Estimation error against the length of history
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.108 seconds)
+   **Total running time of the script:** (0 minutes 0.083 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_covariance_plot_01_single_index.py:

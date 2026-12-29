@@ -27,7 +27,7 @@ it to estimate forward rates at the Swedish Riksbank, and central banks
 still publish curves fitted with it. On such a curve, Nelson-Siegel
 misses the second bend and Svensson does not.
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-27
+.. GENERATED FROM PYTHON SOURCE LINES 13-29
 
 .. code-block:: Python
 
@@ -44,6 +44,8 @@ misses the second bend and Svensson does not.
     ns = fit_nelson_siegel(tenors, observed)
     sv = fit_svensson(tenors, observed)
     print(f"Nelson-Siegel RMSE {1e4 * ns.rmse:.2f} bp, Svensson RMSE {1e4 * sv.rmse:.2f} bp")
+    assert sv.rmse < 0.0004  # within twice the 2 bp noise
+    assert sv.rmse < ns.rmse / 2
 
 
 
@@ -58,12 +60,12 @@ misses the second bend and Svensson does not.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-30
+.. GENERATED FROM PYTHON SOURCE LINES 30-32
 
 Zero and forward curves
 -----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-45
+.. GENERATED FROM PYTHON SOURCE LINES 32-47
 
 .. code-block:: Python
 
@@ -97,7 +99,7 @@ Zero and forward curves
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.060 seconds)
+   **Total running time of the script:** (0 minutes 0.081 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_curves_plot_06_svensson.py:

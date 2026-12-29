@@ -65,7 +65,7 @@ Monte Carlo with exactly :math:`m` monitoring dates checks the correction.
 Discrete monitoring, the continuous formula and the shifted barrier
 -------------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-43
+.. GENERATED FROM PYTHON SOURCE LINES 32-47
 
 .. code-block:: Python
 
@@ -79,6 +79,10 @@ Discrete monitoring, the continuous formula and the shifted barrier
     ax.legend()
     for m, res, c in zip(monitors, mc, corrected, strict=True):
         print(f"m = {m:4d}: MC {res.estimate:.4f} +/- {res.std_error:.4f}, BGK {c:.4f}, continuous {continuous:.4f}")
+        # The shifted barrier matches discrete monitoring within four standard
+        # errors, and discrete monitoring is worth more than continuous.
+        assert abs(res.estimate - c) < 4 * res.std_error
+        assert c > continuous
     plt.show()
 
 
@@ -105,7 +109,7 @@ Discrete monitoring, the continuous formula and the shifted barrier
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.215 seconds)
+   **Total running time of the script:** (0 minutes 0.272 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_barriers_plot_04_discrete_barrier_correction.py:

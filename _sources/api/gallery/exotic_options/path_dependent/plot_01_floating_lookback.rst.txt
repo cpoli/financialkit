@@ -30,7 +30,7 @@ the closed form; Monte Carlo can match it exactly only by sampling each
 step's minimum from the Brownian bridge, because checking the price at
 discrete dates misses the true low.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-25
+.. GENERATED FROM PYTHON SOURCE LINES 16-27
 
 .. code-block:: Python
 
@@ -41,7 +41,9 @@ discrete dates misses the true low.
     from financialkit.options import black_scholes_price
 
     S, T, r, sigma = 100.0, 1.0, 0.05, 0.25
-    print(f"Haug (2007), 4.15.1: {floating_lookback_price(120.0, 0.5, 0.10, 0.30, q=0.06, S_extreme=100.0):.4f}")
+    haug = floating_lookback_price(120.0, 0.5, 0.10, 0.30, q=0.06, S_extreme=100.0)
+    print(f"Haug (2007), 4.15.1: {haug:.4f}")
+    assert abs(haug - 25.3533) < 1e-4
 
 
 
@@ -56,12 +58,12 @@ discrete dates misses the true low.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-28
+.. GENERATED FROM PYTHON SOURCE LINES 28-30
 
 Lookback against at-the-money vanilla options
 ---------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-38
+.. GENERATED FROM PYTHON SOURCE LINES 30-40
 
 .. code-block:: Python
 
@@ -89,16 +91,16 @@ Lookback against at-the-money vanilla options
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116c67cb0>
+    <matplotlib.legend.Legend object at 0x130a9d2e0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-41
+.. GENERATED FROM PYTHON SOURCE LINES 41-43
 
 Discrete monitoring misses the minimum; the bridge does not
 -----------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-54
+.. GENERATED FROM PYTHON SOURCE LINES 43-60
 
 .. code-block:: Python
 
@@ -108,6 +110,10 @@ Discrete monitoring misses the minimum; the bridge does not
     for continuous, label in ((False, "minimum over the grid"), (True, "bridge-sampled minimum")):
         res = [lookback_option_mc(S, T, r, sigma, n_steps=int(m), n_paths=20_000, continuous=continuous, rng=int(m)) for m in steps]
         axes[1].errorbar(steps, [x.estimate for x in res], yerr=[2 * x.std_error for x in res], fmt="o-", capsize=3, label=label)
+        z = np.array([(x.estimate - exact) / x.std_error for x in res])
+        # The bridge is unbiased at every step count; the grid minimum is too
+        # high, so the grid underprices by more than four standard errors.
+        assert np.all(np.abs(z) < 4) if continuous else np.all(z < -4)
     axes[1].axhline(exact, color="k", lw=1, label="closed form")
     axes[1].set_xscale("log", base=2)
     axes[1].set_xlabel("time steps")
@@ -125,7 +131,7 @@ Discrete monitoring misses the minimum; the bridge does not
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.159 seconds)
+   **Total running time of the script:** (0 minutes 0.172 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_path_dependent_plot_01_floating_lookback.py:

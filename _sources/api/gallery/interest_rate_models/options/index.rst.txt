@@ -7,7 +7,8 @@ Rate options
 
 Options on bonds, caps, floors and swaptions: Jamshidian's closed form
 and decomposition in Gaussian short-rate models, and Black's formula in
-the LIBOR and swap market models.
+the LIBOR and swap market models, and caplets on backward-looking rates
+in Lyashenko and Mercurio's forward market model.
 
 
 .. raw:: html
@@ -89,6 +90,23 @@ the LIBOR and swap market models.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LIBOR was fixed at the start of its accrual period. Its replacements are overnight rates compounded in arrears, known only at the end of the period. Lyashenko and Mercurio (2019) extended the forward rate R_j(t) = [P(t, T_{j-1})/P(t, T_j) - 1]/\tau past T_{j-1}: it keeps moving as the overnight fixings arrive and ends at the compounded rate itself, a martingale under the T_j-forward measure throughout. Its volatility decays to zero over the accrual period, \sigma g_j(t), and with a linear decay a caplet on the compounded rate is Black&#x27;s formula with total variance">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/options/images/thumb/sphx_glr_plot_05_lyashenko_mercurio_fmm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/options/plot_05_lyashenko_mercurio_fmm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lyashenko-Mercurio forward market model for backward-looking rates</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -103,4 +121,5 @@ the LIBOR and swap market models.
    /api/gallery/interest_rate_models/options/plot_02_jamshidian_swaption
    /api/gallery/interest_rate_models/options/plot_03_bgm_caps_floors
    /api/gallery/interest_rate_models/options/plot_04_black_swaption
+   /api/gallery/interest_rate_models/options/plot_05_lyashenko_mercurio_fmm
 

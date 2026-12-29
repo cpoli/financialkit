@@ -53,7 +53,7 @@ is badly wrong is often not rejected.
 Non-rejection regions
 ---------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-31
+.. GENERATED FROM PYTHON SOURCE LINES 26-32
 
 .. code-block:: Python
 
@@ -61,6 +61,7 @@ Non-rejection regions
     for n in (250, 500, 1000):
         accepted = [x for x in range(60) if not kupiec_test(np.arange(n) < x, 0.99).reject()]
         print(f"n = {n:4d}: a 99% VaR passes with {accepted[0]} to {accepted[-1]} exceptions (expected {n // 100})")
+        assert accepted == list(range(accepted[0], accepted[-1] + 1)) and accepted[0] <= n // 100 <= accepted[-1]
 
 
 
@@ -77,7 +78,7 @@ Non-rejection regions
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-38
+.. GENERATED FROM PYTHON SOURCE LINES 33-39
 
 Testing a model that underestimates volatility
 ----------------------------------------------
@@ -86,7 +87,7 @@ Returns have a 1.2% daily volatility; the model assumes 1%. With 250
 days the test catches the error only about half the time; with four
 years, almost always.
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-60
+.. GENERATED FROM PYTHON SOURCE LINES 39-62
 
 .. code-block:: Python
 
@@ -102,6 +103,7 @@ years, almost always.
     pnl = 0.012 * rng.standard_normal(1000)
     res = kupiec_test(var_exceptions(pnl, var))
     print(f"one sample: {res.n_exceptions} exceptions vs {res.expected:.0f} expected, LR = {res.statistic:.2f}, p = {res.p_value:.4f}")
+    assert 0.3 < power[250] < 0.7 and power[1000] > 0.9 and res.reject()
 
     x = np.arange(0, 25)
     fig, ax = plt.subplots(figsize=(7, 3.5))
@@ -135,7 +137,7 @@ years, almost always.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.553 seconds)
+   **Total running time of the script:** (0 minutes 0.078 seconds)
 
 
 .. _sphx_glr_download_api_gallery_risk_backtesting_plot_01_kupiec.py:

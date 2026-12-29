@@ -60,12 +60,14 @@ Hull's example
 
 Hull (Example 6.4): sigma = 1.2%, an 8-year contract on 3-month rates.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-36
+.. GENERATED FROM PYTHON SOURCE LINES 33-38
 
 .. code-block:: Python
 
 
-    print(f"Ho-Lee adjustment: {1e4 * futures_convexity_adjustment(8.0, 8.25, 0.012):.1f} bp (Hull: 47.5 bp)")
+    hull = 1e4 * futures_convexity_adjustment(8.0, 8.25, 0.012)
+    print(f"Ho-Lee adjustment: {hull:.1f} bp (Hull: 47.5 bp)")
+    assert abs(hull - 47.5) < 0.05  # Hull's figure to the digit he prints
 
 
 
@@ -80,12 +82,12 @@ Hull (Example 6.4): sigma = 1.2%, an 8-year contract on 3-month rates.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-39
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 The adjustment grows with the square of maturity
 ------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-48
+.. GENERATED FROM PYTHON SOURCE LINES 41-50
 
 .. code-block:: Python
 
@@ -112,11 +114,11 @@ The adjustment grows with the square of maturity
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11a79cd70>
+    <matplotlib.legend.Legend object at 0x1309946b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-54
+.. GENERATED FROM PYTHON SOURCE LINES 51-56
 
 The futures rate is the risk-neutral expected rate
 --------------------------------------------------
@@ -124,7 +126,7 @@ The futures rate is the risk-neutral expected rate
 Simulate the short rate to :math:`t_1`, compute the 3-month rate there
 from the model's bond price, and average it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-71
+.. GENERATED FROM PYTHON SOURCE LINES 56-75
 
 .. code-block:: Python
 
@@ -137,6 +139,8 @@ from the model's bond price, and average it.
             R = -np.log(model.zero_coupon_bond(t + 0.25, t=t, state=r[:, -1])) / 0.25
             gap.append(R.mean() - curve.forward_rate(t, t + 0.25))
             err.append(R.std() / np.sqrt(R.size))
+        z = (np.array(gap) - futures_convexity_adjustment(expiries, expiries + 0.25, 0.012, a)) / np.array(err)
+        assert np.abs(z).max() < 3  # the simulated gap matches the closed form within 3 standard errors
         axes[1].errorbar(expiries, 1e4 * np.array(gap), yerr=1.96e4 * np.array(err), fmt="o", capsize=3, label=f"{name} Monte Carlo")
         axes[1].plot(t1, 1e4 * futures_convexity_adjustment(t1, t1 + 0.25, 0.012, a), lw=1)
     axes[1].set_xlabel("futures expiry t1 (years)")
@@ -155,7 +159,7 @@ from the model's bond price, and average it.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.072 seconds)
+   **Total running time of the script:** (0 minutes 0.107 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_curve_fitted_plot_04_futures_convexity_adjustment.py:

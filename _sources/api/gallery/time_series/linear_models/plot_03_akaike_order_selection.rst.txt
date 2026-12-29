@@ -53,7 +53,7 @@ The criteria over a grid of orders
 For a simulated AR(2), every ARMA(p, q) up to (5, 2) is fitted on the same
 sample. Both criteria bottom out at the true order.
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-41
+.. GENERATED FROM PYTHON SOURCE LINES 26-42
 
 .. code-block:: Python
 
@@ -61,6 +61,7 @@ sample. Both criteria bottom out at the true order.
     x = simulate_arma(ar=[0.6, -0.3], n=800, rng=1974)
     sel = select_arma_order(x, max_p=5, max_q=2)
     print("AIC choice:", sel.best("aic"), " BIC choice:", sel.best("bic"))
+    assert sel.best("aic") == sel.best("bic") == (2, 0)
 
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
     for ax, name, grid in zip(axes, ("AIC", "BIC"), (sel.aic, sel.bic), strict=True):
@@ -87,18 +88,18 @@ sample. Both criteria bottom out at the true order.
 
     AIC choice: (2, 0)  BIC choice: (2, 0)
 
-    <matplotlib.colorbar.Colorbar object at 0x116d87a10>
+    <matplotlib.colorbar.Colorbar object at 0x11be7cc80>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-46
+.. GENERATED FROM PYTHON SOURCE LINES 43-47
 
 How often each criterion overfits
 ---------------------------------
 Over 200 short AR(2) samples, choosing among pure AR orders 0..8, BIC lands
 on 2 more often; AIC's lighter penalty lets extra lags in now and then.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-62
+.. GENERATED FROM PYTHON SOURCE LINES 47-66
 
 .. code-block:: Python
 
@@ -113,6 +114,9 @@ on 2 more often; AIC's lighter penalty lets extra lags in now and then.
     fig, ax = plt.subplots()
     bins = np.arange(10) - 0.5
     ax.hist([picks["aic"], picks["bic"]], bins=bins, label=["AIC", "BIC"])
+    overfit = {c: np.mean(np.array(p) > 2) for c, p in picks.items()}
+    print(f"overfitted: AIC {overfit['aic']:.0%}, BIC {overfit['bic']:.0%}")
+    assert overfit["aic"] > overfit["bic"] and np.mean(np.array(picks["bic"]) == 2) > 0.8
     ax.axvline(2, color="k", ls="--", lw=1)
     ax.set_xlabel("selected AR order (true order 2)")
     ax.set_ylabel("samples")
@@ -127,13 +131,19 @@ on 2 more often; AIC's lighter penalty lets extra lags in now and then.
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    overfitted: AIC 26%, BIC 4%
+
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.196 seconds)
+   **Total running time of the script:** (0 minutes 0.199 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_linear_models_plot_03_akaike_order_selection.py:

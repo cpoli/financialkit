@@ -34,7 +34,7 @@ market alone:
 Total volatility is not priced: only the part of an asset's risk that
 the market portfolio cannot diversify away.
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-46
+.. GENERATED FROM PYTHON SOURCE LINES 20-47
 
 .. code-block:: Python
 
@@ -53,6 +53,7 @@ the market portfolio cannot diversify away.
     print("market weights:", eq.market_weights.round(3))
     print("betas:         ", eq.betas.round(3))
     print("SML errors:    ", np.abs(eq.sml_errors).max())
+    assert np.abs(eq.sml_errors).max() < 1e-12
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     plot_sml(eq, ax=axes[0], labels=names)
@@ -84,14 +85,14 @@ the market portfolio cannot diversify away.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-51
+.. GENERATED FROM PYTHON SOURCE LINES 48-52
 
 Betas estimated from returns
 ----------------------------
 
 Five years of monthly returns give noisy betas.
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-58
+.. GENERATED FROM PYTHON SOURCE LINES 52-61
 
 .. code-block:: Python
 
@@ -100,6 +101,8 @@ Five years of monthly returns give noisy betas.
     R = rng.multivariate_normal(mu / 12, cov / 12, size=60)
     b_hat = estimate_beta(R, R @ eq.market_weights)
     print("estimated betas:", np.round(b_hat, 2))
+    # Sixty months pin each beta down to within about 0.2.
+    assert np.abs(b_hat - eq.betas).max() < 0.2
 
     plt.show()
 
@@ -118,7 +121,7 @@ Five years of monthly returns give noisy betas.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.566 seconds)
+   **Total running time of the script:** (0 minutes 0.087 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_capm_plot_01_security_market_line.py:

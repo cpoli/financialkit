@@ -32,7 +32,7 @@ independent of where the price goes before :math:`t`. Its value is
 proportional to the spot, so it has no gamma until it starts, and a
 string of them is a cliquet.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-27
+.. GENERATED FROM PYTHON SOURCE LINES 18-29
 
 .. code-block:: Python
 
@@ -43,7 +43,9 @@ string of them is a cliquet.
     from financialkit.options import black_scholes_price
 
     S, T, r, sigma, q = 100.0, 1.0, 0.05, 0.25, 0.02
-    print(f"Haug (2007), 4.3: {forward_start_price(60.0, 1.1, 0.25, 1.0, 0.08, 0.30, q=0.04):.4f}")
+    haug = forward_start_price(60.0, 1.1, 0.25, 1.0, 0.08, 0.30, q=0.04)
+    print(f"Haug (2007), 4.3: {haug:.4f}")
+    assert abs(haug - 4.4064) < 1e-4
 
 
 
@@ -58,12 +60,12 @@ string of them is a cliquet.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-30
+.. GENERATED FROM PYTHON SOURCE LINES 30-32
 
 Value against the start date, with a Monte Carlo check
 ------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-46
+.. GENERATED FROM PYTHON SOURCE LINES 32-49
 
 .. code-block:: Python
 
@@ -79,6 +81,7 @@ Value against the start date, with a Monte Carlo check
         ST = St * np.exp((r - q - 0.5 * sigma**2) * (T - ts) + sigma * np.sqrt(T - ts) * z[1])
         y = np.exp(-r * T) * np.maximum(ST - St, 0.0)
         axes[0].errorbar(ts, y.mean(), yerr=2 * y.std() / np.sqrt(y.size), fmt="k.", capsize=3)
+        assert abs(y.mean() - forward_start_price(S, 1.0, ts, T, r, sigma, q)) < 4 * y.std() / np.sqrt(y.size)
     axes[0].set_xlabel("start date t")
     axes[0].set_ylabel("forward-start call")
     axes[0].legend()
@@ -97,21 +100,23 @@ Value against the start date, with a Monte Carlo check
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116c66900>
+    <matplotlib.legend.Legend object at 0x129164fb0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-49
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 Homogeneous in the spot: no gamma before the start
 --------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-57
+.. GENERATED FROM PYTHON SOURCE LINES 52-62
 
 .. code-block:: Python
 
 
     Ss = np.linspace(50.0, 150.0, 100)
+    # The value is proportional to the spot, so its second derivative is zero.
+    assert np.allclose(forward_start_price(Ss, 1.0, 0.5, T, r, sigma, q) / Ss, forward_start_price(1.0, 1.0, 0.5, T, r, sigma, q), rtol=1e-12)
     axes[1].plot(Ss, forward_start_price(Ss, 1.0, 0.5, T, r, sigma, q), label="forward start (t = 0.5)")
     axes[1].plot(Ss, black_scholes_price(Ss, S, T, r, sigma, q), "--", label="vanilla call, K = 100")
     axes[1].set_xlabel("spot S")
@@ -128,7 +133,7 @@ Homogeneous in the spot: no gamma before the start
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.065 seconds)
+   **Total running time of the script:** (0 minutes 0.056 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_compound_plot_02_forward_start.py:

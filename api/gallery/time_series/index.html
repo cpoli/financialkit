@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cpoli.github.io/financialkit/api/gallery/time_series/index.html" />
 <meta property="og:site_name" content="financialkit" />
-<meta property="og:description" content="This gallery walks through every public feature of financialkit.time_series: the stylized facts of returns, tests of the random walk, ARMA models and order selection, unit roots and cointegration, ..." />
+<meta property="og:description" content="This gallery walks through every public feature of financialkit.time_series: the stylized facts of returns, tests of the random walk, ARMA and VAR models, unit roots and cointegration, long memory,..." />
 <meta property="og:image" content="https://cpoli.github.io/financialkit/_static/images/financialkit_logo.png" />
 <meta property="og:image:alt" content="financialkit" />
-<meta name="description" content="This gallery walks through every public feature of financialkit.time_series: the stylized facts of returns, tests of the random walk, ARMA models and order selection, unit roots and cointegration, ..." />
+<meta name="description" content="This gallery walks through every public feature of financialkit.time_series: the stylized facts of returns, tests of the random walk, ARMA and VAR models, unit roots and cointegration, long memory,..." />
 
     <title>Examples &#8212; financialkit</title>
   
@@ -33,33 +33,36 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/gallery/time_series/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/gallery/time_series/index.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -88,7 +91,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -103,7 +107,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -114,7 +118,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -181,6 +185,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -192,10 +203,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -204,14 +215,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -239,6 +250,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -248,16 +270,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -273,7 +295,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -316,6 +338,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -330,14 +359,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -364,6 +393,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -403,7 +443,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Examples</span></li>
@@ -426,9 +466,9 @@
   <section id="examples">
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
 <p>This gallery walks through every public feature of <code class="docutils literal notranslate"><span class="pre">financialkit.time_series</span></code>:
-the stylized facts of returns, tests of the random walk, ARMA models and
-order selection, unit roots and cointegration, long memory, and
-conditional-volatility models. Each script illustrates one dated
+the stylized facts of returns, tests of the random walk, ARMA and VAR
+models, unit roots and cointegration, long memory, state-space and
+regime-switching models, and conditional-volatility models. Each script illustrates one dated
 breakthrough from the <a class="reference internal" href="../../../history/time_series_breakthroughs.html"><span class="doc">history page</span></a>.
 All data are synthetic and seeded; no market data is downloaded.</p>
 <p>See also the narrative tutorial:</p>
@@ -440,15 +480,17 @@ All data are synthetic and seeded; no market data is downloaded.</p>
 <section id="sections">
 <h2>Sections<a class="headerlink" href="#sections" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>linear_models</strong> – Yule’s autoregression, Box-Jenkins ARMA and
-Akaike’s information criterion.</p></li>
+<li><p><strong>linear_models</strong> – Yule’s autoregression, Box-Jenkins ARMA,
+Akaike’s information criterion and Sims’s VAR.</p></li>
 <li><p><strong>long_memory</strong> – Hurst’s rescaled range.</p></li>
 <li><p><strong>efficiency</strong> – Kendall’s serial correlations, Fama’s runs test, the
 Ljung-Box portmanteau test and Lo-MacKinlay variance ratios.</p></li>
 <li><p><strong>stylized_facts</strong> – Mandelbrot’s fat tails and the Hill tail index.</p></li>
-<li><p><strong>unit_roots</strong> – the Dickey-Fuller test and Engle-Granger cointegration.</p></li>
+<li><p><strong>unit_roots</strong> – the Dickey-Fuller test, Engle-Granger and Johansen
+cointegration, and the KPSS test.</p></li>
+<li><p><strong>state_space</strong> – the Kalman filter and Hamilton’s regime switching.</p></li>
 <li><p><strong>volatility</strong> – Parkinson’s range, ARCH, GARCH, EGARCH, GJR-GARCH,
-RiskMetrics EWMA and realized volatility.</p></li>
+RiskMetrics EWMA, realized volatility, Corsi’s HAR and DCC-GARCH.</p></li>
 </ul>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div></section>
 <section id="market-efficiency">
@@ -469,7 +511,7 @@ RiskMetrics EWMA and realized volatility.</p></li>
 </div></div></section>
 <section id="linear-models">
 <h2>Linear models<a class="headerlink" href="#linear-models" title="Link to this heading">#</a></h2>
-<p>From Yule’s disturbed pendulum to Box-Jenkins ARMA and Akaike’s criterion.</p>
+<p>From Yule’s disturbed pendulum to Box-Jenkins ARMA, Akaike’s criterion and Sims’s vector autoregression.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Schuster&#x27;s periodogram treated sunspot numbers as a sum of exact cycles plus measurement error. Udny Yule (1927) proposed instead a pendulum &quot;bombarded by peas&quot;: a damped oscillation kept alive by random shocks,"><img alt="" src="../../../_images/sphx_glr_plot_01_yule_autoregression_thumb.png" />
 <p><a class="reference internal" href="linear_models/plot_01_yule_autoregression.html"><span class="doc">Yule’s autoregression</span></a></p>
   <div class="sphx-glr-thumbnail-title">Yule's autoregression</div>
@@ -479,6 +521,9 @@ RiskMetrics EWMA and realized volatility.</p></li>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Adding parameters always raises the likelihood, so the likelihood alone cannot choose a model&#x27;s order. Hirotugu Akaike (1974) showed that -2\ell + 2k estimates the expected Kullback-Leibler distance between the fitted model and the truth, so the order that minimizes it predicts best. Gideon Schwarz&#x27;s (1978) Bayesian criterion -2\ell + k\ln n penalizes more heavily and is consistent: it picks the true order with probability one as n \to \infty, while AIC keeps a small chance of overfitting."><img alt="" src="../../../_images/sphx_glr_plot_03_akaike_order_selection_thumb.png" />
 <p><a class="reference internal" href="linear_models/plot_03_akaike_order_selection.html"><span class="doc">Akaike information criterion</span></a></p>
   <div class="sphx-glr-thumbnail-title">Akaike information criterion</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Christopher Sims (1980) called the identifying restrictions of the large macroeconometric models &quot;incredible&quot; and proposed an alternative: regress each variable on lags of all the variables, and read the dynamics off the responses to orthogonalized shocks. The shocks come from a Cholesky factorization of the residual covariance, so the ordering of the variables says which shocks can move which variables within the period. Here a three-variable system of output growth, inflation and a policy rate is simulated from a known VAR(2), estimated, and summarized by its impulse responses with bootstrap bands and its variance decomposition."><img alt="" src="../../../_images/sphx_glr_plot_04_sims_var_thumb.png" />
+<p><a class="reference internal" href="linear_models/plot_04_sims_var.html"><span class="doc">Sims’s vector autoregression and impulse responses</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sims's vector autoregression and impulse responses</div>
 </div></div></section>
 <section id="long-memory">
 <h2>Long memory<a class="headerlink" href="#long-memory" title="Link to this heading">#</a></h2>
@@ -486,6 +531,17 @@ RiskMetrics EWMA and realized volatility.</p></li>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="To size the Aswan reservoirs, Harold Edwin Hurst (1951) studied the range of cumulative departures of the Nile&#x27;s annual flow from its mean: the storage a dam would need to deliver the average flow every year. Divided by the standard deviation, the range of independent inflows grows like n^{1/2}; Hurst found n^{0.73} for the Nile and many other records. Wet years cluster with wet years. Mandelbrot later linked the exponent H to fractional Brownian motion: H &gt; 1/2 means persistence, H &lt; 1/2 mean reversion, and in markets a reliable H \ne 1/2 would make returns predictable."><img alt="" src="../../../_images/sphx_glr_plot_01_hurst_exponent_thumb.png" />
 <p><a class="reference internal" href="long_memory/plot_01_hurst_exponent.html"><span class="doc">Hurst exponent</span></a></p>
   <div class="sphx-glr-thumbnail-title">Hurst exponent</div>
+</div></div></section>
+<section id="state-space-and-regime-switching-models">
+<h2>State-space and regime-switching models<a class="headerlink" href="#state-space-and-regime-switching-models" title="Link to this heading">#</a></h2>
+<p>Kalman’s filter for hidden linear states and Hamilton’s filter for hidden
+Markov regimes.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Rudolf Kalman (1960) wrote a dynamic system as a hidden state that evolves linearly, x_t = F x_{t-1} + w_t, and is seen only through noisy measurements, y_t = H x_t + v_t. His recursion updates the Gaussian mean and covariance of the state with each new measurement, weighting the news by a gain that balances the noise in the state against the noise in the measurement. Here the state is an efficient price that follows a random walk, and the measurements are trade prices contaminated by microstructure noise: the local-level model."><img alt="" src="../../../_images/sphx_glr_plot_01_kalman_filter_thumb.png" />
+<p><a class="reference internal" href="state_space/plot_01_kalman_filter.html"><span class="doc">Kalman filter and the state-space model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Kalman filter and the state-space model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="James Hamilton (1989) let the growth rate of U.S. output switch between expansion and recession according to a hidden two-state Markov chain, and gave the filter that turns each new observation into updated probabilities of the two states. Applied to returns with a switching mean and variance, the same model separates calm bull markets from turbulent bear markets. Here a two-regime model is estimated by the EM algorithm on simulated daily returns, and Kim&#x27;s smoother recovers the hidden regimes."><img alt="" src="../../../_images/sphx_glr_plot_02_hamilton_regime_switching_thumb.png" />
+<p><a class="reference internal" href="state_space/plot_02_hamilton_regime_switching.html"><span class="doc">Hamilton’s regime-switching model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hamilton's regime-switching model</div>
 </div></div></section>
 <section id="stylized-facts">
 <h2>Stylized facts<a class="headerlink" href="#stylized-facts" title="Link to this heading">#</a></h2>
@@ -499,17 +555,23 @@ RiskMetrics EWMA and realized volatility.</p></li>
 </div></div></section>
 <section id="unit-roots-and-cointegration">
 <h2>Unit roots and cointegration<a class="headerlink" href="#unit-roots-and-cointegration" title="Link to this heading">#</a></h2>
-<p>The Dickey-Fuller distribution and the Engle-Granger two-step test.</p>
+<p>The Dickey-Fuller distribution, the Engle-Granger two-step test, Johansen’s rank test and the KPSS stationarity test.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Is a series a random walk (\rho = 1) or does it revert to a mean (:math:`\rho &lt; 1`)? Regressing \Delta y_t on y_{t-1} and looking at the t-ratio of the slope seems natural, but under a unit root that ratio does not have a t distribution: it is skewed to the left, and more so when a constant or trend is included. David Dickey and Wayne Fuller (1979) tabulated its distribution by simulation. Their test, with lagged differences added (Said and Dickey 1984) and MacKinnon&#x27;s critical values, is still the first thing run on an interest rate, a price-dividend ratio or a pairs-trading spread."><img alt="" src="../../../_images/sphx_glr_plot_01_dickey_fuller_thumb.png" />
 <p><a class="reference internal" href="unit_roots/plot_01_dickey_fuller.html"><span class="doc">Dickey-Fuller unit roots</span></a></p>
   <div class="sphx-glr-thumbnail-title">Dickey-Fuller unit roots</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Granger and Newbold (1974) showed that regressing one random walk on an independent one gives &quot;significant&quot; slopes and high R^2 most of the time: a spurious regression. Yet some nonstationary series are tied together, such as spot and futures prices, or two share classes of the same company. Robert Engle and Clive Granger (1987) called them cointegrated: some combination y_t - b x_t is stationary. Their two-step test regresses y on x and runs a Dickey-Fuller test on the residuals, with critical values that allow for b having been fitted. It is the textbook basis of pairs trading."><img alt="" src="../../../_images/sphx_glr_plot_02_engle_granger_thumb.png" />
 <p><a class="reference internal" href="unit_roots/plot_02_engle_granger.html"><span class="doc">Engle-Granger cointegration</span></a></p>
   <div class="sphx-glr-thumbnail-title">Engle-Granger cointegration</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The Engle-Granger test regresses one series on the others and so finds at most one cointegrating relation, and which one depends on the choice of dependent variable. Søren Johansen (1988) estimated the whole cointegrating space by maximum likelihood. Writing the VAR in error-correction form, \Delta y_t = \mu + \alpha\beta&#x27; y_{t-1} + \Gamma\Delta y_{t-1} + u_t, the rank of \alpha\beta&#x27; is the number of cointegrating relations, and likelihood-ratio tests on the squared canonical correlations between \Delta y_t and y_{t-1} choose it. Here a stock, its depositary receipt and its futures contract share one stochastic trend, so they have two cointegrating relations: the two price gaps."><img alt="" src="../../../_images/sphx_glr_plot_03_johansen_thumb.png" />
+<p><a class="reference internal" href="unit_roots/plot_03_johansen.html"><span class="doc">Johansen cointegration test</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Johansen cointegration test</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Unit-root tests take the random walk as the null hypothesis and are weak against persistent but stationary alternatives, so &quot;cannot reject a unit root&quot; is a common and uninformative verdict. Kwiatkowski, Phillips, Schmidt and Shin (1992) reversed the roles. They write a series as a deterministic part, a random walk and stationary noise, and test whether the random walk&#x27;s variance is zero, using the partial sums of the residuals. Large partial sums reject stationarity. Used together, the Dickey-Fuller and KPSS tests can say &quot;stationary&quot;, &quot;unit root&quot; or &quot;the data cannot tell&quot;."><img alt="" src="../../../_images/sphx_glr_plot_04_kpss_thumb.png" />
+<p><a class="reference internal" href="unit_roots/plot_04_kpss.html"><span class="doc">KPSS stationarity test</span></a></p>
+  <div class="sphx-glr-thumbnail-title">KPSS stationarity test</div>
 </div></div></section>
 <section id="volatility">
 <h2>Volatility<a class="headerlink" href="#volatility" title="Link to this heading">#</a></h2>
-<p>Range-based and realized volatility, and the ARCH family of conditional-variance models.</p>
+<p>Range-based and realized volatility, the ARCH family of conditional-variance models, Corsi’s HAR and Engle’s dynamic conditional correlations.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A daily close-to-close return uses two prices out of the thousands traded that day. Michael Parkinson (1980) used two more, the high and the low: for Brownian motion with volatility \sigma,"><img alt="" src="../../../_images/sphx_glr_plot_01_parkinson_range_thumb.png" />
 <p><a class="reference internal" href="volatility/plot_01_parkinson_range.html"><span class="doc">Parkinson’s range volatility</span></a></p>
   <div class="sphx-glr-thumbnail-title">Parkinson's range volatility</div>
@@ -531,6 +593,12 @@ RiskMetrics EWMA and realized volatility.</p></li>
 </div><div class="sphx-glr-thumbcontainer" tooltip="GARCH models fit beautifully in-sample, yet regressions of squared daily returns on their variance forecasts gave R^2 of a few percent, and sceptics concluded the models were useless for forecasting. Torben Andersen and Tim Bollerslev (1998) showed that the fault lay with the yardstick. A squared return \sigma_t^2 z_t^2 is an unbiased but very noisy measure of the day&#x27;s variance, and even a perfect forecast explains only a small part of it. Summing squared five-minute returns (realized variance) measures the variance almost exactly, and against it the same forecasts explain many times more."><img alt="" src="../../../_images/sphx_glr_plot_07_realized_volatility_thumb.png" />
 <p><a class="reference internal" href="volatility/plot_07_realized_volatility.html"><span class="doc">Andersen-Bollerslev realized volatility</span></a></p>
   <div class="sphx-glr-thumbnail-title">Andersen-Bollerslev realized volatility</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Realized variance is persistent far beyond what a short autoregression can capture: its autocorrelations decay slowly, almost hyperbolically, the signature of long memory. Fulvio Corsi (2009) obtained it with a regression on three averages of past realized variance, over the last day, week and month. The idea comes from the heterogeneous market hypothesis of Müller et al. (1997): intraday traders, swing traders and long-term investors each react to volatility at their own horizon. The HAR model has four coefficients, is fitted by least squares, and became the benchmark for volatility forecasting."><img alt="" src="../../../_images/sphx_glr_plot_08_corsi_har_thumb.png" />
+<p><a class="reference internal" href="volatility/plot_08_corsi_har.html"><span class="doc">Corsi’s HAR model of realized volatility</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Corsi's HAR model of realized volatility</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Diversification fails when it is needed most: correlations between assets rise in sell-offs. Multivariate GARCH models can capture this, but with a free covariance matrix their parameters grow with the fourth power of the number of assets. Robert Engle (2002) split the problem in two. Fit a univariate GARCH to each asset, standardize the returns, and let the correlation matrix of the standardized returns follow a scalar GARCH-like recursion with just two parameters, its intercept fixed at the sample correlation (correlation targeting)."><img alt="" src="../../../_images/sphx_glr_plot_09_engle_dcc_thumb.png" />
+<p><a class="reference internal" href="volatility/plot_09_engle_dcc.html"><span class="doc">Engle’s dynamic conditional correlation (DCC-GARCH)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Engle's dynamic conditional correlation (DCC-GARCH)</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
@@ -562,7 +630,7 @@ RiskMetrics EWMA and realized volatility.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -578,6 +646,7 @@ RiskMetrics EWMA and realized volatility.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#market-efficiency">Market efficiency</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-models">Linear models</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#long-memory">Long memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-space-and-regime-switching-models">State-space and regime-switching models</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stylized-facts">Stylized facts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-roots-and-cointegration">Unit roots and cointegration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volatility">Volatility</a></li>
@@ -605,9 +674,9 @@ RiskMetrics EWMA and realized volatility.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -627,7 +696,7 @@ RiskMetrics EWMA and realized volatility.</p></li>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -640,7 +709,7 @@ RiskMetrics EWMA and realized volatility.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

@@ -29,7 +29,7 @@ intensity the risky bond has the CIR closed form; here it is compared
 with a simulation, and the three recovery conventions are compared for
 a flat hazard.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-33
+.. GENERATED FROM PYTHON SOURCE LINES 15-35
 
 .. code-block:: Python
 
@@ -44,6 +44,8 @@ a flat hazard.
     fig, ax = plt.subplots(figsize=(7, 4))
     for conv, name in (("rmv", "recovery of market value"), ("rt", "recovery of treasury"), ("rfv", "recovery of face value")):
         P = risky_zero_coupon(T, r, h, R, conv)
+        if conv == "rmv":
+            assert np.allclose(-np.log(P) / T - r, h * (1 - R))
         ax.plot(T, 1e4 * (-np.log(P) / T - r), label=name)
     ax.axhline(1e4 * h * (1 - R), color="0.5", ls=":", label="lambda (1 - R)")
     ax.set_xlabel("maturity")
@@ -65,11 +67,11 @@ a flat hazard.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116492e40>
+    <matplotlib.legend.Legend object at 0x1238dce30>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-39
+.. GENERATED FROM PYTHON SOURCE LINES 36-41
 
 A stochastic intensity
 ----------------------
@@ -77,7 +79,7 @@ A stochastic intensity
 The intensity follows :math:`d\lambda = \kappa(\theta - \lambda)dt + \sigma\sqrt\lambda dW`.
 Monte Carlo averages :math:`e^{-\int (r + L\lambda)}` over CIR paths.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-57
+.. GENERATED FROM PYTHON SOURCE LINES 41-60
 
 .. code-block:: Python
 
@@ -90,6 +92,7 @@ Monte Carlo averages :math:`e^{-\int (r + L\lambda)}` over CIR paths.
     cum = np.concatenate([np.zeros((lam.shape[0], 1)), np.cumsum(0.5 * (lam[:, 1:] + lam[:, :-1]) * dt, axis=1)], axis=1)
     idx = np.searchsorted(times, mats - 1e-12)
     mc = np.exp(-r * mats - (1 - R) * cum[:, idx])
+    assert np.all(np.abs(mc.mean(axis=0) - closed) < 4 * mc.std(axis=0) / np.sqrt(mc.shape[0]))
 
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(mats, closed, "o-", label="CIR closed form")
@@ -114,7 +117,7 @@ Monte Carlo averages :math:`e^{-\int (r + L\lambda)}` over CIR paths.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.114 seconds)
+   **Total running time of the script:** (0 minutes 0.099 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_reduced_form_plot_02_duffie_singleton.py:

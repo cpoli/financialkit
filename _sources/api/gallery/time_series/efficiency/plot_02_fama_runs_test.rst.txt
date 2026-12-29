@@ -53,7 +53,7 @@ Runs in three series
 Independent changes, positively autocorrelated changes (trends), and
 negatively autocorrelated changes (reversals, such as bid-ask bounce).
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-44
+.. GENERATED FROM PYTHON SOURCE LINES 26-48
 
 .. code-block:: Python
 
@@ -67,13 +67,17 @@ negatively autocorrelated changes (reversals, such as bid-ask bounce).
     }
 
     fig, axes = plt.subplots(3, 1, figsize=(8, 5), sharex=True)
+    z_by_case = {}
     for ax, (name, x) in zip(axes, cases.items(), strict=True):
         res = runs_test(x)
+        z_by_case[name] = res.statistic
         ax.bar(np.arange(60), np.sign(x[:60]), color=np.where(x[:60] > 0, "C2", "C3"), width=1.0)
         ax.set_yticks([])
-        ax.set_title(f"{name}: z = {res.statistic:+.2f}, p = {res.pvalue:.3f}", fontsize=9)
+        ax.set_title(f"{name}: z = {res.statistic:+.2f}, p = {res.p_value:.3f}", fontsize=9)
     axes[-1].set_xlabel("day (first 60 signs shown)")
     fig.tight_layout()
+    z_ind, z_trend, z_rev = z_by_case.values()
+    assert abs(z_ind) < 1.96 and z_trend < -1.96 and z_rev > 1.96  # too few runs, too many
 
 
 
@@ -87,14 +91,14 @@ negatively autocorrelated changes (reversals, such as bid-ask bounce).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-49
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
 
 The test's size
 ---------------
 Under independence the statistic is close to standard normal, so the test
 rejects about 5% of the time.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-59
+.. GENERATED FROM PYTHON SOURCE LINES 53-65
 
 .. code-block:: Python
 
@@ -106,7 +110,9 @@ rejects about 5% of the time.
     ax.plot(grid, np.exp(-(grid**2) / 2) / np.sqrt(2 * np.pi), "k", label="N(0, 1)")
     ax.set_xlabel("runs statistic")
     ax.legend()
-    print(f"rejection rate at 5%: {np.mean(np.abs(z) > 1.96):.3f}")
+    rate = np.mean(np.abs(z) > 1.96)
+    print(f"rejection rate at 5%: {rate:.3f}")
+    assert abs(rate - 0.05) < 0.02  # three binomial standard errors
     plt.show()
 
 
@@ -129,7 +135,7 @@ rejects about 5% of the time.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.125 seconds)
+   **Total running time of the script:** (0 minutes 0.129 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_efficiency_plot_02_fama_runs_test.py:

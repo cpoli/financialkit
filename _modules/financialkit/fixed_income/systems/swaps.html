@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>financialkit.fixed_income.systems.swaps &#8212; financialkit 0.1.0 documentation</title>
+    <title>financialkit.fixed_income.systems.swaps &#8212; financialkit</title>
   
   
   
@@ -24,33 +24,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/fixed_income/systems/swaps';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/fixed_income/systems/swaps.html" />
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -78,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -93,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -104,7 +109,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -171,6 +176,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -182,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -194,14 +206,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -229,6 +241,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -238,10 +261,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -259,7 +282,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -302,6 +325,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -316,14 +346,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -350,6 +380,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -389,7 +430,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -424,6 +465,26 @@
 <span class="sd">and Other Derivatives*, 9th ed. (Pearson, 2015), Ch. 7; C. W. Smith,</span>
 <span class="sd">C. W. Smithson and L. M. Wakeman, "The Evolving Market for Swaps,"</span>
 <span class="sd">Midland Corporate Finance Journal 3(4) (1986), 20-32.</span>
+
+<span class="sd">Every swap function also takes a dated</span>
+<span class="sd">:class:`~financialkit.time_value.Schedule` in place of `maturity` and</span>
+<span class="sd">`freq`. Payments then fall on the schedule's business-day-adjusted dates,</span>
+<span class="sd">each period accrues ``year_fraction(start, end, day_count)`` between</span>
+<span class="sd">adjusted dates (2006 ISDA Definitions, Sec. 4.16), and the curve is read</span>
+<span class="sd">at ACT/365F times from `valuation_date`.</span>
+
+<span class="sd">Since SOFR's first publication on 3 April 2018, floating legs have been</span>
+<span class="sd">moving from LIBOR, fixed at the start of each period, to an overnight</span>
+<span class="sd">rate compounded *in arrears* over the period and known only at its end.</span>
+<span class="sd">:func:`compounded_in_arrears` applies the ARRC conventions (lookback,</span>
+<span class="sd">observation shift, lockout), and :func:`overnight_forwards` gives the</span>
+<span class="sd">overnight rates a curve implies, whose compounded rate is the curve's</span>
+<span class="sd">simple forward rate over the period. That is why a SOFR leg is worth</span>
+<span class="sd">:math:`P(t_0) - P(t_n)`, as the dated swap functions above assume.</span>
+<span class="sd">References: Alternative Reference Rates Committee, *A User's Guide to</span>
+<span class="sd">SOFR* (April 2019) and *SOFR Floating Rate Notes Conventions Matrix*</span>
+<span class="sd">(2019); Federal Reserve Bank of New York, *Statement Regarding the</span>
+<span class="sd">Publication of the Secured Overnight Financing Rate* (2018).</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -432,28 +493,95 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">SwapValuation</span><span class="p">,</span> <span class="n">as_curve</span><span class="p">,</span> <span class="n">coupon_times</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income.systems.bonds</span><span class="w"> </span><span class="kn">import</span> <span class="n">bond_cash_flows</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DayCount</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompoundedRate</span><span class="p">,</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">SwapValuation</span><span class="p">,</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">as_curve</span><span class="p">,</span> <span class="n">coupon_times</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income.systems.bonds</span><span class="w"> </span><span class="kn">import</span> <span class="n">_maturity</span><span class="p">,</span> <span class="n">bond_cash_flows</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.time_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schedule</span><span class="p">,</span> <span class="n">year_fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.time_value.utils.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_dates</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"swap_annuity"</span><span class="p">,</span> <span class="s2">"swap_rate"</span><span class="p">,</span> <span class="s2">"interest_rate_swap_value"</span><span class="p">,</span> <span class="s2">"currency_swap_value"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"swap_annuity"</span><span class="p">,</span> <span class="s2">"swap_rate"</span><span class="p">,</span> <span class="s2">"interest_rate_swap_value"</span><span class="p">,</span> <span class="s2">"currency_swap_value"</span><span class="p">,</span> <span class="s2">"compounded_in_arrears"</span><span class="p">,</span> <span class="s2">"overnight_forwards"</span><span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DatedLeg</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The periods of a dated schedule still to pay after `valuation_date`, priced on one curve."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">schedule</span><span class="p">:</span> <span class="n">Schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">schedule</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">valuation_date</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">valuation_date</span><span class="p">)[()]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">schedule</span><span class="o">.</span><span class="n">dates</span>
+        <span class="k">if</span> <span class="n">v</span> <span class="o">&gt;=</span> <span class="n">d</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"valuation_date must be before the schedule's last payment"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seasoned</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_reset</span> <span class="o">=</span> <span class="n">v</span> <span class="o">==</span> <span class="n">d</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">year_fraction</span><span class="p">(</span><span class="n">d</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">day_count</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="p">:]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_alpha</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">year_fraction</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">DayCount</span><span class="o">.</span><span class="n">ACT_365F</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">P</span> <span class="o">=</span> <span class="n">curve</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">P_start</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">P_pay</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="p">:]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">annuity</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">P_pay</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">P_end</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fixed_leg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">notional</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The fixed coupons plus the notional at the end, as a bond."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span> <span class="o">*</span> <span class="p">(</span><span class="n">rate</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">annuity</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">P_end</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_dated_leg</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">schedule</span><span class="p">:</span> <span class="n">Schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_DatedLeg</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">_DatedLeg</span><span class="p">(</span><span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">),</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="swap_annuity">
 <a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.swap_annuity">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">swap_annuity</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Present value of 1 per year paid ``freq`` times a year to `maturity`: the fixed leg's PV01 times 10,000."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">swap_annuity</span><span class="p">(</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">valuation_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="n">DayCount</span><span class="o">.</span><span class="n">ACT_360</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Present value of 1 per year paid ``freq`` times a year to `maturity`: the fixed leg's PV01 times 10,000.</span>
+
+<span class="sd">    With a dated `schedule` it is :math:`\sum_i \alpha_i P(t_i)` over the</span>
+<span class="sd">    periods paying after `valuation_date` (default: the schedule's first</span>
+<span class="sd">    date), with :math:`\alpha_i` in the `day_count` convention.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.time_value import coupon_schedule</span>
+<span class="sd">    &gt;&gt;&gt; s = coupon_schedule("2024-01-15", "2026-01-15", convention="modified following")</span>
+<span class="sd">    &gt;&gt;&gt; round(swap_annuity(0.0, schedule=s), 6)  # 731 accrued days on ACT/360</span>
+<span class="sd">    2.030556</span>
+<span class="sd">    """</span>
+    <span class="n">maturity</span> <span class="o">=</span> <span class="n">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">schedule</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_dated_leg</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span><span class="o">.</span><span class="n">annuity</span>
     <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">coupon_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)))</span> <span class="o">/</span> <span class="n">freq</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="swap_rate">
 <a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.swap_rate">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">swap_rate</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">swap_rate</span><span class="p">(</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">valuation_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="n">DayCount</span><span class="o">.</span><span class="n">ACT_360</span><span class="p">,</span>
+<span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Par swap rate: the fixed rate that makes a new swap worth zero.</span>
 
 <span class="sd">    .. math:: K = \frac{1 - P(0, T)}{\frac{1}{m}\sum_i P(0, t_i)}</span>
 
-<span class="sd">    It equals the par yield of a bond with the same schedule.</span>
+<span class="sd">    It equals the par yield of a bond with the same schedule. With a dated</span>
+<span class="sd">    `schedule` it is :math:`(P(t_0) - P(t_n)) / \sum_i \alpha_i P(t_i)`,</span>
+<span class="sd">    which also prices a forward-starting swap; `valuation_date` must be on</span>
+<span class="sd">    or before the schedule's first date.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -461,7 +589,15 @@
 <span class="sd">    &gt;&gt;&gt; round(swap_rate(FlatCurve(np.log(1.03)), 5.0, freq=1), 10)</span>
 <span class="sd">    0.03</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span><span class="o">.</span><span class="n">par_yield</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span></div>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">maturity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pass either maturity or schedule"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span><span class="o">.</span><span class="n">par_yield</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="n">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">schedule</span><span class="p">)</span>
+    <span class="n">leg</span> <span class="o">=</span> <span class="n">_dated_leg</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">leg</span><span class="o">.</span><span class="n">seasoned</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a dated swap_rate needs valuation_date on or before the schedule's first date"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">leg</span><span class="o">.</span><span class="n">P_start</span> <span class="o">-</span> <span class="n">leg</span><span class="o">.</span><span class="n">P_end</span><span class="p">)</span> <span class="o">/</span> <span class="n">leg</span><span class="o">.</span><span class="n">annuity</span></div>
 
 
 
@@ -471,10 +607,14 @@
     <span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
     <span class="n">notional</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">fixed_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">pay_fixed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">floating_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">valuation_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="n">DayCount</span><span class="o">.</span><span class="n">ACT_360</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SwapValuation</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Value of a fixed-for-floating interest-rate swap.</span>
 
@@ -490,8 +630,8 @@
 <span class="sd">    notional : float</span>
 <span class="sd">    fixed_rate : float</span>
 <span class="sd">        Annual fixed rate.</span>
-<span class="sd">    maturity : float</span>
-<span class="sd">        Remaining life (years).</span>
+<span class="sd">    maturity : float, optional</span>
+<span class="sd">        Remaining life (years); omit when passing `schedule`.</span>
 <span class="sd">    freq : int</span>
 <span class="sd">        Payments per year on both legs.</span>
 <span class="sd">    pay_fixed : bool</span>
@@ -499,7 +639,15 @@
 <span class="sd">    floating_rate : float, optional</span>
 <span class="sd">        Annual rate already fixed for the next floating payment. May be</span>
 <span class="sd">        omitted only on a reset date (maturity a whole number of periods),</span>
-<span class="sd">        where the floating leg is worth exactly the notional.</span>
+<span class="sd">        where the floating leg is worth exactly the notional, or, with a</span>
+<span class="sd">        `schedule`, on or before its first date.</span>
+<span class="sd">    schedule : Schedule, optional</span>
+<span class="sd">        Dated payment schedule for both legs, from</span>
+<span class="sd">        :func:`financialkit.time_value.coupon_schedule`.</span>
+<span class="sd">    valuation_date : date-like, optional</span>
+<span class="sd">        With `schedule`; defaults to the schedule's first date.</span>
+<span class="sd">    day_count : DayCount or str</span>
+<span class="sd">        With `schedule`, the accrual convention on both legs.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -517,7 +665,26 @@
 <span class="sd">    &gt;&gt;&gt; round(v.receive_leg, 3), round(v.pay_leg, 3), round(v.value, 3)</span>
 <span class="sd">    (98.238, 102.505, -4.267)</span>
 <span class="sd">    """</span>
+    <span class="n">maturity</span> <span class="o">=</span> <span class="n">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">schedule</span><span class="p">)</span>
     <span class="n">curve</span> <span class="o">=</span> <span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">leg</span> <span class="o">=</span> <span class="n">_dated_leg</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span>
+        <span class="n">fixed_leg</span> <span class="o">=</span> <span class="n">leg</span><span class="o">.</span><span class="n">fixed_leg</span><span class="p">(</span><span class="n">notional</span><span class="p">,</span> <span class="n">fixed_rate</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">leg</span><span class="o">.</span><span class="n">seasoned</span> <span class="ow">or</span> <span class="n">leg</span><span class="o">.</span><span class="n">on_reset</span><span class="p">:</span>
+            <span class="n">floating_leg</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span> <span class="o">*</span> <span class="n">leg</span><span class="o">.</span><span class="n">P_start</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">floating_rate</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"floating_rate is required between reset dates"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">floating_leg</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">floating_rate</span> <span class="o">*</span> <span class="n">leg</span><span class="o">.</span><span class="n">current_alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">leg</span><span class="o">.</span><span class="n">P_pay</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">fixed_leg</span><span class="p">,</span> <span class="n">floating_leg</span> <span class="o">=</span> <span class="n">_undated_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">notional</span><span class="p">,</span> <span class="n">fixed_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">floating_rate</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">pay_fixed</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">floating_leg</span> <span class="o">-</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="n">floating_leg</span><span class="p">,</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="s2">"pay_fixed"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">fixed_leg</span> <span class="o">-</span> <span class="n">floating_leg</span><span class="p">,</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="n">floating_leg</span><span class="p">,</span> <span class="s2">"receive_fixed"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_undated_legs</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">notional</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fixed_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">floating_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
     <span class="n">fixed_leg</span> <span class="o">=</span> <span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">notional</span><span class="p">,</span> <span class="n">fixed_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">present_value</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span>
     <span class="n">t1</span> <span class="o">=</span> <span class="n">coupon_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">floating_rate</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -526,10 +693,7 @@
         <span class="n">floating_leg</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">floating_leg</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">floating_rate</span> <span class="o">/</span> <span class="n">freq</span><span class="p">)</span> <span class="o">*</span> <span class="n">curve</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">t1</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">pay_fixed</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">floating_leg</span> <span class="o">-</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="n">floating_leg</span><span class="p">,</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="s2">"pay_fixed"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">fixed_leg</span> <span class="o">-</span> <span class="n">floating_leg</span><span class="p">,</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="n">floating_leg</span><span class="p">,</span> <span class="s2">"receive_fixed"</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">fixed_leg</span><span class="p">,</span> <span class="n">floating_leg</span>
 
 
 <div class="viewcode-block" id="currency_swap_value">
@@ -542,9 +706,13 @@
     <span class="n">foreign_notional</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">domestic_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">foreign_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">receive_foreign</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">valuation_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="n">DayCount</span><span class="o">.</span><span class="n">ACT_360</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SwapValuation</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Value, in domestic currency, of a fixed-for-fixed currency swap with exchange of principal.</span>
 
@@ -559,10 +727,17 @@
 <span class="sd">    domestic_notional, foreign_notional : float</span>
 <span class="sd">    domestic_rate, foreign_rate : float</span>
 <span class="sd">        Annual fixed coupon rates on each leg.</span>
-<span class="sd">    maturity : float</span>
+<span class="sd">    maturity : float, optional</span>
+<span class="sd">        Omit when passing `schedule`.</span>
 <span class="sd">    freq : int</span>
 <span class="sd">    receive_foreign : bool</span>
 <span class="sd">        Value to the party receiving the foreign leg (``True``) or paying it.</span>
+<span class="sd">    schedule : Schedule, optional</span>
+<span class="sd">        Dated payment schedule for both legs.</span>
+<span class="sd">    valuation_date : date-like, optional</span>
+<span class="sd">        With `schedule`; defaults to the schedule's first date.</span>
+<span class="sd">    day_count : DayCount or str</span>
+<span class="sd">        With `schedule`, the accrual convention on both legs.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -578,11 +753,168 @@
 <span class="sd">    &gt;&gt;&gt; round(v.value, 3)</span>
 <span class="sd">    1.543</span>
 <span class="sd">    """</span>
-    <span class="n">domestic</span> <span class="o">=</span> <span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">domestic_notional</span><span class="p">,</span> <span class="n">domestic_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">present_value</span><span class="p">(</span><span class="n">as_curve</span><span class="p">(</span><span class="n">domestic_curve</span><span class="p">))</span>
-    <span class="n">foreign</span> <span class="o">=</span> <span class="n">spot</span> <span class="o">*</span> <span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">foreign_notional</span><span class="p">,</span> <span class="n">foreign_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">present_value</span><span class="p">(</span><span class="n">as_curve</span><span class="p">(</span><span class="n">foreign_curve</span><span class="p">))</span>
+    <span class="n">maturity</span> <span class="o">=</span> <span class="n">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">schedule</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">domestic</span> <span class="o">=</span> <span class="n">_dated_leg</span><span class="p">(</span><span class="n">domestic_curve</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span><span class="o">.</span><span class="n">fixed_leg</span><span class="p">(</span><span class="n">domestic_notional</span><span class="p">,</span> <span class="n">domestic_rate</span><span class="p">)</span>
+        <span class="n">foreign</span> <span class="o">=</span> <span class="n">spot</span> <span class="o">*</span> <span class="n">_dated_leg</span><span class="p">(</span><span class="n">foreign_curve</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">valuation_date</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span><span class="o">.</span><span class="n">fixed_leg</span><span class="p">(</span><span class="n">foreign_notional</span><span class="p">,</span> <span class="n">foreign_rate</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">domestic</span> <span class="o">=</span> <span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">domestic_notional</span><span class="p">,</span> <span class="n">domestic_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">present_value</span><span class="p">(</span><span class="n">as_curve</span><span class="p">(</span><span class="n">domestic_curve</span><span class="p">))</span>
+        <span class="n">foreign</span> <span class="o">=</span> <span class="n">spot</span> <span class="o">*</span> <span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">foreign_notional</span><span class="p">,</span> <span class="n">foreign_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">present_value</span><span class="p">(</span><span class="n">as_curve</span><span class="p">(</span><span class="n">foreign_curve</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">receive_foreign</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">foreign</span> <span class="o">-</span> <span class="n">domestic</span><span class="p">,</span> <span class="n">foreign</span><span class="p">,</span> <span class="n">domestic</span><span class="p">,</span> <span class="s2">"receive_foreign"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">domestic</span> <span class="o">-</span> <span class="n">foreign</span><span class="p">,</span> <span class="n">domestic</span><span class="p">,</span> <span class="n">foreign</span><span class="p">,</span> <span class="s2">"pay_foreign"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_business_days</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">holidays</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Business days in ``[start, end)`` and the calendar days each one's rate applies for."""</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"datetime64[D]"</span><span class="p">)</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="n">days</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">is_busday</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="n">holidays</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">days</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the period contains no business day"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">days</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">end</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="compounded_in_arrears">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.compounded_in_arrears">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compounded_in_arrears</span><span class="p">(</span>
+    <span class="n">fixing_dates</span><span class="p">,</span>
+    <span class="n">fixings</span><span class="p">,</span>
+    <span class="n">start</span><span class="p">,</span>
+    <span class="n">end</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">lookback</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">observation_shift</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">lockout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">holidays</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">360</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CompoundedRate</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""An overnight rate (SOFR, SONIA, €STR) compounded in arrears over an interest period.</span>
+
+<span class="sd">    .. math:: R = \left[\prod_i \left(1 + \frac{r_i n_i}{B}\right) - 1\right] \frac{B}{N}</span>
+
+<span class="sd">    where :math:`r_i` is the fixing for business day :math:`i`, applied</span>
+<span class="sd">    for the :math:`n_i` calendar days to the next business day, and</span>
+<span class="sd">    :math:`N = \sum_i n_i`. Payment is due at the end of the period, so the</span>
+<span class="sd">    conventions give the payer time to know the amount:</span>
+
+<span class="sd">    * a *lookback* of :math:`p` business days uses the fixing from</span>
+<span class="sd">      :math:`p` business days before each day, with the interest period's</span>
+<span class="sd">      day weights;</span>
+<span class="sd">    * an *observation shift* moves the whole observation period back by</span>
+<span class="sd">      the lookback and weights the rates by its own days;</span>
+<span class="sd">    * a *lockout* of :math:`k` days repeats the fixing of the</span>
+<span class="sd">      :math:`(k+1)`-th last day for the last :math:`k` days.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fixing_dates : array-like of date-likes</span>
+<span class="sd">        Business days with a published fixing, ascending.</span>
+<span class="sd">    fixings : array_like</span>
+<span class="sd">        The overnight rate for each of `fixing_dates`, as a decimal.</span>
+<span class="sd">    start, end : date-like</span>
+<span class="sd">        Business days that start and end the interest period.</span>
+<span class="sd">    lookback : int</span>
+<span class="sd">        Business days of lookback (ARRC's usual choices are 2 to 5).</span>
+<span class="sd">    observation_shift : bool</span>
+<span class="sd">        Shift the observation period by `lookback` instead of looking back day by day.</span>
+<span class="sd">    lockout : int</span>
+<span class="sd">        Business days at the end of the period that reuse an earlier fixing.</span>
+<span class="sd">    holidays : array-like of date-likes, optional</span>
+<span class="sd">        Holidays on top of Saturdays and Sundays.</span>
+<span class="sd">    basis : int</span>
+<span class="sd">        Day basis, 360 for SOFR and €STR and 365 for SONIA.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    CompoundedRate</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A week at 5.30% on business days: Friday's rate counts three times.</span>
+
+<span class="sd">    &gt;&gt;&gt; days = np.arange("2024-01-01", "2024-01-08", dtype="datetime64[D]")</span>
+<span class="sd">    &gt;&gt;&gt; days = days[np.is_busday(days)]</span>
+<span class="sd">    &gt;&gt;&gt; r = compounded_in_arrears(days, [0.053] * 5, "2024-01-01", "2024-01-08")</span>
+<span class="sd">    &gt;&gt;&gt; r.weights.tolist(), round(r.rate, 8) == round(((1 + 0.053 / 360) ** 4 * (1 + 0.053 * 3 / 360) - 1) * 360 / 7, 8)</span>
+<span class="sd">    ([1, 1, 1, 1, 3], True)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">lookback</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">lockout</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"lookback and lockout must be nonnegative"</span><span class="p">)</span>
+    <span class="n">hol</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"datetime64[D]"</span><span class="p">)</span> <span class="k">if</span> <span class="n">holidays</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">holidays</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">start</span><span class="p">)[()],</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">end</span><span class="p">)[()]</span>
+    <span class="k">if</span> <span class="n">e</span> <span class="o">&lt;=</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"end must be after start"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">is_busday</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="n">hol</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">is_busday</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="n">hol</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"start and end must be business days"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">observation_shift</span><span class="p">:</span>
+        <span class="n">days</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">_business_days</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">busday_offset</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="o">-</span><span class="n">lookback</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="n">hol</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">busday_offset</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="n">lookback</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="n">hol</span><span class="p">),</span> <span class="n">hol</span><span class="p">)</span>
+        <span class="n">observed</span> <span class="o">=</span> <span class="n">days</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">days</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">_business_days</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">hol</span><span class="p">)</span>
+        <span class="n">observed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">busday_offset</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="o">-</span><span class="n">lookback</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="n">hol</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lockout</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">lockout</span> <span class="o">&gt;=</span> <span class="n">days</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"lockout must be shorter than the period"</span><span class="p">)</span>
+        <span class="n">observed</span><span class="p">[</span><span class="o">-</span><span class="n">lockout</span><span class="p">:]</span> <span class="o">=</span> <span class="n">observed</span><span class="p">[</span><span class="o">-</span><span class="n">lockout</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">known</span> <span class="o">=</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">fixing_dates</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fixings</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">known</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span> <span class="ow">or</span> <span class="n">known</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"fixing_dates and fixings must be nonempty and of the same length"</span><span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">known</span><span class="p">,</span> <span class="n">observed</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">known</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">known</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">!=</span> <span class="n">observed</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">missing</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no fixing for </span><span class="si">{</span><span class="n">observed</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">missing</span><span class="p">)]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">rates</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">growth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">rates</span> <span class="o">*</span> <span class="n">weights</span> <span class="o">/</span> <span class="n">basis</span><span class="p">))</span>
+    <span class="n">rate</span> <span class="o">=</span> <span class="p">(</span><span class="n">growth</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">basis</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weights</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">CompoundedRate</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="nb">float</span><span class="p">((</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span> <span class="o">/</span> <span class="n">basis</span><span class="p">,</span> <span class="n">days</span><span class="p">,</span> <span class="n">observed</span><span class="p">,</span> <span class="n">rates</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">basis</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="overnight_forwards">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.overnight_forwards">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">overnight_forwards</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">valuation_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">holidays</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">basis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">360</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The overnight rates a curve implies for each business day in ``[start, end)``.</span>
+
+<span class="sd">    Day :math:`i`'s forward rate is</span>
+<span class="sd">    :math:`(P(t_i)/P(t_{i+1}) - 1) B / n_i`, with times in ACT/365F years</span>
+<span class="sd">    from `valuation_date` (default `start`). Compounding them telescopes</span>
+<span class="sd">    to :math:`P(t_0)/P(t_n)`, so the expected compounded-in-arrears coupon</span>
+<span class="sd">    is the curve's simple forward rate over the period.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    curve : YieldCurve or float</span>
+<span class="sd">    start, end : date-like</span>
+<span class="sd">        The period; `end` must be a business day.</span>
+<span class="sd">    valuation_date : date-like, optional</span>
+<span class="sd">    holidays : array-like of date-likes, optional</span>
+<span class="sd">    basis : int</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dates : ndarray of datetime64[D]</span>
+<span class="sd">        The business days.</span>
+<span class="sd">    rates : ndarray</span>
+<span class="sd">        Their implied overnight rates, ready for :func:`compounded_in_arrears`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.fixed_income.core.base import FlatCurve</span>
+<span class="sd">    &gt;&gt;&gt; curve = FlatCurve(0.04)</span>
+<span class="sd">    &gt;&gt;&gt; r = compounded_in_arrears(*overnight_forwards(curve, "2025-01-02", "2025-04-02"), "2025-01-02", "2025-04-02")</span>
+<span class="sd">    &gt;&gt;&gt; P = curve.discount(np.array([0.0, 90 / 365]))</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(r.rate - (P[0] / P[1] - 1) * 360 / 90) &lt; 1e-14)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">hol</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"datetime64[D]"</span><span class="p">)</span> <span class="k">if</span> <span class="n">holidays</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">holidays</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">start</span><span class="p">)[()],</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">end</span><span class="p">)[()]</span>
+    <span class="n">days</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">_business_days</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">hol</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">s</span> <span class="k">if</span> <span class="n">valuation_date</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">valuation_date</span><span class="p">)[()]</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">year_fraction</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">e</span><span class="p">),</span> <span class="n">DayCount</span><span class="o">.</span><span class="n">ACT_365F</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">days</span><span class="p">,</span> <span class="p">(</span><span class="n">P</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">P</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">basis</span> <span class="o">/</span> <span class="n">weights</span></div>
 
 </pre></div>
 
@@ -612,9 +944,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -634,7 +966,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -647,7 +979,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

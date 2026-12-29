@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/options';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/options.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -366,6 +395,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
         
       </div>
@@ -387,6 +427,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="integrators.html">financialkit.integrators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">financialkit.datasets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time_value.html">financialkit.time_value</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fixed_income.html">financialkit.fixed_income</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">financialkit.options</a></li>
@@ -438,7 +479,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -472,11 +513,14 @@ Garman-Kohlhagen for currencies, all broadcasting over array inputs;
 put-call parity and Merton’s no-arbitrage bounds; analytic Greeks checked
 against finite differences, and a discretely rebalanced delta hedge on
 paths from <a class="reference internal" href="integrators.html#financialkit.integrators.gbm_paths" title="financialkit.integrators.gbm_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.integrators.gbm_paths()</span></code></a>; implied volatility
-(<code class="docutils literal notranslate"><span class="pre">scipy.optimize.brentq</span></code> after a bounds check), the
-Brenner-Subrahmanyam approximation, the smile and the
-Breeden-Litzenberger density; Cox-Ross-Rubinstein, Rendleman-Bartter,
-Leisen-Reimer and Boyle trinomial trees with American early exercise,
-and the Barone-Adesi-Whaley approximation.</p>
+(safeguarded Newton, <code class="docutils literal notranslate"><span class="pre">scipy.optimize.brentq</span></code> or Jäckel’s “Let’s be
+rational” after a bounds check), the normal (Bachelier) implied
+volatility for negative prices, the Brenner-Subrahmanyam approximation,
+the smile, the Castagna-Mercurio vanna-volga FX smile and the
+Breeden-Litzenberger density; Haug-Haug-Lewis prices with discrete cash
+dividends; Cox-Ross-Rubinstein, Rendleman-Bartter, Leisen-Reimer and
+Boyle trinomial trees with American early exercise, and the
+Barone-Adesi-Whaley and Bjerksund-Stensland approximations.</p>
 <p id="module-financialkit.options">financialkit.options: vanilla option pricing, Greeks, implied volatility and lattices.</p>
 <p>Closed forms: Bachelier’s normal model, Black-Scholes-Merton with a
 dividend yield, Black-76 on forwards (the one implementation the rest of
@@ -484,12 +528,16 @@ financialkit calls) and Garman-Kohlhagen for currencies, all broadcasting
 over array inputs; put-call parity and Merton’s no-arbitrage bounds;
 analytic Greeks, checked against finite differences, and a simulated
 discrete delta hedge built on <a class="reference internal" href="integrators.html#financialkit.integrators.gbm_paths" title="financialkit.integrators.gbm_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.integrators.gbm_paths()</span></code></a>.
-Implied volatility by <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html#scipy.optimize.brentq" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.brentq()</span></code></a> after a bounds
-check, the Brenner-Subrahmanyam at-the-money shortcut, the smile, and the
-Breeden-Litzenberger risk-neutral density. Lattices: Cox-Ross-Rubinstein,
-Rendleman-Bartter and Leisen-Reimer binomial trees and Boyle’s trinomial
-tree (hand-written backward induction, with American early exercise and
-the exercise boundary), plus the Barone-Adesi-Whaley approximation.</p>
+Haug-Haug-Lewis prices for discrete cash dividends. Implied volatility by
+a vectorized safeguarded Newton solver, <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html#scipy.optimize.brentq" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.brentq()</span></code></a> or
+Jäckel’s “Let’s be rational” after a bounds check, the normal (Bachelier)
+implied volatility for negative prices, the Brenner-Subrahmanyam
+at-the-money shortcut, the smile, the Castagna-Mercurio vanna-volga FX
+smile, and the Breeden-Litzenberger risk-neutral density. Lattices:
+Cox-Ross-Rubinstein, Rendleman-Bartter and Leisen-Reimer binomial trees
+and Boyle’s trinomial tree (hand-written backward induction, with
+American early exercise and the exercise boundary), plus the
+Barone-Adesi-Whaley and Bjerksund-Stensland approximations.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="financialkit.options.AmericanApproximationResult">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">AmericanApproximationResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">european_price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical_price</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/core/base.html#AmericanApproximationResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.AmericanApproximationResult" title="Link to this definition">#</a></dt>
@@ -1069,6 +1117,56 @@ about a third of the probability on the middle branch.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.bachelier_implied_volatility">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">bachelier_implied_volatility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/implied_vol.html#bachelier_implied_volatility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.bachelier_implied_volatility" title="Link to this definition">#</a></dt>
+<dd><p>Normal (Bachelier) implied volatility, valid for negative forwards and strikes.</p>
+<p>Solves <code class="xref py py-func docutils literal notranslate"><span class="pre">bachelier_price()</span></code>
+for the absolute volatility <span class="math notranslate nohighlight">\(\sigma_N\)</span>. The time value
+<span class="math notranslate nohighlight">\(e^{rT}c - \max(F - K, 0) = \sigma_N\sqrt{T}\,[n(d) - |d|N(-|d|)]\)</span>
+is strictly increasing in <span class="math notranslate nohighlight">\(\sigma_N\)</span> and unbounded, so every price
+above the discounted intrinsic value has exactly one normal
+volatility. For an option on a futures price <code class="docutils literal notranslate"><span class="pre">F</span></code>, pass <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">F</span></code> and
+<code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">r</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>price</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Observed European option prices.</p></li>
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot (or futures price), strike, maturity, rate and dividend yield;
+<code class="docutils literal notranslate"><span class="pre">S</span></code> and <code class="docutils literal notranslate"><span class="pre">K</span></code> may be negative.</p></li>
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot (or futures price), strike, maturity, rate and dividend yield;
+<code class="docutils literal notranslate"><span class="pre">S</span></code> and <code class="docutils literal notranslate"><span class="pre">K</span></code> may be negative.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot (or futures price), strike, maturity, rate and dividend yield;
+<code class="docutils literal notranslate"><span class="pre">S</span></code> and <code class="docutils literal notranslate"><span class="pre">K</span></code> may be negative.</p></li>
+<li><p><strong>r</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot (or futures price), strike, maturity, rate and dividend yield;
+<code class="docutils literal notranslate"><span class="pre">S</span></code> and <code class="docutils literal notranslate"><span class="pre">K</span></code> may be negative.</p></li>
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot (or futures price), strike, maturity, rate and dividend yield;
+<code class="docutils literal notranslate"><span class="pre">S</span></code> and <code class="docutils literal notranslate"><span class="pre">K</span></code> may be negative.</p></li>
+<li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+<li><p><strong>tol</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Absolute tolerance on <span class="math notranslate nohighlight">\(\sigma_N\)</span>, relative to its size.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float or ndarray</em></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a maturity is not positive or a price is not above the
+    discounted intrinsic value.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>CME’s WTI options after 20 April 2020: futures at -10, a put struck
+at 0, normal volatility 15 dollars:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">bachelier_price</span><span class="p">(</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">"put"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">bachelier_implied_volatility</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">"put"</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>
+<span class="go">15.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.options.bachelier_price">
 <span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">bachelier_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/closed_form.html#bachelier_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.bachelier_price" title="Link to this definition">#</a></dt>
 <dd><p>Bachelier’s (1900) normal-model price of a European option.</p>
@@ -1079,7 +1177,8 @@ volatility <span class="math notranslate nohighlight">\(\sigma_N\)</span> (price
 \quad d = \frac{F - K}{\sigma_N \sqrt{T}},\]</div>
 <p>and the put follows from parity. At the money,
 <span class="math notranslate nohighlight">\(c = e^{-rT}\sigma_N\sqrt{T/(2\pi)}\)</span>. Bachelier’s own setting is
-<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">q</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">q</span> <span class="pre">=</span> <span class="pre">0</span></code>. Negative spots and strikes are valid in this model; at
+<code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">sigma_n</span> <span class="pre">=</span> <span class="pre">0</span></code> the price is the discounted intrinsic value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1141,6 +1240,57 @@ volatility <span class="math notranslate nohighlight">\(\sigma_N\)</span> (price
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.bjerksund_stensland">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">bjerksund_stensland</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/american.html#bjerksund_stensland"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.bjerksund_stensland" title="Link to this definition">#</a></dt>
+<dd><p>Approximate American option value by Bjerksund and Stensland (1993).</p>
+<p>The holder exercises a call the first time the spot reaches the flat
+trigger</p>
+<div class="math notranslate nohighlight">
+\[I = B_0 + (B_\infty - B_0)(1 - e^{h(T)}), \qquad
+h(T) = -(bT + 2\sigma\sqrt{T}) \frac{B_0}{B_\infty - B_0},\]</div>
+<p>with <span class="math notranslate nohighlight">\(B_\infty = \beta K / (\beta - 1)\)</span> the perpetual boundary and
+<span class="math notranslate nohighlight">\(B_0 = \max(K, rK/(r - b))\)</span> the boundary just before expiry, so
+the price is</p>
+<div class="math notranslate nohighlight">
+\[C = \alpha S^\beta - \alpha\phi(S, T, \beta, I, I)
++ \phi(S, T, 1, I, I) - \phi(S, T, 1, K, I)
+- K\phi(S, T, 0, I, I) + K\phi(S, T, 0, K, I),\]</div>
+<p>with <span class="math notranslate nohighlight">\(\alpha = (I - K) I^{-\beta}\)</span>. Because the policy is not
+optimal, the price is a lower bound on the true American value. A put
+is the call with spot and strike swapped, rate <code class="docutils literal notranslate"><span class="pre">q</span></code> and carry
+<code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">-</span> <span class="pre">r</span></code> (the put-call transformation).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>r</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Continuous dividend yield (cost of carry <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">r</span> <span class="pre">-</span> <span class="pre">q</span></code>).</p></li>
+<li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.AmericanApproximationResult" title="financialkit.options.core.base.AmericanApproximationResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmericanApproximationResult</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>AmericanApproximationResult</em> – <code class="docutils literal notranslate"><span class="pre">critical_price</span></code> is the trigger: exercise at or above it for a
+call, at or below it for a put.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A lower bound, within a few cents of a fine tree:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRRTree</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">bjerksund_stensland</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">"put"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tree</span> <span class="o">=</span> <span class="n">CRRTree</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">"put"</span><span class="p">,</span> <span class="n">american</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">price</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">european_price</span> <span class="o">&lt;</span> <span class="n">res</span><span class="o">.</span><span class="n">price</span> <span class="o">&lt;</span> <span class="n">tree</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.options.black76_price">
 <span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">black76_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">F</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/closed_form.html#black76_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.black76_price" title="Link to this definition">#</a></dt>
 <dd><p>Black’s (1976) price of a European option on a forward or futures price.</p>
@@ -1148,7 +1298,11 @@ volatility <span class="math notranslate nohighlight">\(\sigma_N\)</span> (price
 \[c = e^{-rT}[F N(d_1) - K N(d_2)], \quad
 p = e^{-rT}[K N(-d_2) - F N(-d_1)].\]</div>
 <p>This is the single Black-76 implementation in financialkit: caps,
-floors and swaptions in <a class="reference internal" href="interest_rate_models.html#module-financialkit.interest_rate_models" title="financialkit.interest_rate_models"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.interest_rate_models</span></code></a> call it.</p>
+floors and swaptions in <a class="reference internal" href="interest_rate_models.html#module-financialkit.interest_rate_models" title="financialkit.interest_rate_models"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.interest_rate_models</span></code></a> call it.
+At <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">0</span></code> it returns the discounted intrinsic value
+<span class="math notranslate nohighlight">\(e^{-rT}\max(\pm(F - K), 0)\)</span>; at <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">0</span></code> the call is the
+discounted forward. A negative forward or strike (possible for rates)
+raises <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>, since the lognormal model excludes it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1180,17 +1334,18 @@ floors and swaptions in <a class="reference internal" href="interest_rate_models
 <dt class="sig sig-object py" id="financialkit.options.black_d1_d2">
 <span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">black_d1_d2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">F</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/utils/common.html#black_d1_d2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.black_d1_d2" title="Link to this definition">#</a></dt>
 <dd><p>Black’s <span class="math notranslate nohighlight">\(d_{1,2} = [\ln(F/K) \pm \tfrac12 \sigma^2 T] / (\sigma\sqrt{T})\)</span>.</p>
+<p>When the total volatility <span class="math notranslate nohighlight">\(\sigma\sqrt{T}\)</span> is zero, both are
+their limits: <span class="math notranslate nohighlight">\(+\infty\)</span> in the money (<span class="math notranslate nohighlight">\(F &gt; K\)</span>),
+<span class="math notranslate nohighlight">\(-\infty\)</span> out of it and 0 at the money, so <span class="math notranslate nohighlight">\(N(d_{1,2})\)</span> is
+the probability of exercise, 1, 0 or 1/2. <code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">0</span></code> gives
+<span class="math notranslate nohighlight">\(-\infty\)</span> and <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">0</span></code> gives <span class="math notranslate nohighlight">\(+\infty\)</span>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>F</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity; <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">*</span> <span class="pre">sqrt(T)</span></code> must
-be positive.</p></li>
-<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity; <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">*</span> <span class="pre">sqrt(T)</span></code> must
-be positive.</p></li>
-<li><p><strong>sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity; <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">*</span> <span class="pre">sqrt(T)</span></code> must
-be positive.</p></li>
-<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity; <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">*</span> <span class="pre">sqrt(T)</span></code> must
-be positive.</p></li>
+<li><p><strong>F</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity, all non-negative.</p></li>
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity, all non-negative.</p></li>
+<li><p><strong>sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity, all non-negative.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Forward, strike, volatility and maturity, all non-negative.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1200,6 +1355,12 @@ be positive.</p></li>
 <dd class="field-odd"><p><strong>d1, d2</strong> (<em>ndarray</em>)</p>
 </dd>
 </dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span> <span class="o">=</span> <span class="n">black_d1_d2</span><span class="p">([</span><span class="mf">110.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">],</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d1</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">d2</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">([inf, 0.0, -inf], [inf, 0.0, -inf])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -1217,19 +1378,21 @@ be positive.</p></li>
 \epsilon = -\phi S T e^{-qT} N(\phi d_1), \quad
 \text{vanna} = -e^{-qT} n(d_1) \frac{d_2}{\sigma}, \quad
 \text{volga} = \mathcal{V} \frac{d_1 d_2}{\sigma}.\end{split}\]</div>
+<p>At <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">0</span></code> each Greek is its limit: the option is
+worth <span class="math notranslate nohighlight">\(e^{-rT}\max(\pm(F - K), 0)\)</span>, so away from the money delta
+is <span class="math notranslate nohighlight">\(\phi e^{-qT}\)</span> or 0 and gamma, vega, vanna and volga vanish.
+Exactly at the money the payoff has a kink: delta is the midpoint
+<span class="math notranslate nohighlight">\(\phi e^{-qT}/2\)</span>, gamma is <span class="math notranslate nohighlight">\(+\infty\)</span>, and at <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">0</span></code>
+theta is <span class="math notranslate nohighlight">\(-\infty\)</span>. <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">0</span></code> are handled the same
+way; negative <code class="docutils literal notranslate"><span class="pre">S</span></code>, <code class="docutils literal notranslate"><span class="pre">K</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code> or <code class="docutils literal notranslate"><span class="pre">sigma</span></code> raise <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years, positive), risk-free rate and
-volatility (positive).</p></li>
-<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years, positive), risk-free rate and
-volatility (positive).</p></li>
-<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years, positive), risk-free rate and
-volatility (positive).</p></li>
-<li><p><strong>r</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years, positive), risk-free rate and
-volatility (positive).</p></li>
-<li><p><strong>sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years, positive), risk-free rate and
-volatility (positive).</p></li>
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>r</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
+<li><p><strong>sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity (years), risk-free rate and volatility.</p></li>
 <li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Continuous dividend yield.</p></li>
 <li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
 </ul>
@@ -1261,7 +1424,9 @@ p = K e^{-rT} N(-d_2) - S e^{-qT} N(-d_1),\]</div>
 <p>with <span class="math notranslate nohighlight">\(d_{1,2} = [\ln(S/K) + (r - q \pm \sigma^2/2) T] / (\sigma\sqrt{T})\)</span>.
 Black and Scholes (1973) derived it for <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">0</span></code>; Merton (1973) added
 the continuous dividend yield. At <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">0</span></code> it returns
-the discounted intrinsic value of the forward.</p>
+the discounted intrinsic value of the forward, and at <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">0</span></code> the
+limit of a worthless stock. A negative <code class="docutils literal notranslate"><span class="pre">S</span></code>, <code class="docutils literal notranslate"><span class="pre">K</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code> or <code class="docutils literal notranslate"><span class="pre">sigma</span></code>
+raises <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1366,6 +1531,65 @@ by the formula and is accepted for a uniform signature).</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.bump_greek">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">bump_greek</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pricer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrt</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/utils/common.html#bump_greek"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.bump_greek" title="Link to this definition">#</a></dt>
+<dd><p>Sensitivity of any pricer to any of its inputs, by central finite differences.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pricer(*args,</span> <span class="pre">**kwargs)</span></code> is re-evaluated with inputs bumped up and
+down. <cite>wrt</cite> names a parameter of the pricer (<code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;sigma&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;H&quot;</span></code>, …) or an attribute of a model argument (<code class="docutils literal notranslate"><span class="pre">&quot;model.v0&quot;</span></code>,
+bumped on a copy, so the caller’s model is untouched). One name gives
+<span class="math notranslate nohighlight">\((V_+ - V_-)/(2h)\)</span>; a pair gives a second derivative,
+<span class="math notranslate nohighlight">\((V_+ - 2V_0 + V_-)/h^2\)</span> when both names are the same (gamma,
+volga) and <span class="math notranslate nohighlight">\((V_{++} - V_{+-} - V_{-+} + V_{--})/(4 h_1 h_2)\)</span> when
+they differ (vanna). The bias is <span class="math notranslate nohighlight">\(O(h^2)\)</span> (Glasserman 2004,
+Sec. 7.1). Theta is minus the derivative in <code class="docutils literal notranslate"><span class="pre">&quot;T&quot;</span></code>.</p>
+<p>A pricer may return a number, an array (over a strike vector, say) or
+a result with an <code class="docutils literal notranslate"><span class="pre">estimate</span></code> attribute, such as
+<a class="reference internal" href="monte_carlo.html#financialkit.monte_carlo.MonteCarloResult" title="financialkit.monte_carlo.MonteCarloResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MonteCarloResult</span></code></a>. If it takes an
+<code class="docutils literal notranslate"><span class="pre">rng</span></code> argument, every evaluation gets the same integer seed (drawn
+once from a generator or <code class="docutils literal notranslate"><span class="pre">None</span></code>, used as given if already an
+integer), so the bumped prices share their random numbers and the
+difference has variance <span class="math notranslate nohighlight">\(O(1)\)</span> rather than <span class="math notranslate nohighlight">\(O(h^{-2})\)</span>
+(Glasserman 2004, Sec. 7.1.2). Only the difference of the estimates is
+returned, not its standard error. Under common random numbers the
+estimate is only as smooth in the input as the simulated payoff, so
+give a payoff with a jump (a discretely monitored barrier, a digital) a
+larger bump.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pricer</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/constants.html#Ellipsis" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span>) – Any function returning a price.</p></li>
+<li><p><strong>wrt</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>) – Input to differentiate in, or two inputs for a second derivative.</p></li>
+<li><p><strong>*args</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span>) – Arguments of <code class="docutils literal notranslate"><span class="pre">pricer</span></code>, positional or by name.</p></li>
+<li><p><strong>**kwargs</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span>) – Arguments of <code class="docutils literal notranslate"><span class="pre">pricer</span></code>, positional or by name.</p></li>
+<li><p><strong>h</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Bump size, or a bump per name in <cite>wrt</cite>.</p></li>
+<li><p><strong>relative</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Read <cite>h</cite> as a fraction of the input’s value rather than an
+absolute bump.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float or ndarray</em> – The derivative, shaped like the price.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>wrt</cite> is not one or two names or names no parameter of
+    <cite>pricer</cite>, or a bump is zero.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Black-Scholes delta and gamma of Hull’s (10th ed.) Example 19.1 call:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">black_scholes_price</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">bump_greek</span><span class="p">(</span><span class="n">black_scholes_price</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">0.3846</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.522</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">bump_greek</span><span class="p">(</span><span class="n">black_scholes_price</span><span class="p">,</span> <span class="p">(</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">),</span> <span class="mf">49.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">0.3846</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.066</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.options.delta_hedge">
 <span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">delta_hedge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_rebalance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hedge_sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/hedging.html#delta_hedge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.delta_hedge" title="Link to this definition">#</a></dt>
 <dd><p>Simulate a short option hedged with the Black-Scholes delta.</p>
@@ -1380,13 +1604,13 @@ by the formula and is accepted for a uniform signature).</p></li>
 <li><p><strong>n_rebalance</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of equally spaced hedge rebalances (the hedge is set at
 time 0 and adjusted at each later date before <code class="docutils literal notranslate"><span class="pre">T</span></code>).</p></li>
 <li><p><strong>n_paths</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of simulated paths.</p></li>
-<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Real-world drift of the stock; defaults to the risk-neutral
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Real-world drift of the stock; defaults to the risk-neutral
 <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">-</span> <span class="pre">q</span></code>.</p></li>
 <li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Continuous dividend yield, paid to the stock holder.</p></li>
 <li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
-<li><p><strong>hedge_sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Volatility used to price and delta-hedge the option; defaults to
+<li><p><strong>hedge_sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Volatility used to price and delta-hedge the option; defaults to
 <code class="docutils literal notranslate"><span class="pre">sigma</span></code>. A mismatch shows the cost of hedging at the wrong vol.</p></li>
-<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>)</p></li>
+<li><p><strong>rng</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>]</span>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1405,11 +1629,60 @@ time 0 and adjusted at each later date before <code class="docutils literal notr
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.discrete_dividend_price">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">discrete_dividend_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dividend_times</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dividends</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/dividends.html#discrete_dividend_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.discrete_dividend_price" title="Link to this definition">#</a></dt>
+<dd><p>Haug-Haug-Lewis (2003) price of a European option with discrete cash dividends.</p>
+<p>Integrates the price just after each dividend over the log-normal
+distribution of the spot just before it, by Gauss-Legendre quadrature
+on six segments of <span class="math notranslate nohighlight">\(z \in [-9, 9]\)</span>, split at the kinks and at
+<span class="math notranslate nohighlight">\(z = 0, \pm 4.5\)</span>, with <code class="docutils literal notranslate"><span class="pre">n_nodes</span></code> nodes each (the cost is
+<code class="docutils literal notranslate"><span class="pre">(6</span> <span class="pre">n_nodes)</span> <span class="pre">**</span> <span class="pre">m</span></code> for <code class="docutils literal notranslate"><span class="pre">m</span></code> dividends). The spot after a dividend is
+<span class="math notranslate nohighlight">\(\max(S_{t_i^-} - D_i, 0)\)</span>, so a stock that cannot pay is
+liquidated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot and strike, broadcast together.</p></li>
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot and strike, broadcast together.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Maturity (years), risk-free rate and volatility of the stock between
+dividends.</p></li>
+<li><p><strong>r</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Maturity (years), risk-free rate and volatility of the stock between
+dividends.</p></li>
+<li><p><strong>sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Maturity (years), risk-free rate and volatility of the stock between
+dividends.</p></li>
+<li><p><strong>dividend_times</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Ex-dividend times in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">T]</span></code>, increasing. Times after <code class="docutils literal notranslate"><span class="pre">T</span></code> are
+ignored.</p></li>
+<li><p><strong>dividends</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Non-negative cash amounts.</p></li>
+<li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+<li><p><strong>n_nodes</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Gauss-Legendre nodes per segment.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float or ndarray</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A dividend paid at expiry turns a call struck at <code class="docutils literal notranslate"><span class="pre">K</span></code> into a call
+struck at <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">+</span> <span class="pre">D</span></code>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">discrete_dividend_price</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">black_scholes_price</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">104.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.options.finite_difference_greeks">
 <span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">finite_difference_greeks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pricer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/utils/common.html#finite_difference_greeks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.finite_difference_greeks" title="Link to this definition">#</a></dt>
-<dd><p>Greeks by central finite differences of <code class="docutils literal notranslate"><span class="pre">pricer</span></code>.</p>
+<dd><p>All the Black-Scholes Greeks of <code class="docutils literal notranslate"><span class="pre">pricer</span></code> by central finite differences.</p>
 <p>Used to check analytic Greeks, and to get Greeks from any pricer with
-the <code class="docutils literal notranslate"><span class="pre">pricer(S,</span> <span class="pre">K,</span> <span class="pre">T,</span> <span class="pre">r,</span> <span class="pre">sigma,</span> <span class="pre">q,</span> <span class="pre">option_type)</span></code> signature.</p>
+the <code class="docutils literal notranslate"><span class="pre">pricer(S,</span> <span class="pre">K,</span> <span class="pre">T,</span> <span class="pre">r,</span> <span class="pre">sigma,</span> <span class="pre">q,</span> <span class="pre">option_type)</span></code> signature. Each Greek
+is one <a class="reference internal" href="#financialkit.options.bump_greek" title="financialkit.options.bump_greek"><code class="xref py py-func docutils literal notranslate"><span class="pre">bump_greek()</span></code></a>; call that directly for other pricers, other
+parameters or Monte Carlo pricers.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1456,6 +1729,46 @@ the <code class="docutils literal notranslate"><span class="pre">pricer(S,</span
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">forward_price</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
 <span class="go">105.1271</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.fx_pillar_strikes">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">fx_pillar_strikes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol_25p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol_atm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol_25c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/vanna_volga.html#fx_pillar_strikes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.fx_pillar_strikes" title="Link to this definition">#</a></dt>
+<dd><p>Strikes of the 25-delta put, the delta-neutral straddle and the 25-delta call.</p>
+<p>With spot deltas <span class="math notranslate nohighlight">\(\pm e^{-r_f T} N(\pm d_1) = \pm 1/4\)</span> (Castagna
+and Mercurio’s convention),</p>
+<div class="math notranslate nohighlight">
+\[K_{1,3} = S e^{\mp\alpha\sigma_{1,3}\sqrt{T} + (r_d - r_f + \sigma_{1,3}^2/2)T},
+\quad K_2 = S e^{(r_d - r_f + \sigma_2^2/2)T},
+\quad \alpha = -N^{-1}\!\left(\tfrac14 e^{r_f T}\right).\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>r_d</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>r_f</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>vol_25p</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Volatilities of the 25-delta put, the at-the-money straddle and the
+25-delta call.</p></li>
+<li><p><strong>vol_atm</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Volatilities of the 25-delta put, the at-the-money straddle and the
+25-delta call.</p></li>
+<li><p><strong>vol_25c</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Volatilities of the 25-delta put, the at-the-money straddle and the
+25-delta call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray, shape (3,)</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="n">fx_pillar_strikes</span><span class="p">(</span><span class="mf">1.20</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.105</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.098</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">K</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.20</span> <span class="o">*</span> <span class="mf">1.005</span> <span class="o">&lt;</span> <span class="n">K</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1533,8 +1846,8 @@ sigma = 12%.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="financialkit.options.implied_volatility">
-<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">implied_volatility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/implied_vol.html#implied_volatility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.implied_volatility" title="Link to this definition">#</a></dt>
-<dd><p>Black-Scholes implied volatility by Brent’s method.</p>
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">implied_volatility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'newton'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/implied_vol.html#implied_volatility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.implied_volatility" title="Link to this definition">#</a></dt>
+<dd><p>Black-Scholes implied volatility, solved for all prices at once.</p>
 <p>For the Black-76 implied volatility of an option on a forward <code class="docutils literal notranslate"><span class="pre">F</span></code>,
 pass <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">F</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">r</span></code>.</p>
 <dl class="field-list simple">
@@ -1548,7 +1861,15 @@ pass <code class="docutils literal notranslate"><span class="pre">S</span> <span
 <li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Spot, strike, maturity, risk-free rate and dividend yield.</p></li>
 <li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
 <li><p><strong>tol</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Absolute tolerance on the volatility.</p></li>
-<li><p><strong>max_iter</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Iteration cap passed to <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html#scipy.optimize.brentq" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.brentq()</span></code></a>.</p></li>
+<li><p><strong>max_iter</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Iteration cap of the solver.</p></li>
+<li><p><strong>method</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;newton&quot;</span></code> (the default) runs the safeguarded Newton iteration on
+the whole array at once; <code class="docutils literal notranslate"><span class="pre">&quot;brentq&quot;</span></code> loops
+<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html#scipy.optimize.brentq" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.brentq()</span></code></a> over the elements. Both stop within
+<code class="docutils literal notranslate"><span class="pre">tol</span></code> of the root. <code class="docutils literal notranslate"><span class="pre">&quot;jaeckel&quot;</span></code> runs Jäckel’s “Let’s be
+rational” solver on the whole array: a rational initial guess and
+two Householder steps, accurate to machine precision, so <code class="docutils literal notranslate"><span class="pre">tol</span></code>
+and <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> are not used and prices too close to the bounds
+for the bracket of the other two methods are still resolved.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1558,14 +1879,23 @@ pass <code class="docutils literal notranslate"><span class="pre">S</span> <span
 <dd class="field-odd"><p><em>float or ndarray</em></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If any price lies outside Merton’s open no-arbitrage interval,
-    where no volatility can reproduce it.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If any maturity is not positive (at <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">0</span></code> every volatility gives
+    the intrinsic value, so none is implied), if any price lies outside
+    Merton’s open no-arbitrage interval, where no volatility can
+    reproduce it, or if a price is so close to a bound that its
+    volatility cannot be resolved in <code class="docutils literal notranslate"><span class="pre">[1e-8,</span> <span class="pre">1e4]</span></code> (not checked by
+    <code class="docutils literal notranslate"><span class="pre">&quot;jaeckel&quot;</span></code>), or for an unknown <code class="docutils literal notranslate"><span class="pre">method</span></code>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If the solver does not converge in <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> iterations.</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <p>Hull, 10th ed., Section 15.11: a call worth 1.875 with S = 21,
 K = 20, r = 10% and three months has an implied volatility of 23.5%.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">implied_volatility</span><span class="p">(</span><span class="mf">1.875</span><span class="p">,</span> <span class="mf">21.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.235</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">implied_volatility</span><span class="p">(</span><span class="mf">1.875</span><span class="p">,</span> <span class="mf">21.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"jaeckel"</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
 <span class="go">0.235</span>
 </pre></div>
 </div>
@@ -1599,6 +1929,64 @@ Puts: <span class="math notranslate nohighlight">\(\max(K e^{-rT} - S e^{-qT}, 0
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">no_arbitrage_bounds</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">hi</span>
 <span class="go">(14.3894, 100.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.normalised_black_call">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">normalised_black_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/lets_be_rational.html#normalised_black_call"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.normalised_black_call" title="Link to this definition">#</a></dt>
+<dd><p>Normalised Black call <span class="math notranslate nohighlight">\(b(x, s) = c / \sqrt{FK}\)</span>, to full relative precision.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span>) – Log-moneyness <span class="math notranslate nohighlight">\(\ln(F/K)\)</span>.</p></li>
+<li><p><strong>s</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span>) – Total volatility <span class="math notranslate nohighlight">\(\sigma\sqrt{T} \ge 0\)</span>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>At the money <span class="math notranslate nohighlight">\(b = 2N(s/2) - 1\)</span>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">normalised_black_call</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.normalised_implied_volatility">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">normalised_implied_volatility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/lets_be_rational.html#normalised_implied_volatility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.normalised_implied_volatility" title="Link to this definition">#</a></dt>
+<dd><p>Invert the normalised Black call: the total volatility <span class="math notranslate nohighlight">\(s\)</span> with <span class="math notranslate nohighlight">\(b(x, s) = \beta\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span>) – Normalised call price <span class="math notranslate nohighlight">\(c / \sqrt{FK}\)</span>, strictly between the
+normalised intrinsic value and <span class="math notranslate nohighlight">\(e^{x/2}\)</span>.</p></li>
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span>) – Log-moneyness <span class="math notranslate nohighlight">\(\ln(F/K)\)</span>.</p></li>
+<li><p><strong>n_iter</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Householder iterations after the rational initial guess; Jäckel
+shows that two reach machine precision.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – Total volatility <span class="math notranslate nohighlight">\(\sigma\sqrt{T}\)</span>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">normalised_implied_volatility</span><span class="p">(</span><span class="n">normalised_black_call</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-15</span><span class="p">)</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1652,6 +2040,140 @@ the conversion (or reversal) that exploits it.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_density">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Breeden-Litzenberger'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_density" title="Link to this definition">#</a></dt>
+<dd><p>A risk-neutral density recovered from option prices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.DensityResult" title="financialkit.options.core.base.DensityResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">DensityResult</span></code></a></span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>label</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_exercise_boundary">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_exercise_boundary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'exercise</span> <span class="pre">boundary'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_exercise_boundary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_exercise_boundary" title="Link to this definition">#</a></dt>
+<dd><p>Early-exercise boundary of an American option on a lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.TreeResult" title="financialkit.options.core.base.TreeResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeResult</span></code></a></span>) – An American valuation (<code class="docutils literal notranslate"><span class="pre">american=True</span></code>).</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>label</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_greeks">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_greeks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">greeks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('delta',</span> <span class="pre">'gamma',</span> <span class="pre">'vega',</span> <span class="pre">'theta',</span> <span class="pre">'rho',</span> <span class="pre">'vanna')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_greeks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_greeks" title="Link to this definition">#</a></dt>
+<dd><p>One panel per Greek against spot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>S</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>) – Spot grid the Greeks were evaluated on.</p></li>
+<li><p><strong>greeks</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.Greeks" title="financialkit.options.core.base.Greeks"><code class="xref py py-class docutils literal notranslate"><span class="pre">Greeks</span></code></a></span>) – From <code class="xref py py-func docutils literal notranslate"><span class="pre">black_scholes_greeks()</span></code>.</p></li>
+<li><p><strong>names</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Fields of <a class="reference internal" href="#financialkit.options.Greeks" title="financialkit.options.core.base.Greeks"><code class="xref py py-class docutils literal notranslate"><span class="pre">Greeks</span></code></a> to plot.</p></li>
+<li><p><strong>axes</strong> (<em>array</em><em> of </em><em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – At least <code class="docutils literal notranslate"><span class="pre">len(names)</span></code> axes; a grid is created if omitted.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray of matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_hedge_pnl">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_hedge_pnl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_hedge_pnl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_hedge_pnl" title="Link to this definition">#</a></dt>
+<dd><p>Histogram of the terminal P&amp;L of a delta-hedged short option.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.HedgeResult" title="financialkit.options.core.base.HedgeResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">HedgeResult</span></code></a></span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>bins</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
+<li><p><strong>label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_option_value">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_option_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'value'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_option_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_option_value" title="Link to this definition">#</a></dt>
+<dd><p>Option value against spot, with the payoff at expiry for reference.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>S</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>) – Spot grid and option values on it.</p></li>
+<li><p><strong>values</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>) – Spot grid and option values on it.</p></li>
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Strike.</p></li>
+<li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – Axes to draw on; a new figure is created if omitted.</p></li>
+<li><p><strong>label</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_smile">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_smile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moneyness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_smile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_smile" title="Link to this definition">#</a></dt>
+<dd><p>Implied volatility against strike (or log-moneyness).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.SmileResult" title="financialkit.options.core.base.SmileResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SmileResult</span></code></a></span>)</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>moneyness</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Plot against <span class="math notranslate nohighlight">\(\ln(K/F)\)</span> instead of the strike.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.plot_tree_convergence">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">plot_tree_convergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'tree'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/visualizers/plots.html#plot_tree_convergence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.plot_tree_convergence" title="Link to this definition">#</a></dt>
+<dd><p>Absolute pricing error of a lattice against a reference price, log-log.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_steps</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="stochastic_volatility.html#financialkit.stochastic_volatility.SVIFit.m" title="financialkit.stochastic_volatility.SVIFit.m"><em>m</em></a><em>,</em><em>)</em>) – Step counts and the lattice prices obtained with them.</p></li>
+<li><p><strong>prices</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="stochastic_volatility.html#financialkit.stochastic_volatility.SVIFit.m" title="financialkit.stochastic_volatility.SVIFit.m"><em>m</em></a><em>,</em><em>)</em>) – Step counts and the lattice prices obtained with them.</p></li>
+<li><p><strong>reference</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Exact (or converged) price.</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></li>
+<li><p><strong>label</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>matplotlib.axes.Axes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="financialkit.options.put_call_parity">
 <span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">put_call_parity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/parity.html#put_call_parity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.put_call_parity" title="Link to this definition">#</a></dt>
 <dd><p>The other leg of a European call-put pair, by put-call parity.</p>
@@ -1679,6 +2201,93 @@ the conversion (or reversal) that exploits it.</p>
 r = 10% and six months implies a 0.81 put.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">put_call_parity</span><span class="p">(</span><span class="mf">4.7594</span><span class="p">,</span> <span class="mf">42.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
 <span class="go">0.81</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.vanna_volga_price">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">vanna_volga_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pillar_strikes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pillar_vols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'call'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/vanna_volga.html#vanna_volga_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.vanna_volga_price" title="Link to this definition">#</a></dt>
+<dd><p>Castagna-Mercurio (2007) vanna-volga price of a European FX option.</p>
+<p>The Garman-Kohlhagen price at the middle pillar volatility, corrected
+by the market cost of the three-option hedge that matches the option’s
+vega, vanna and volga (see the module docstring). It reproduces the
+three pillar quotes exactly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>K</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Strikes.</p></li>
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>r_d</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>r_f</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>pillar_strikes</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Increasing pillar strikes <span class="math notranslate nohighlight">\(K_1 &lt; K_2 &lt; K_3\)</span>, usually from
+<a class="reference internal" href="#financialkit.options.fx_pillar_strikes" title="financialkit.options.fx_pillar_strikes"><code class="xref py py-func docutils literal notranslate"><span class="pre">fx_pillar_strikes()</span></code></a>.</p></li>
+<li><p><strong>pillar_vols</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Market volatilities at the pillars.</p></li>
+<li><p><strong>option_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float or ndarray</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A flat smile leaves Garman-Kohlhagen unchanged:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pillars</span> <span class="o">=</span> <span class="n">fx_pillar_strikes</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">vanna_volga_price</span><span class="p">(</span><span class="mf">1.25</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">pillars</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">garman_kohlhagen_price</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="financialkit.options.vanna_volga_smile">
+<span class="sig-prename descclassname"><span class="pre">financialkit.options.</span></span><span class="sig-name descname"><span class="pre">vanna_volga_smile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">strikes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pillar_strikes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pillar_vols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'price'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/financialkit/options/systems/vanna_volga.html#vanna_volga_smile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.options.vanna_volga_smile" title="Link to this definition">#</a></dt>
+<dd><p>The vanna-volga implied-volatility smile.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>strikes</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Strikes at which to read the smile.</p></li>
+<li><p><strong>S</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>T</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>r_d</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>r_f</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spot, maturity and the domestic and foreign rates.</p></li>
+<li><p><strong>pillar_strikes</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Increasing pillar strikes and their market volatilities.</p></li>
+<li><p><strong>pillar_vols</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.ArrayLike" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></span>) – Increasing pillar strikes and their market volatilities.</p></li>
+<li><p><strong>method</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <p><code class="docutils literal notranslate"><span class="pre">&quot;price&quot;</span></code> inverts <a class="reference internal" href="#financialkit.options.vanna_volga_price" title="financialkit.options.vanna_volga_price"><code class="xref py py-func docutils literal notranslate"><span class="pre">vanna_volga_price()</span></code></a> (out-of-the-money
+options: puts below the forward, calls above); the others are
+Castagna and Mercurio’s approximations, the first a quadratic in
+<span class="math notranslate nohighlight">\(\ln K\)</span> and the second</p>
+<div class="math notranslate nohighlight">
+\[\sigma(K) \approx \sigma_2 + \frac{-\sigma_2 + \sqrt{\sigma_2^2
++ d_1 d_2 (2\sigma_2 D_1 + D_2)}}{d_1 d_2},\]</div>
+<p>with <span class="math notranslate nohighlight">\(D_1 = \sum_i y_i\sigma_i - \sigma_2\)</span> and
+<span class="math notranslate nohighlight">\(D_2 = \sum_i y_i d_1(K_i) d_2(K_i)(\sigma_i - \sigma_2)^2\)</span>, all
+<span class="math notranslate nohighlight">\(d\)</span>’s at <span class="math notranslate nohighlight">\(\sigma_2\)</span>. Where the square root’s argument is
+negative, far in the wings, it returns <code class="docutils literal notranslate"><span class="pre">nan</span></code>.</p>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#financialkit.options.SmileResult" title="financialkit.options.core.base.SmileResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SmileResult</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>SmileResult</em></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>All three methods return the quotes at the pillars:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">vols</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.105</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.098</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pillars</span> <span class="o">=</span> <span class="n">fx_pillar_strikes</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">*</span><span class="n">vols</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">vanna_volga_smile</span><span class="p">(</span><span class="n">pillars</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">pillars</span><span class="p">,</span> <span class="n">vols</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">vols</span><span class="p">,</span> <span class="n">vols</span><span class="p">))</span>
+<span class="gp">... </span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"first_order"</span><span class="p">,</span> <span class="s2">"second_order"</span><span class="p">)]</span>
+<span class="go">[True, True, True]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1720,7 +2329,7 @@ r = 10% and six months implies a 0.81 put.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1806,24 +2415,40 @@ r = 10% and six months implies a 0.81 put.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.TrinomialTree.probabilities"><code class="docutils literal notranslate"><span class="pre">TrinomialTree.probabilities()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.bachelier_implied_volatility"><code class="docutils literal notranslate"><span class="pre">bachelier_implied_volatility()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.bachelier_price"><code class="docutils literal notranslate"><span class="pre">bachelier_price()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.barone_adesi_whaley"><code class="docutils literal notranslate"><span class="pre">barone_adesi_whaley()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.bjerksund_stensland"><code class="docutils literal notranslate"><span class="pre">bjerksund_stensland()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.black76_price"><code class="docutils literal notranslate"><span class="pre">black76_price()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.black_d1_d2"><code class="docutils literal notranslate"><span class="pre">black_d1_d2()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.black_scholes_greeks"><code class="docutils literal notranslate"><span class="pre">black_scholes_greeks()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.black_scholes_price"><code class="docutils literal notranslate"><span class="pre">black_scholes_price()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.breeden_litzenberger_density"><code class="docutils literal notranslate"><span class="pre">breeden_litzenberger_density()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.brenner_subrahmanyam_vol"><code class="docutils literal notranslate"><span class="pre">brenner_subrahmanyam_vol()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.bump_greek"><code class="docutils literal notranslate"><span class="pre">bump_greek()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.delta_hedge"><code class="docutils literal notranslate"><span class="pre">delta_hedge()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.discrete_dividend_price"><code class="docutils literal notranslate"><span class="pre">discrete_dividend_price()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.finite_difference_greeks"><code class="docutils literal notranslate"><span class="pre">finite_difference_greeks()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.forward_price"><code class="docutils literal notranslate"><span class="pre">forward_price()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.fx_pillar_strikes"><code class="docutils literal notranslate"><span class="pre">fx_pillar_strikes()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.garman_kohlhagen_price"><code class="docutils literal notranslate"><span class="pre">garman_kohlhagen_price()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.implied_vol_smile"><code class="docutils literal notranslate"><span class="pre">implied_vol_smile()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.implied_volatility"><code class="docutils literal notranslate"><span class="pre">implied_volatility()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.no_arbitrage_bounds"><code class="docutils literal notranslate"><span class="pre">no_arbitrage_bounds()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.normalised_black_call"><code class="docutils literal notranslate"><span class="pre">normalised_black_call()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.normalised_implied_volatility"><code class="docutils literal notranslate"><span class="pre">normalised_implied_volatility()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.parity_residual"><code class="docutils literal notranslate"><span class="pre">parity_residual()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.payoff"><code class="docutils literal notranslate"><span class="pre">payoff()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_density"><code class="docutils literal notranslate"><span class="pre">plot_density()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_exercise_boundary"><code class="docutils literal notranslate"><span class="pre">plot_exercise_boundary()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_greeks"><code class="docutils literal notranslate"><span class="pre">plot_greeks()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_hedge_pnl"><code class="docutils literal notranslate"><span class="pre">plot_hedge_pnl()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_option_value"><code class="docutils literal notranslate"><span class="pre">plot_option_value()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_smile"><code class="docutils literal notranslate"><span class="pre">plot_smile()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.plot_tree_convergence"><code class="docutils literal notranslate"><span class="pre">plot_tree_convergence()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.put_call_parity"><code class="docutils literal notranslate"><span class="pre">put_call_parity()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.vanna_volga_price"><code class="docutils literal notranslate"><span class="pre">vanna_volga_price()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financialkit.options.vanna_volga_smile"><code class="docutils literal notranslate"><span class="pre">vanna_volga_smile()</span></code></a></li>
 </ul>
   </nav></div>
 
@@ -1848,9 +2473,9 @@ r = 10% and six months implies a 0.81 put.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1870,7 +2495,7 @@ r = 10% and six months implies a 0.81 put.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1883,7 +2508,7 @@ r = 10% and six months implies a 0.81 put.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

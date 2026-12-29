@@ -29,7 +29,7 @@ surplus has a local minimum at today's rates. Assets that straddle the
 liabilities satisfy the third condition. Assets bunched inside them do
 not.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-34
+.. GENERATED FROM PYTHON SOURCE LINES 15-35
 
 .. code-block:: Python
 
@@ -51,6 +51,7 @@ not.
             f"D {res.duration_assets:.3f} vs {res.duration_liabilities:.3f}, "
             f"C {res.convexity_assets:.1f} vs {res.convexity_liabilities:.1f}, Redington: {res.redington_satisfied}"
         )
+    assert straddle.redington_satisfied and not inside.redington_satisfied
 
 
 
@@ -66,18 +67,20 @@ not.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 Surplus under parallel shifts
 -----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-45
+.. GENERATED FROM PYTHON SOURCE LINES 38-48
 
 .. code-block:: Python
 
 
     fig, ax = plt.subplots()
     shifts = np.linspace(-0.03, 0.03, 61)
+    assert np.all(straddle.surplus(shifts) > -1e-9)  # a minimum at today's rates
+    assert np.all(inside.surplus(shifts) < 1e-9) and inside.surplus(shifts).min() < -1.0  # a maximum
     plot_surplus(straddle, shifts, ax=ax)
     plot_surplus(inside, shifts, ax=ax)
     ax.legend(["assets straddle liabilities", "_", "assets inside liabilities"])
@@ -98,7 +101,7 @@ Surplus under parallel shifts
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.029 seconds)
+   **Total running time of the script:** (0 minutes 0.030 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_immunization_plot_01_redington_immunization.py:

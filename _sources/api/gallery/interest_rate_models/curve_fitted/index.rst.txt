@@ -6,8 +6,9 @@ Curve-fitted models
 -------------------
 
 Arbitrage-free models that take today's yield curve as an input: Ho-Lee,
-Hull-White and the Black-Derman-Toy tree, and the convexity gap between
-futures and forward rates that they predict.
+Hull-White and the Black-Derman-Toy tree, the convexity gap between
+futures and forward rates that they predict, and Hull-White's trinomial
+tree for callable bonds and the option-adjusted spread.
 
 
 .. raw:: html
@@ -89,6 +90,40 @@ futures and forward rates that they predict.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hull-White fits today&#x27;s curve by construction, which leaves the mean reversion a and volatility \sigma to be chosen. In practice they are fitted to the options the model will hedge: caps, quoted as flat Black volatilities, and swaptions, quoted as Black volatilities of the forward swap rate. Each quote becomes a price with Black&#x27;s formula, and scipy.optimize.least_squares matches the model&#x27;s prices (caplets as puts on zero-coupon bonds, swaptions by Jamshidian&#x27;s decomposition), each error divided by its Black vega so the fit is in volatility points.">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/curve_fitted/images/thumb/sphx_glr_plot_05_hull_white_calibration_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/curve_fitted/plot_05_hull_white_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hull-White calibrated to caps and swaptions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hull and White (1994) built their model as a trinomial tree. The rate deviation sits on a grid j\Delta x, \Delta x = \sigma\sqrt{3\Delta t}, its branch probabilities match the mean reversion, and at |j| = j_{max} the branching turns inward, so the tree stops widening. A shift per time step, fitted by forward induction, makes the tree reprice today&#x27;s curve.">
+
+.. only:: html
+
+  .. image:: /api/gallery/interest_rate_models/curve_fitted/images/thumb/sphx_glr_plot_06_callable_bond_oas_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interest_rate_models/curve_fitted/plot_06_callable_bond_oas`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hull-White trinomial tree: callable bonds and the option-adjusted spread</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -103,4 +138,6 @@ futures and forward rates that they predict.
    /api/gallery/interest_rate_models/curve_fitted/plot_02_hull_white
    /api/gallery/interest_rate_models/curve_fitted/plot_03_black_derman_toy
    /api/gallery/interest_rate_models/curve_fitted/plot_04_futures_convexity_adjustment
+   /api/gallery/interest_rate_models/curve_fitted/plot_05_hull_white_calibration
+   /api/gallery/interest_rate_models/curve_fitted/plot_06_callable_bond_oas
 

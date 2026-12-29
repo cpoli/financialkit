@@ -34,7 +34,7 @@ covariance with aggregate consumption growth,
 Assets that pay off when consumption is low are insurance and earn
 less.
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-49
+.. GENERATED FROM PYTHON SOURCE LINES 20-52
 
 
 
@@ -76,6 +76,9 @@ less.
     slope, intercept = np.polyfit(b_hat, R.mean(axis=0), 1)
     print(f"price of consumption risk: {slope:.5f} (true gamma sigma_c^2 = {gamma * sigma_c**2:.5f})")
     print(f"implied gamma: {slope / sigma_c**2:.1f}")
+    # Betas estimated from 400 noisy quarters bias the slope down a little:
+    # the cross-section recovers gamma = 30 to within 25%.
+    assert abs(slope / sigma_c**2 / gamma - 1) < 0.25
 
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(b_hat, R.mean(axis=0), "o", label="assets")
@@ -93,7 +96,7 @@ less.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.040 seconds)
+   **Total running time of the script:** (0 minutes 0.042 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_consumption_plot_02_breeden_ccapm.py:

@@ -29,12 +29,13 @@ normal's but lighter than a power law. The density is closed form in
 terms of a modified Bessel function. The clock's variance :math:`\nu`
 sets the excess kurtosis (:math:`3\nu/T`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-33
+.. GENERATED FROM PYTHON SOURCE LINES 15-36
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
+    from scipy.integrate import trapezoid
     from scipy.stats import norm
 
     from financialkit.stochastic_volatility import VarianceGammaModel
@@ -47,6 +48,8 @@ sets the excess kurtosis (:math:`3\nu/T`).
     for nu in (0.05, 0.2, 0.5):
         m = VarianceGammaModel(sigma=sigma, nu=nu, theta=0.0)
         plot_density(x, m.pdf(x, T), ax=ax1, label=f"nu = {nu}", log=True)
+        assert abs(trapezoid(m.pdf(x, T), x) - 1.0) < 1e-3
+        assert m.pdf(x[0], T) > norm.pdf(x[0], -0.5 * sigma**2 * T, sigma * np.sqrt(T))
     ax1.plot(x, norm.pdf(x, -0.5 * sigma**2 * T, sigma * np.sqrt(T)), "k--", lw=1, label="normal")
     ax1.set_ylim(1e-4, 20)
     ax1.legend()
@@ -65,23 +68,25 @@ sets the excess kurtosis (:math:`3\nu/T`).
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x115224ad0>
+    <matplotlib.legend.Legend object at 0x1200415b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-36
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
 
 Subordination: sampling and the density agree
 ---------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-41
+.. GENERATED FROM PYTHON SOURCE LINES 39-46
 
 .. code-block:: Python
 
 
     m = VarianceGammaModel(sigma=sigma, nu=0.2, theta=0.0)
     draws = m.sample_terminal(T, 100_000, rng=0)
-    print(f"sample excess kurtosis {np.mean((draws - draws.mean()) ** 4) / draws.var() ** 2 - 3:.2f}, theory 3 nu / T = {3 * 0.2 / T:.2f}")
+    kurtosis = np.mean((draws - draws.mean()) ** 4) / draws.var() ** 2 - 3
+    print(f"sample excess kurtosis {kurtosis:.2f}, theory 3 nu / T = {3 * 0.2 / T:.2f}")
+    assert abs(kurtosis - 3 * 0.2 / T) < 0.15
 
 
 
@@ -96,20 +101,24 @@ Subordination: sampling and the density agree
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-44
+.. GENERATED FROM PYTHON SOURCE LINES 47-49
 
 A symmetric smile
 -----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-52
+.. GENERATED FROM PYTHON SOURCE LINES 49-61
 
 .. code-block:: Python
 
 
     S, r = 100.0, 0.0
     K = S * np.exp(np.linspace(-0.4, 0.4, 21))
+    curvatures = []
     for nu in (0.05, 0.2, 0.5):
-        plot_smile(K, VarianceGammaModel(sigma, nu).implied_vol(S, K, T, r), forward=S, ax=ax2, label=f"nu = {nu}")
+        iv = VarianceGammaModel(sigma, nu).implied_vol(S, K, T, r)
+        curvatures.append(iv[0] + iv[-1] - 2 * iv[10])
+        plot_smile(K, iv, forward=S, ax=ax2, label=f"nu = {nu}")
+    assert curvatures[0] > 0 and np.all(np.diff(curvatures) > 0)
     fig.tight_layout()
 
     plt.show()
@@ -123,7 +132,7 @@ A symmetric smile
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.132 seconds)
+   **Total running time of the script:** (0 minutes 0.138 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_jumps_plot_02_madan_seneta_variance_gamma.py:

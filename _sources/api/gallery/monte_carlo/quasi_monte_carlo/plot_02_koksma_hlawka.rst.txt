@@ -93,7 +93,7 @@ The local discrepancy of one box
 Discrepancy falls faster for low-discrepancy points
 ---------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-57
+.. GENERATED FROM PYTHON SOURCE LINES 42-59
 
 .. code-block:: Python
 
@@ -104,8 +104,10 @@ Discrepancy falls faster for low-discrepancy points
         "Halton": lambda n: halton(n, 2, scramble=True, rng=n),
         "Sobol": lambda n: sobol(n, 2, rng=n),
     }
-    for name, gen in sets.items():
-        axes[1].loglog(ns, [star_discrepancy(gen(n)) for n in ns], "o-", label=name)
+    disc = {name: [star_discrepancy(gen(n)) for n in ns] for name, gen in sets.items()}
+    assert disc["Halton"][-1] < disc["random"][-1] / 3 and disc["Sobol"][-1] < disc["random"][-1] / 3
+    for name, d in disc.items():
+        axes[1].loglog(ns, d, "o-", label=name)
     axes[1].loglog(ns, 1 / np.sqrt(ns), "k:", label=r"$N^{-1/2}$")
     axes[1].loglog(ns, np.log(ns) ** 2 / ns / 4, "k--", label=r"$(\log N)^2 / N$")
     axes[1].set_xlabel("N")
@@ -121,26 +123,28 @@ Discrepancy falls faster for low-discrepancy points
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1123fc440>
+    <matplotlib.legend.Legend object at 0x1296d0350>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-62
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
 
 The bound holds and is tight up to a constant
 ---------------------------------------------
 :math:`f(x, y) = xy` has :math:`V_{HK} = 3` (the variations of
 :math:`x`, of :math:`y` and of the mixed term) and integral 1/4.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-72
+.. GENERATED FROM PYTHON SOURCE LINES 64-76
 
 .. code-block:: Python
 
 
     for name, gen in sets.items():
         err = [abs(np.mean(np.prod(gen(n), axis=1)) - 0.25) for n in ns]
+        bound = [koksma_hlawka_bound(gen(n), 3.0) for n in ns]
+        assert np.all(np.array(err) <= bound)
         (line,) = axes[2].loglog(ns, err, "o", label=f"{name} error")
-        axes[2].loglog(ns, [koksma_hlawka_bound(gen(n), 3.0) for n in ns], "-", color=line.get_color(), alpha=0.6)
+        axes[2].loglog(ns, bound, "-", color=line.get_color(), alpha=0.6)
     axes[2].set_xlabel("N")
     axes[2].set_title(r"errors (dots) under $V_{HK} D_N^*$ (lines)")
     axes[2].legend()
@@ -156,7 +160,7 @@ The bound holds and is tight up to a constant
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.164 seconds)
+   **Total running time of the script:** (0 minutes 0.282 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_quasi_monte_carlo_plot_02_koksma_hlawka.py:

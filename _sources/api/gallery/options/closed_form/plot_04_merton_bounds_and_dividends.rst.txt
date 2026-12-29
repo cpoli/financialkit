@@ -51,13 +51,14 @@ yield :math:`q`, which simply replaces :math:`S` by :math:`S e^{-qT}`.
 Hull's index option (Example 17.1)
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-28
+.. GENERATED FROM PYTHON SOURCE LINES 24-29
 
 .. code-block:: Python
 
 
     price = black_scholes_price(930.0, 900.0, 2 / 12, 0.08, 0.20, q=0.03)
     print(f"two-month call on an index yielding 3%: {price:.2f} (Hull: 51.83)")
+    assert abs(price - 51.83) < 0.005
 
 
 
@@ -72,7 +73,7 @@ Hull's index option (Example 17.1)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-35
+.. GENERATED FROM PYTHON SOURCE LINES 30-36
 
 Every Black-Scholes price lies inside Merton's bounds
 -----------------------------------------------------
@@ -81,7 +82,7 @@ As volatility goes to zero the price falls to the lower bound; as it
 grows without limit the call becomes worth the (dividend-adjusted)
 stock itself.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-47
+.. GENERATED FROM PYTHON SOURCE LINES 36-50
 
 .. code-block:: Python
 
@@ -92,7 +93,9 @@ stock itself.
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     axes[0].fill_between(S, lo, hi, color="0.9", label="no-arbitrage region")
     for sigma in (0.05, 0.3, 1.0, 3.0):
-        axes[0].plot(S, black_scholes_price(S, K, T, r, sigma, q), label=f"sigma = {sigma}")
+        c = black_scholes_price(S, K, T, r, sigma, q)
+        assert np.all((c >= lo - 1e-12) & (c <= hi + 1e-12))
+        axes[0].plot(S, c, label=f"sigma = {sigma}")
     axes[0].set_xlabel("spot S")
     axes[0].set_ylabel("call value")
     axes[0].legend()
@@ -111,23 +114,26 @@ stock itself.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116634ec0>
+    <matplotlib.legend.Legend object at 0x130908fe0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-50
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 Dividends lower calls and raise puts
 ------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-60
+.. GENERATED FROM PYTHON SOURCE LINES 53-66
 
 .. code-block:: Python
 
 
     yields = np.linspace(0.0, 0.10, 41)
-    axes[1].plot(yields, black_scholes_price(100.0, K, T, r, 0.25, yields), label="call")
-    axes[1].plot(yields, black_scholes_price(100.0, K, T, r, 0.25, yields, option_type="put"), label="put")
+    calls = black_scholes_price(100.0, K, T, r, 0.25, yields)
+    puts = black_scholes_price(100.0, K, T, r, 0.25, yields, option_type="put")
+    assert np.all(np.diff(calls) < 0) and np.all(np.diff(puts) > 0)
+    axes[1].plot(yields, calls, label="call")
+    axes[1].plot(yields, puts, label="put")
     axes[1].set_xlabel("dividend yield q")
     axes[1].set_ylabel("at-the-money value")
     axes[1].legend()
@@ -144,7 +150,7 @@ Dividends lower calls and raise puts
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.061 seconds)
+   **Total running time of the script:** (0 minutes 0.090 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_closed_form_plot_04_merton_bounds_and_dividends.py:

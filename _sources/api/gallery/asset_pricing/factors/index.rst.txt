@@ -6,8 +6,9 @@ Factor models
 -------------
 
 Estimating risk premia from the cross-section, the arbitrage argument
-for linear pricing, and factors built by sorting stocks on size, value
-and momentum.
+for linear pricing, factors built by sorting stocks on size, value,
+momentum, profitability and investment, and the multiple-testing hurdle
+for a new factor.
 
 
 .. raw:: html
@@ -89,6 +90,40 @@ and momentum.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rewriting the dividend discount model as M/B = \sum_t E[Y_t - dB_t]/(1 + r)^t / B shows that, holding price-to-book fixed, firms with higher profitability Y or lower investment dB must have higher expected returns. Eugene Fama and Kenneth French (2015) added two factors built from those characteristics to their three. RMW is robust minus weak operating profitability, and CMA is conservative minus aggressive investment. Each comes from a 2 x 3 sort on size and the characteristic. The five-factor model priced the profitability and investment anomalies, and HML became redundant: its average return was explained by its loadings on the other four.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/factors/images/thumb/sphx_glr_plot_05_fama_french_five_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/factors/plot_05_fama_french_five`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fama-French five factors</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="By 2012 more than 300 factors had been published as explaining the cross-section of expected returns, each with a t-statistic above 2. Campbell Harvey, Yan Liu and Heng Zhu (2016) pointed out that a 5% test applied 300 times will find about 15 factors by luck alone. Methods that control the family-wise error rate (Bonferroni, Holm) or the false discovery rate (Benjamini-Hochberg-Yekutieli, valid under any dependence) raise the hurdle. Their recommendation was that a new factor should clear a t-statistic of about 3.0.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/factors/images/thumb/sphx_glr_plot_06_harvey_liu_zhu_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/factors/plot_06_harvey_liu_zhu`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Harvey-Liu-Zhu: the factor zoo and multiple testing</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -103,4 +138,6 @@ and momentum.
    /api/gallery/asset_pricing/factors/plot_02_ross_apt
    /api/gallery/asset_pricing/factors/plot_03_fama_french
    /api/gallery/asset_pricing/factors/plot_04_carhart_momentum
+   /api/gallery/asset_pricing/factors/plot_05_fama_french_five
+   /api/gallery/asset_pricing/factors/plot_06_harvey_liu_zhu
 

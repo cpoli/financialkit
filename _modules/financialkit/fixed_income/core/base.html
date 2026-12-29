@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>financialkit.fixed_income.core.base &#8212; financialkit 0.1.0 documentation</title>
+    <title>financialkit.fixed_income.core.base &#8212; financialkit</title>
   
   
   
@@ -24,33 +24,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/fixed_income/core/base';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/fixed_income/core/base.html" />
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -78,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -93,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -104,7 +109,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -171,6 +176,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -182,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -194,14 +206,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -229,6 +241,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -238,10 +261,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -259,7 +282,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -302,6 +325,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -316,14 +346,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -350,6 +380,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -389,7 +430,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -418,7 +459,8 @@
 <span class="sd">Every term structure in this domain is a :class:`YieldCurve`: a function</span>
 <span class="sd">from maturity (years) to a continuously compounded zero rate, from which</span>
 <span class="sd">discount factors, Lutz forward rates and par yields follow by the same</span>
-<span class="sd">formulas whatever the curve's construction. Concrete curves are an</span>
+<span class="sd">formulas whatever the curve's construction. A :class:`MultiCurve` pairs a</span>
+<span class="sd">discount curve with a separate forecasting curve for a floating index. Concrete curves are an</span>
 <span class="sd">interpolated :class:`ZeroCurve` (bootstrapping), a :class:`FlatCurve`, and</span>
 <span class="sd">the parametric and spline curves in</span>
 <span class="sd">:mod:`financialkit.fixed_income.systems.curves`. Bonds, swaps and</span>
@@ -453,6 +495,10 @@
     <span class="s2">"KeyRateDurationResult"</span><span class="p">,</span>
     <span class="s2">"ImmunizationResult"</span><span class="p">,</span>
     <span class="s2">"SwapValuation"</span><span class="p">,</span>
+    <span class="s2">"MultiCurve"</span><span class="p">,</span>
+    <span class="s2">"CompoundedRate"</span><span class="p">,</span>
+    <span class="s2">"DeliveryBasis"</span><span class="p">,</span>
+    <span class="s2">"MBSCashFlows"</span><span class="p">,</span>
 <span class="p">]</span>
 
 
@@ -886,6 +932,191 @@
     <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
 <span class="w">    </span><span class="sd">"""str: ``"pay_fixed"``, ``"receive_fixed"``, ``"receive_foreign"`` or ``"pay_foreign"``."""</span></div>
 
+
+
+<div class="viewcode-block" id="MultiCurve">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MultiCurve">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultiCurve</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A discount curve and a forecasting curve for a floating index (Piterbarg, 2010).</span>
+
+<span class="sd">    A collateralized trade is discounted at the collateral (OIS) rate,</span>
+<span class="sd">    while its floating coupons are projected from the index's own curve:</span>
+<span class="sd">    the forward index rate over :math:`[t_1, t_2]` is</span>
+<span class="sd">    :math:`(P_f(t_1)/P_f(t_2) - 1)/(t_2 - t_1)` on the forecasting curve's</span>
+<span class="sd">    pseudo-discount factors :math:`P_f`. With the same curve in both</span>
+<span class="sd">    places this is the single-curve world, where a floating leg is worth</span>
+<span class="sd">    par.</span>
+<span class="sd">    """</span>
+
+    <span class="n">discount</span><span class="p">:</span> <span class="n">YieldCurve</span>
+<span class="w">    </span><span class="sd">"""YieldCurve: Discounts every cash flow (the OIS curve)."""</span>
+
+    <span class="n">forecast</span><span class="p">:</span> <span class="n">YieldCurve</span>
+<span class="w">    </span><span class="sd">"""YieldCurve: Projects the floating index (LIBOR, Euribor)."""</span>
+
+<div class="viewcode-block" id="MultiCurve.forecast_rate">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MultiCurve.forecast_rate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forecast_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Simply compounded forward index rate between `t1` and `t2`; broadcasts."""</span>
+        <span class="n">t1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">t2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">t2</span> <span class="o">&lt;=</span> <span class="n">t1</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"t2 must exceed t1"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">forecast</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">forecast</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">t2</span> <span class="o">-</span> <span class="n">t1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MultiCurve.float_leg">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MultiCurve.float_leg">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">float_leg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">float_freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Value of the floating leg per unit notional, :math:`\sum_i \alpha_i F_i P_d(t_i)`, for a swap starting now."""</span>
+        <span class="n">ends</span> <span class="o">=</span> <span class="n">_reset_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">float_freq</span><span class="p">)</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="n">ends</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">float_freq</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">forecast_rate</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">)</span> <span class="o">/</span> <span class="n">float_freq</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">discount</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">ends</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="MultiCurve.swap_rate">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MultiCurve.swap_rate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">swap_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">fixed_freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">float_freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Par rate of a spot-starting fixed-for-floating swap: floating leg over fixed annuity, both on the discount curve."""</span>
+        <span class="n">maturity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">float_leg</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">float_freq</span><span class="p">)</span> <span class="o">/</span> <span class="n">_annuity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">discount</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">fixed_freq</span><span class="p">)</span> <span class="k">for</span> <span class="n">T</span> <span class="ow">in</span> <span class="n">maturity</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">out</span> <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="MultiCurve.swap_value">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MultiCurve.swap_value">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">swap_value</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">notional</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fixed_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fixed_freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">float_freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">pay_fixed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SwapValuation</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Value of a swap on a reset date: the floating leg projected on `forecast`, both legs discounted on `discount`."""</span>
+        <span class="n">floating</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">float_leg</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">float_freq</span><span class="p">))</span>
+        <span class="n">fixed</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notional</span> <span class="o">*</span> <span class="n">fixed_rate</span> <span class="o">*</span> <span class="n">_annuity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">discount</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">fixed_freq</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">pay_fixed</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">floating</span> <span class="o">-</span> <span class="n">fixed</span><span class="p">,</span> <span class="n">floating</span><span class="p">,</span> <span class="n">fixed</span><span class="p">,</span> <span class="s2">"pay_fixed"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SwapValuation</span><span class="p">(</span><span class="n">fixed</span> <span class="o">-</span> <span class="n">floating</span><span class="p">,</span> <span class="n">fixed</span><span class="p">,</span> <span class="n">floating</span><span class="p">,</span> <span class="s2">"receive_fixed"</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reset_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">freq</span> <span class="o">-</span> <span class="nb">round</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">freq</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"maturity must be a whole number of periods (the swap is valued on a reset date)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">coupon_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_annuity</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">_reset_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)))</span> <span class="o">/</span> <span class="n">freq</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="CompoundedRate">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.CompoundedRate">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompoundedRate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An overnight rate compounded in arrears over one interest period (SOFR, SONIA, €STR)."""</span>
+
+    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""float: The annualised compounded rate, :math:`(\\prod_i (1 + r_i n_i / B) - 1) B / N`."""</span>
+
+    <span class="n">accrual</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""float: Interest-period year fraction :math:`N/B`; the coupon is ``notional * rate * accrual``."""</span>
+
+    <span class="n">dates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray of datetime64[D]: Business days of the period whose rates are compounded."""</span>
+
+    <span class="n">fixing_dates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray of datetime64[D]: Date of the fixing used on each of `dates` (after lookback and lockout)."""</span>
+
+    <span class="n">rates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray: The fixing applied on each of `dates`."""</span>
+
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray of int: Calendar days each rate applies for, :math:`n_i`."""</span>
+
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">360</span>
+<span class="w">    </span><span class="sd">"""int: Day basis :math:`B` (360 for SOFR and €STR, 365 for SONIA)."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cumulative</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""ndarray: The rate compounded up to and including each day, annualised over the days so far."""</span>
+        <span class="n">growth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">rates</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">growth</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="DeliveryBasis">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.DeliveryBasis">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DeliveryBasis</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The bonds that can be delivered into a Treasury futures contract, and which is cheapest."""</span>
+
+    <span class="n">futures_price</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""float: Quoted futures price per 100 face."""</span>
+
+    <span class="n">quoted_prices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Quoted (clean) price of each deliverable bond."""</span>
+
+    <span class="n">conversion_factors</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Each bond's conversion factor."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">costs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""ndarray: Cost of delivering each bond, quoted price less futures price times conversion factor."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">quoted_prices</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">futures_price</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">conversion_factors</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cheapest</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""int: Index of the cheapest-to-deliver bond."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">costs</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="MBSCashFlows">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MBSCashFlows">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MBSCashFlows</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Monthly cash flows of a mortgage pass-through under a prepayment assumption."""</span>
+
+    <span class="n">months</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray of int, shape (n,): Payment months 1, 2, ..."""</span>
+
+    <span class="n">balance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Pool balance at the start of each month."""</span>
+
+    <span class="n">interest</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Interest passed through to investors, at the pass-through rate."""</span>
+
+    <span class="n">scheduled_principal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Principal from the level mortgage payment."""</span>
+
+    <span class="n">prepayment</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Principal prepaid on top of the schedule."""</span>
+
+    <span class="n">smm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""ndarray, shape (n,): Single monthly mortality applied each month."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">principal</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""ndarray: Scheduled principal plus prepayment."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">scheduled_principal</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepayment</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cash_flow</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""ndarray: Interest plus principal paid to investors each month."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">interest</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">weighted_average_life</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""float: Principal-weighted average time to repayment, in years."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">months</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">principal</span><span class="p">)</span> <span class="o">/</span> <span class="mf">12.0</span><span class="p">)</span>
+
+<div class="viewcode-block" id="MBSCashFlows.as_cash_flows">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.MBSCashFlows.as_cash_flows">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">as_cash_flows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CashFlows</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""CashFlows: The investor cash flows at times ``months / 12``, ready for pricing."""</span>
+        <span class="k">return</span> <span class="n">CashFlows</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">months</span> <span class="o">/</span> <span class="mf">12.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cash_flow</span><span class="p">)</span></div>
+</div>
+
 </pre></div>
 
                 </article>
@@ -914,9 +1145,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -936,7 +1167,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -949,7 +1180,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

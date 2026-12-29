@@ -49,7 +49,7 @@ principal, so the loan is gone at the last payment.
 A 30-year loan of 200,000 at 6%
 -------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-31
+.. GENERATED FROM PYTHON SOURCE LINES 22-34
 
 .. code-block:: Python
 
@@ -61,6 +61,9 @@ A 30-year loan of 200,000 at 6%
     print(f"total interest over 30 years: {s.total_interest:,.0f}")
     half = int((s.balance > 100_000).sum())
     print(f"half the principal is repaid only after {half / 12:.1f} years")
+    assert abs(s.balance[-1]) < 1e-6 and abs(s.principal.sum() - 200_000.0) < 1e-6
+    assert s.interest[0] > s.principal[0] and s.interest[-1] < s.principal[-1]
+    assert half / 12 > 20
 
 
 
@@ -79,26 +82,29 @@ A 30-year loan of 200,000 at 6%
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-34
+.. GENERATED FROM PYTHON SOURCE LINES 35-37
 
 Interest first, principal later
 -------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-47
+.. GENERATED FROM PYTHON SOURCE LINES 37-53
 
 .. code-block:: Python
 
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     plot_amortization(s, ax=axes[0])
+    payments = {}
     for years in (15, 30):
         loan = amortization_schedule(200_000.0, 0.06, 12 * years)
+        payments[years] = loan.payment
         axes[1].plot(loan.periods / 12, loan.balance, label=f"{years}-year: payment {loan.payment:,.0f}")
     axes[1].set_xlabel("years")
     axes[1].set_ylabel("outstanding balance")
     axes[1].set_title("15- vs 30-year mortgage")
     axes[1].legend()
     fig.tight_layout()
+    assert payments[15] > payments[30]
 
     plt.show()
 
@@ -116,7 +122,7 @@ Interest first, principal later
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.705 seconds)
+   **Total running time of the script:** (0 minutes 0.874 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_value_amortization_plot_01_amortizing_mortgage.py:

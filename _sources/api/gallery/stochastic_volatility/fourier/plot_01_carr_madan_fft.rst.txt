@@ -54,7 +54,7 @@ characteristic function. The grids are linked: integration spacing
 A whole strike grid from one FFT
 --------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-42
+.. GENERATED FROM PYTHON SOURCE LINES 27-43
 
 .. code-block:: Python
 
@@ -63,6 +63,7 @@ A whole strike grid from one FFT
     mid = (bs.strikes > 50) & (bs.strikes < 200)
     err = np.abs(bs.calls[mid] - black_scholes_price(S, bs.strikes[mid], T, r, 0.2))
     print(f"{mid.sum()} strikes between 50 and 200, max error against Black-Scholes {err.max():.1e}")
+    assert err.max() < 1e-6
 
     heston = HestonModel(0.04, 1.5, 0.04, 0.5, -0.7)
     res = carr_madan_fft(heston, S, T, r)
@@ -88,11 +89,11 @@ A whole strike grid from one FFT
 
     226 strikes between 50 and 200, max error against Black-Scholes 2.2e-07
 
-    <matplotlib.legend.Legend object at 0x116f57b60>
+    <matplotlib.legend.Legend object at 0x1201cba70>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-49
+.. GENERATED FROM PYTHON SOURCE LINES 44-50
 
 The damping exponent
 --------------------
@@ -101,7 +102,7 @@ Too little damping and the integrand is large near :math:`v = 0`; too
 much and the payoff's growth is amplified. Mid-range values of
 :math:`\alpha` are accurate to many digits.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-60
+.. GENERATED FROM PYTHON SOURCE LINES 50-63
 
 .. code-block:: Python
 
@@ -111,6 +112,8 @@ much and the payoff's growth is amplified. Mid-range values of
     alphas = np.linspace(0.1, 8.0, 40)
     errors = [np.max(np.abs(carr_madan_price(heston, S, K, T, r, alpha=a) - ref)) for a in alphas]
     ax2.semilogy(alphas, errors, marker="o", ms=3)
+    assert errors[0] > 1.0  # alpha = 0.1: far too little damping
+    assert max(e for a, e in zip(alphas, errors, strict=True) if 2.0 <= a <= 8.0) < 1e-7
     ax2.set_xlabel("damping alpha")
     ax2.set_ylabel("max error at K = 80, 100, 120")
     fig.tight_layout()
@@ -126,7 +129,7 @@ much and the payoff's growth is amplified. Mid-range values of
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.749 seconds)
+   **Total running time of the script:** (0 minutes 0.106 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_fourier_plot_01_carr_madan_fft.py:

@@ -28,7 +28,7 @@ hazard on :math:`(0, T_1]` that reprices the shortest CDS, freeze it, solve
 the next segment, and so on. The bootstrapped curve reprices every quote
 and gives survival probabilities at any date.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-28
+.. GENERATED FROM PYTHON SOURCE LINES 14-30
 
 .. code-block:: Python
 
@@ -44,7 +44,9 @@ and gives survival probabilities at any date.
 
     curve = bootstrap_hazard_curve(maturities, spreads, r, R)
     for T, s, h in zip(maturities, spreads, curve.hazards, strict=True):
-        print(f"{T:4.1f}y  quote {1e4 * s:5.0f} bp  hazard {h:.4%}  reprices to {1e4 * cds_par_spread(curve, T, r, R):7.2f} bp")
+        repriced = cds_par_spread(curve, T, r, R)
+        print(f"{T:4.1f}y  quote {1e4 * s:5.0f} bp  hazard {h:.4%}  reprices to {1e4 * repriced:7.2f} bp")
+        assert abs(repriced - s) < 1e-10
 
 
 
@@ -66,12 +68,12 @@ and gives survival probabilities at any date.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-31
+.. GENERATED FROM PYTHON SOURCE LINES 31-33
 
 The curve
 ---------
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-36
+.. GENERATED FROM PYTHON SOURCE LINES 33-38
 
 .. code-block:: Python
 
@@ -94,11 +96,11 @@ The curve
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116492a50>
+    <matplotlib.legend.Legend object at 0x1187ef440>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-43
+.. GENERATED FROM PYTHON SOURCE LINES 39-45
 
 Upfronts at the standard coupons
 --------------------------------
@@ -107,7 +109,7 @@ With a 100 bp coupon the buyer pays upfront when the par spread is
 higher and receives it when lower; the conversion back to a
 flat-hazard "conventional" spread recovers roughly the quote.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-61
+.. GENERATED FROM PYTHON SOURCE LINES 45-65
 
 .. code-block:: Python
 
@@ -115,6 +117,8 @@ flat-hazard "conventional" spread recovers roughly the quote.
     up100 = [cds_upfront(curve, T, 0.01, r, R) for T in maturities]
     up500 = [cds_upfront(curve, T, 0.05, r, R) for T in maturities]
     conv = [upfront_to_spread(u, 0.01, T, r, R) for u, T in zip(up100, maturities, strict=True)]
+    assert np.all(np.sign(up100) == np.sign(spreads - 0.01))
+    assert np.allclose(conv, spreads, rtol=0.01)
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     ax[0].bar(maturities - 0.15, 100 * np.array(up100), 0.3, label="coupon 100 bp")
     ax[0].bar(maturities + 0.15, 100 * np.array(up500), 0.3, label="coupon 500 bp")
@@ -144,7 +148,7 @@ flat-hazard "conventional" spread recovers roughly the quote.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.107 seconds)
+   **Total running time of the script:** (0 minutes 0.110 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_cds_plot_02_isda_hazard_bootstrap.py:

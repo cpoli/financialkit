@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>financialkit.fixed_income.systems.bonds &#8212; financialkit 0.1.0 documentation</title>
+    <title>financialkit.fixed_income.systems.bonds &#8212; financialkit</title>
   
   
   
@@ -24,33 +24,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/fixed_income/systems/bonds';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/fixed_income/systems/bonds.html" />
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -78,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -93,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -104,7 +109,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -171,6 +176,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -182,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -194,14 +206,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -229,6 +241,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -238,10 +261,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -259,7 +282,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -302,6 +325,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -316,14 +346,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -350,6 +380,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -389,7 +430,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -430,6 +471,15 @@
 <span class="sd">(full) prices unless a function says ``clean``. Times are year fractions</span>
 <span class="sd">from settlement; a maturity that is not a whole number of coupon periods</span>
 <span class="sd">puts settlement inside the first coupon period.</span>
+
+<span class="sd">Every bond function also takes a dated</span>
+<span class="sd">:class:`~financialkit.time_value.Schedule` and a settlement date in place</span>
+<span class="sd">of `maturity` and `freq`. Odd first and last coupons are then paid,</span>
+<span class="sd">accrued and discounted the SIA way (Mayle, *Standard Securities</span>
+<span class="sd">Calculation Methods*, 3rd ed., 1993): a stub's coupon is its share of the</span>
+<span class="sd">quasi-coupon periods it spans, accrual runs on the unadjusted dates, and</span>
+<span class="sd">the time to each payment is the number of quasi-coupon periods to it over</span>
+<span class="sd">`freq`. Discounting with ``compounding=freq`` is then the street yield.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -439,15 +489,18 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit._deprecation</span><span class="w"> </span><span class="kn">import</span> <span class="n">deprecated_alias</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_ATOL</span><span class="p">,</span> <span class="n">DEFAULT_MAX_ITER</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CashFlows</span><span class="p">,</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">ZeroCurve</span><span class="p">,</span> <span class="n">coupon_times</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.time_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">discount_factor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.time_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schedule</span><span class="p">,</span> <span class="n">discount_factor</span><span class="p">,</span> <span class="n">year_fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.time_value.utils.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_dates</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"bond_cash_flows"</span><span class="p">,</span>
     <span class="s2">"price_from_yield"</span><span class="p">,</span>
     <span class="s2">"bond_price"</span><span class="p">,</span>
     <span class="s2">"yield_to_maturity"</span><span class="p">,</span>
+    <span class="s2">"bond_accrued_interest"</span><span class="p">,</span>
     <span class="s2">"accrued_interest"</span><span class="p">,</span>
     <span class="s2">"clean_price"</span><span class="p">,</span>
     <span class="s2">"zero_coupon_bond_price"</span><span class="p">,</span>
@@ -457,9 +510,49 @@
 <span class="p">]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_scheduled_bond</span><span class="p">(</span><span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">schedule</span><span class="p">:</span> <span class="n">Schedule</span><span class="p">,</span> <span class="n">settlement</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">CashFlows</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Remaining cash flows (times from `settlement`) and the accrued interest of a bond on a dated schedule."""</span>
+    <span class="k">if</span> <span class="n">settlement</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"settlement is required with a schedule"</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">as_dates</span><span class="p">(</span><span class="n">settlement</span><span class="p">)[()]</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">schedule</span><span class="o">.</span><span class="n">unadjusted</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">d</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"settlement must be on or after the schedule's start and before its end"</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span>
+    <span class="n">starts</span><span class="p">,</span> <span class="n">ends</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">:]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fraction</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">day_count</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">schedule</span><span class="o">.</span><span class="n">periods_between</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">/</span> <span class="n">schedule</span><span class="o">.</span><span class="n">freq</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">year_fraction</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">day_count</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+    <span class="n">times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">schedule</span><span class="o">.</span><span class="n">periods_between</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ends</span><span class="p">,</span> <span class="n">day_count</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">schedule</span><span class="o">.</span><span class="n">freq</span>
+    <span class="n">accrued</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">face</span> <span class="o">*</span> <span class="n">coupon_rate</span> <span class="o">*</span> <span class="n">fraction</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">coupon_rate</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">CashFlows</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:],</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">face</span><span class="p">)])),</span> <span class="n">accrued</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">face</span> <span class="o">*</span> <span class="n">coupon_rate</span> <span class="o">*</span> <span class="n">fraction</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">amounts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">face</span>
+    <span class="k">return</span> <span class="n">CashFlows</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">amounts</span><span class="p">),</span> <span class="n">accrued</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">maturity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">schedule</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pass either maturity or schedule"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">maturity</span><span class="p">)</span> <span class="k">if</span> <span class="n">maturity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+
 <div class="viewcode-block" id="bond_cash_flows">
 <a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.bond_cash_flows">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">bond_cash_flows</span><span class="p">(</span><span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CashFlows</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bond_cash_flows</span><span class="p">(</span>
+    <span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">settlement</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CashFlows</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Cash flows of a fixed-coupon bullet bond.</span>
 
 <span class="sd">    Parameters</span>
@@ -469,21 +562,48 @@
 <span class="sd">    coupon_rate : float</span>
 <span class="sd">        Annual coupon rate (decimal); each coupon is ``face * coupon_rate / freq``.</span>
 <span class="sd">        Zero gives a zero-coupon bond with a single payment.</span>
-<span class="sd">    maturity : float</span>
-<span class="sd">        Years to maturity.</span>
+<span class="sd">    maturity : float, optional</span>
+<span class="sd">        Years to maturity; omit when passing `schedule`.</span>
 <span class="sd">    freq : int</span>
 <span class="sd">        Coupons per year.</span>
+<span class="sd">    schedule : Schedule, optional</span>
+<span class="sd">        Dated coupon schedule, from :func:`financialkit.time_value.coupon_schedule`,</span>
+<span class="sd">        in place of `maturity` and `freq`.</span>
+<span class="sd">    settlement : date-like, optional</span>
+<span class="sd">        Settlement date, on or after the schedule's start and before its</span>
+<span class="sd">        end; required with `schedule`.</span>
+<span class="sd">    day_count : DayCount, str or None</span>
+<span class="sd">        With `schedule`, how coupon periods are measured: ``None`` (the</span>
+<span class="sd">        default) is actual/actual by coupon period (ICMA, SIA's Treasury</span>
+<span class="sd">        basis); a :class:`~financialkit.constants.DayCount` such as</span>
+<span class="sd">        ``"30/360 US"`` counts days that way, and each coupon is</span>
+<span class="sd">        ``face * coupon_rate * year_fraction``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    CashFlows</span>
+<span class="sd">        With `schedule`, only the payments after `settlement`, at times in</span>
+<span class="sd">        years from it.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; cf = bond_cash_flows(100.0, 0.06, 1.5)</span>
 <span class="sd">    &gt;&gt;&gt; cf.times.tolist(), cf.amounts.tolist()</span>
 <span class="sd">    ([0.5, 1.0, 1.5], [3.0, 3.0, 103.0])</span>
+
+<span class="sd">    A bond dated 15 October 2008 with a short first coupon on 1 March 2009</span>
+<span class="sd">    pays 137/181 of a regular coupon then, the share of the quasi-coupon</span>
+<span class="sd">    period from 1 September 2008 that it accrues over:</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.time_value import coupon_schedule</span>
+<span class="sd">    &gt;&gt;&gt; s = coupon_schedule("2008-10-15", "2010-03-01")</span>
+<span class="sd">    &gt;&gt;&gt; cf = bond_cash_flows(100.0, 0.0785, schedule=s, settlement="2008-11-11")</span>
+<span class="sd">    &gt;&gt;&gt; cf.amounts.round(6).tolist(), round(float(cf.times[0]), 6)</span>
+<span class="sd">    ([2.970856, 3.925, 103.925], 0.303867)</span>
 <span class="sd">    """</span>
+    <span class="n">maturity</span> <span class="o">=</span> <span class="n">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">schedule</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_scheduled_bond</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">settlement</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">coupon_rate</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">CashFlows</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">maturity</span><span class="p">)]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">face</span><span class="p">)]))</span>
     <span class="n">times</span> <span class="o">=</span> <span class="n">coupon_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
@@ -518,12 +638,25 @@
 
 <div class="viewcode-block" id="bond_price">
 <a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.bond_price">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">bond_price</span><span class="p">(</span><span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">compounding</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bond_price</span><span class="p">(</span>
+    <span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">y</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">compounding</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">settlement</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Dirty price of a fixed-coupon bond at yield `y`; broadcasts over `y`.</span>
 
 <span class="sd">    Hull's convention (continuous compounding, ``compounding=None``) is the</span>
 <span class="sd">    default; pass ``compounding=freq`` for the street convention of a yield</span>
-<span class="sd">    compounded at the coupon frequency.</span>
+<span class="sd">    compounded at the coupon frequency. For a dated bond pass</span>
+<span class="sd">    ``maturity=None`` and a `schedule`, `settlement` and `day_count` as in</span>
+<span class="sd">    :func:`bond_cash_flows`.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -535,7 +668,8 @@
 <span class="sd">    &gt;&gt;&gt; round(bond_price(100.0, 0.05, 10.0, 0.05, compounding=2), 10)  # at par</span>
 <span class="sd">    100.0</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">price_from_yield</span><span class="p">(</span><span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">),</span> <span class="n">y</span><span class="p">,</span> <span class="n">compounding</span><span class="p">)</span></div>
+    <span class="n">cf</span> <span class="o">=</span> <span class="n">bond_cash_flows</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">schedule</span><span class="o">=</span><span class="n">schedule</span><span class="p">,</span> <span class="n">settlement</span><span class="o">=</span><span class="n">settlement</span><span class="p">,</span> <span class="n">day_count</span><span class="o">=</span><span class="n">day_count</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">price_from_yield</span><span class="p">(</span><span class="n">cf</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">compounding</span><span class="p">)</span></div>
 
 
 
@@ -591,37 +725,110 @@
 
 
 
-<div class="viewcode-block" id="accrued_interest">
-<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.accrued_interest">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">accrued_interest</span><span class="p">(</span><span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<div class="viewcode-block" id="bond_accrued_interest">
+<a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.bond_accrued_interest">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bond_accrued_interest</span><span class="p">(</span>
+    <span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">settlement</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Coupon interest earned since the last coupon date, owed by the buyer to the seller.</span>
 
-<span class="sd">    The accrual fraction is the elapsed share of the current coupon period</span>
-<span class="sd">    measured in years; how calendar dates become those years is a day-count</span>
-<span class="sd">    question for :mod:`financialkit.time_value`; for accrual between calendar dates</span>
-<span class="sd">    use :func:`financialkit.time_value.accrued_interest`.</span>
+<span class="sd">    This is the year-fraction version, matching :func:`bond_price`: the</span>
+<span class="sd">    bond is described by its time to `maturity` in years and a regular</span>
+<span class="sd">    coupon frequency, so settlement lies ``maturity mod 1/freq`` before the</span>
+<span class="sd">    next coupon. For accrual between calendar dates under a day-count</span>
+<span class="sd">    convention, use :func:`financialkit.time_value.accrued_interest`.</span>
+<span class="sd">    This function was ``fixed_income.accrued_interest`` in 0.1.0; that</span>
+<span class="sd">    name remains as a deprecated alias.</span>
+
+<span class="sd">    With a dated `schedule`, interest accrues from the last unadjusted</span>
+<span class="sd">    coupon date (or the start, in a first period) to `settlement`, and a</span>
+<span class="sd">    stub accrues its share of the quasi-coupon periods it spans.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    face : float</span>
+<span class="sd">    coupon_rate : float</span>
+<span class="sd">        Annual coupon rate.</span>
+<span class="sd">    maturity : float, optional</span>
+<span class="sd">        Time from settlement to maturity in years; omit when passing `schedule`.</span>
+<span class="sd">    freq : int</span>
+<span class="sd">        Coupons per year.</span>
+<span class="sd">    schedule : Schedule, optional</span>
+<span class="sd">    settlement : date-like, optional</span>
+<span class="sd">    day_count : DayCount, str or None</span>
+<span class="sd">        As in :func:`bond_cash_flows`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; accrued_interest(100.0, 0.08, 1.375, freq=2)  # a quarter of the way into a 4.0 coupon</span>
+<span class="sd">    &gt;&gt;&gt; bond_accrued_interest(100.0, 0.08, 1.375, freq=2)  # a quarter of the way into a 4.0 coupon</span>
 <span class="sd">    1.0</span>
+
+<span class="sd">    Hull (10th ed.), Sec. 6.1: a 10% Treasury paying on 1 March and 1</span>
+<span class="sd">    September has accrued 124/184 of a 5.00 coupon by 3 July 2018.</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.time_value import coupon_schedule</span>
+<span class="sd">    &gt;&gt;&gt; s = coupon_schedule("2017-09-01", "2020-09-01")</span>
+<span class="sd">    &gt;&gt;&gt; round(bond_accrued_interest(100.0, 0.10, schedule=s, settlement="2018-07-03"), 4)</span>
+<span class="sd">    3.3696</span>
 <span class="sd">    """</span>
+    <span class="n">maturity</span> <span class="o">=</span> <span class="n">_maturity</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">schedule</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_scheduled_bond</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">settlement</span><span class="p">,</span> <span class="n">day_count</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">times</span> <span class="o">=</span> <span class="n">coupon_times</span><span class="p">(</span><span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
     <span class="n">elapsed</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">freq</span> <span class="o">-</span> <span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">face</span> <span class="o">*</span> <span class="n">coupon_rate</span> <span class="o">/</span> <span class="n">freq</span> <span class="o">*</span> <span class="n">elapsed</span> <span class="o">*</span> <span class="n">freq</span><span class="p">)</span></div>
 
 
 
+<span class="n">accrued_interest</span> <span class="o">=</span> <span class="n">deprecated_alias</span><span class="p">(</span><span class="n">bond_accrued_interest</span><span class="p">,</span> <span class="s2">"accrued_interest"</span><span class="p">,</span> <span class="s2">"financialkit.fixed_income.bond_accrued_interest"</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="clean_price">
 <a class="viewcode-back" href="../../../../api/fixed_income.html#financialkit.fixed_income.clean_price">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">clean_price</span><span class="p">(</span><span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">compounding</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clean_price</span><span class="p">(</span>
+    <span class="n">face</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">coupon_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">y</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">compounding</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schedule</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">settlement</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">day_count</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quoted (clean) price: the dirty price less accrued interest; broadcasts over `y`.</span>
 
 <span class="sd">    The dirty price jumps down by a coupon on each payment date and climbs</span>
-<span class="sd">    between them; the clean price removes that sawtooth.</span>
+<span class="sd">    between them; the clean price removes that sawtooth. A dated bond takes</span>
+<span class="sd">    ``maturity=None`` and `schedule`, `settlement` and `day_count` as in</span>
+<span class="sd">    :func:`bond_cash_flows`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    The SIA price of a bond with a short first coupon: dated 15 October</span>
+<span class="sd">    2008, first coupon 1 March 2009, maturing 1 March 2021, 7.85%</span>
+<span class="sd">    semiannual, settling 11 November 2008 at a 6.25% yield. Excel's</span>
+<span class="sd">    ``ODDFPRICE``, which implements the SIA formula, gives 113.597717.</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.time_value import coupon_schedule</span>
+<span class="sd">    &gt;&gt;&gt; s = coupon_schedule("2008-10-15", "2021-03-01")</span>
+<span class="sd">    &gt;&gt;&gt; round(clean_price(100.0, 0.0785, None, 0.0625, compounding=2, schedule=s, settlement="2008-11-11"), 6)</span>
+<span class="sd">    113.597717</span>
 <span class="sd">    """</span>
-    <span class="n">dirty</span> <span class="o">=</span> <span class="n">bond_price</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">compounding</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">dirty</span> <span class="o">-</span> <span class="n">accrued_interest</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span></div>
+    <span class="n">dirty</span> <span class="o">=</span> <span class="n">bond_price</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">compounding</span><span class="p">,</span> <span class="n">schedule</span><span class="o">=</span><span class="n">schedule</span><span class="p">,</span> <span class="n">settlement</span><span class="o">=</span><span class="n">settlement</span><span class="p">,</span> <span class="n">day_count</span><span class="o">=</span><span class="n">day_count</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dirty</span> <span class="o">-</span> <span class="n">bond_accrued_interest</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">schedule</span><span class="o">=</span><span class="n">schedule</span><span class="p">,</span> <span class="n">settlement</span><span class="o">=</span><span class="n">settlement</span><span class="p">,</span> <span class="n">day_count</span><span class="o">=</span><span class="n">day_count</span><span class="p">)</span></div>
 
 
 
@@ -731,9 +938,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -753,7 +960,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -766,7 +973,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

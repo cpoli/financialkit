@@ -34,7 +34,7 @@ for the correlation of returns across stocks. If the CAPM holds, the
 average :math:`\gamma_1` is the market premium, while :math:`\beta^2`
 and residual risk :math:`s_i` earn nothing.
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-44
+.. GENERATED FROM PYTHON SOURCE LINES 20-45
 
 .. code-block:: Python
 
@@ -56,6 +56,7 @@ and residual risk :math:`s_i` earn nothing.
     # return, which itself differs from the 0.6% premium by sampling error.
     realised = panel.factors.mean()
     print(f"market premium: {fm.premia[1]:.5f} (se {fm.std_errors[1]:.5f}); realised factor mean {realised:.5f}")
+    assert abs(fm.premia[1] - realised) < 2 * fm.std_errors[1]
 
     fig, ax = plt.subplots(figsize=(8, 3.5))
     plot_fama_macbeth(fm, index=1, ax=ax, true_value=realised)
@@ -80,7 +81,7 @@ and residual risk :math:`s_i` earn nothing.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-51
+.. GENERATED FROM PYTHON SOURCE LINES 46-52
 
 Fama and MacBeth's test of the CAPM
 -----------------------------------
@@ -89,7 +90,7 @@ Adding beta squared and residual risk as regressors: neither should be
 priced. (Beta and its square are nearly collinear, so the individual
 slopes are imprecise.)
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-59
+.. GENERATED FROM PYTHON SOURCE LINES 52-62
 
 .. code-block:: Python
 
@@ -100,6 +101,8 @@ slopes are imprecise.)
     fm3 = fama_macbeth(panel.excess_returns, betas=np.column_stack([b, b**2, s]))
     for name, g, t in zip(["gamma_0", "beta", "beta^2", "resid. sd"], fm3.premia, fm3.t_values, strict=True):
         print(f"{name:>9}: {g:+.5f}  (t = {t:+.2f})")
+    # Neither beta squared nor residual risk is priced at the 5% level.
+    assert np.all(np.abs(fm3.t_values[2:]) < 1.96)
 
 
 
@@ -117,12 +120,12 @@ slopes are imprecise.)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-62
+.. GENERATED FROM PYTHON SOURCE LINES 63-65
 
 Average returns against beta
 ----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-73
+.. GENERATED FROM PYTHON SOURCE LINES 65-76
 
 .. code-block:: Python
 
@@ -152,7 +155,7 @@ Average returns against beta
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.086 seconds)
+   **Total running time of the script:** (0 minutes 0.098 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_factors_plot_01_fama_macbeth.py:

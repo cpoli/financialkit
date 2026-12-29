@@ -52,13 +52,14 @@ check.
 Haug's example
 --------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-29
+.. GENERATED FROM PYTHON SOURCE LINES 25-30
 
 .. code-block:: Python
 
 
     price = garman_kohlhagen_price(1.56, 1.60, 0.5, 0.06, 0.08, 0.12)
     print(f"six-month call, S = 1.56, K = 1.60, r_d = 6%, r_f = 8%: {price:.4f} (Haug: 0.0291)")
+    assert abs(price - 0.0291) < 5e-5
 
 
 
@@ -73,7 +74,7 @@ Haug's example
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-36
+.. GENERATED FROM PYTHON SOURCE LINES 31-37
 
 Foreign-domestic symmetry
 -------------------------
@@ -82,7 +83,7 @@ A call to buy one unit of foreign currency at :math:`K` equals
 :math:`S K` times a put, in foreign units, to sell one unit of domestic
 currency at :math:`1/K`, with the rates swapped and the spot inverted.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-42
+.. GENERATED FROM PYTHON SOURCE LINES 37-44
 
 .. code-block:: Python
 
@@ -91,6 +92,7 @@ currency at :math:`1/K`, with the rates swapped and the spot inverted.
     call = garman_kohlhagen_price(S, K, T, rd, rf, sigma)
     put_inverse = garman_kohlhagen_price(1 / S, 1 / K, T, rf, rd, sigma, "put")
     print(f"call {call:.6f} = S K x inverse put {S * K * put_inverse:.6f}")
+    assert np.isclose(call, S * K * put_inverse, rtol=1e-12)
 
 
 
@@ -105,12 +107,12 @@ currency at :math:`1/K`, with the rates swapped and the spot inverted.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-45
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 The interest-rate differential shifts the forward
 -------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-56
+.. GENERATED FROM PYTHON SOURCE LINES 47-58
 
 .. code-block:: Python
 
@@ -140,7 +142,7 @@ The interest-rate differential shifts the forward
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.042 seconds)
+   **Total running time of the script:** (0 minutes 0.077 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_closed_form_plot_06_garman_kohlhagen.py:

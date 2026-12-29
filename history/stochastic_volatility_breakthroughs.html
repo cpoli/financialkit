@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/stochastic_volatility_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/stochastic_volatility_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -502,6 +542,10 @@ smile itself. This chronology traces the ideas behind
 <li><p><a class="reference internal" href="#andersen-s-quadratic-exponential-scheme" id="id15">2008 – Andersen’s Quadratic-Exponential Scheme</a></p></li>
 <li><p><a class="reference internal" href="#fang-and-oosterlee-s-cos-method" id="id16">2008 – Fang and Oosterlee’s COS Method</a></p></li>
 <li><p><a class="reference internal" href="#lord-koekkoek-and-van-dijk-s-full-truncation" id="id17">2010 – Lord, Koekkoek and van Dijk’s Full Truncation</a></p></li>
+<li><p><a class="reference internal" href="#gatheral-and-jacquier-s-arbitrage-free-ssvi-surfaces" id="id18">2014 – Gatheral and Jacquier’s Arbitrage-Free SSVI Surfaces</a></p></li>
+<li><p><a class="reference internal" href="#bayer-friz-and-gatheral-s-rough-bergomi" id="id19">2016 – Bayer, Friz and Gatheral’s Rough Bergomi</a></p></li>
+<li><p><a class="reference internal" href="#bennedsen-lunde-and-pakkanen-s-hybrid-scheme" id="id20">2017 – Bennedsen, Lunde and Pakkanen’s Hybrid Scheme</a></p></li>
+<li><p><a class="reference internal" href="#gatheral-jaisson-and-rosenbaum-volatility-is-rough" id="id21">2018 – Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</a></p></li>
 </ul>
 </nav>
 <section id="cox-s-constant-elasticity-of-variance">
@@ -627,8 +671,13 @@ P_j = \frac12 + \frac1\pi \int_0^\infty \operatorname{Re}\!\left[\frac{e^{-iu\ln
 uses the “little trap” form of the characteristic function, and
 <code class="xref py py-func docutils literal notranslate"><span class="pre">heston_price()</span></code>
 implements the two-probability formula, which reproduces Andersen’s
-reference prices. The example simulates paths and shows how the
-correlation and the volatility of variance shape the smile.</p>
+reference prices, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">fourier_calibrate()</span></code>
+fits it, or any other characteristic-function model, to a smile by
+vega-weighted least squares. The first example simulates paths and shows
+how the correlation and the volatility of variance shape the smile; the
+second calibrates the model to a synthetic surface, exactly and with
+noisy quotes.</p>
 <p><em>References:</em> S. L. Heston, “A Closed-Form Solution for Options with
 Stochastic Volatility with Applications to Bond and Currency Options,”
 <em>Review of Financial Studies</em> 6 (1993) 327-343; H. Albrecher, P. Mayer,
@@ -637,6 +686,9 @@ Magazine</em> (January 2007) 83-92.</p>
 <div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Steven Heston (1993) gave the variance a mean-reverting square-root diffusion correlated with the stock,"><img alt="" src="../_images/sphx_glr_plot_02_heston_thumb.png" />
 <p><a class="reference internal" href="../api/gallery/stochastic_volatility/heston/plot_02_heston.html"><span class="doc">The Heston model</span></a></p>
   <div class="sphx-glr-thumbnail-title">The Heston model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Heston&#x27;s closed-form characteristic function is what made the model usable in practice: a whole surface of strikes and maturities prices in milliseconds, so its five parameters can be fitted to the market by least squares. Each price error is divided by the option&#x27;s Black-Scholes vega, which turns it, to first order, into an implied-volatility error,"><img alt="" src="../_images/sphx_glr_plot_03_heston_calibration_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/stochastic_volatility/heston/plot_03_heston_calibration.html"><span class="doc">Calibrating Heston to a smile</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Calibrating Heston to a smile</div>
 </div></div></section>
 <section id="dupire-s-local-volatility">
 <h2><a class="toc-backref" href="#id6" role="doc-backlink">1994 – Dupire’s Local Volatility</a><a class="headerlink" href="#dupire-s-local-volatility" title="Link to this heading">#</a></h2>
@@ -933,6 +985,137 @@ Biased Simulation Schemes for Stochastic Volatility Models,”
 <p><a class="reference internal" href="../api/gallery/stochastic_volatility/simulation/plot_02_full_truncation.html"><span class="doc">Lord, Koekkoek and van Dijk’s full truncation</span></a></p>
   <div class="sphx-glr-thumbnail-title">Lord, Koekkoek and van Dijk's full truncation</div>
 </div></div></section>
+<section id="gatheral-and-jacquier-s-arbitrage-free-ssvi-surfaces">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2014 – Gatheral and Jacquier’s Arbitrage-Free SSVI Surfaces</a><a class="headerlink" href="#gatheral-and-jacquier-s-arbitrage-free-ssvi-surfaces" title="Link to this heading">#</a></h2>
+<p>Fitting SVI one expiry at a time leaves the slices free to cross, which
+is calendar-spread arbitrage, and lets a single slice imply a negative
+density, which is butterfly arbitrage. Jim Gatheral and Antoine Jacquier
+parametrised the whole surface at once. The at-the-money total variance
+<span class="math notranslate nohighlight">\(\theta_T\)</span> carries the term structure, and one skew <span class="math notranslate nohighlight">\(\rho\)</span> and
+one curvature function <span class="math notranslate nohighlight">\(\varphi(\theta)\)</span> shape every slice. They
+proved that the surface is free of calendar arbitrage when
+<span class="math notranslate nohighlight">\(\theta\varphi(\theta)\)</span> rises, but not too fast, and free of
+butterfly arbitrage when <span class="math notranslate nohighlight">\(\theta\varphi(1 + |\rho|) &lt; 4\)</span> and
+<span class="math notranslate nohighlight">\(\theta\varphi^2(1 + |\rho|) \le 4\)</span>. Simple parameter bounds, such
+as <span class="math notranslate nohighlight">\(\eta(1 + |\rho|) \le 2\)</span> for a power-law <span class="math notranslate nohighlight">\(\varphi\)</span>, then
+guarantee no static arbitrage, and each SSVI slice is still a raw SVI
+slice.</p>
+<div class="math notranslate nohighlight">
+\[w(k, \theta_T) = \frac{\theta_T}{2}\left[1 + \rho\varphi(\theta_T)k
++ \sqrt{(\varphi(\theta_T)k + \rho)^2 + 1 - \rho^2}\right], \qquad
+\varphi(\theta) = \frac{\eta}{\theta^{\gamma}(1 + \theta)^{1-\gamma}}\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/stochastic_volatility.html#financialkit.stochastic_volatility.SSVISurface" title="financialkit.stochastic_volatility.systems.surface.SSVISurface"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.stochastic_volatility.systems.surface.SSVISurface</span></code></a>
+evaluates the surface with power-law or Heston-like curvature, checks
+Gatheral and Jacquier’s conditions and converts its slices to raw SVI,
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">ssvi_surface()</span></code>
+fits it with the no-arbitrage bounds built into the parameters. The
+example fits Heston smiles at four expiries, confirms the result with
+Durrleman’s function on every slice, and breaks the butterfly condition
+with a steeper curvature.</p>
+<p><em>References:</em> J. Gatheral and A. Jacquier, “Arbitrage-Free SVI
+Volatility Surfaces,” <em>Quantitative Finance</em> 14 (2014) 59-71.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Fitting SVI one expiry at a time can leave calendar-spread arbitrage between slices and butterfly arbitrage inside them. Gatheral and Jacquier (2014) parametrised the whole surface at once by the at-the-money total variance \theta_T, a skew \rho and a curvature function \varphi(\theta),"><img alt="" src="../_images/sphx_glr_plot_04_ssvi_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/stochastic_volatility/smile/plot_04_ssvi.html"><span class="doc">Gatheral and Jacquier’s Arbitrage-Free SSVI Surfaces</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gatheral and Jacquier's Arbitrage-Free SSVI Surfaces</div>
+</div></div></section>
+<section id="bayer-friz-and-gatheral-s-rough-bergomi">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2016 – Bayer, Friz and Gatheral’s Rough Bergomi</a><a class="headerlink" href="#bayer-friz-and-gatheral-s-rough-bergomi" title="Link to this heading">#</a></h2>
+<p>In equity markets the at-the-money skew grows roughly like
+<span class="math notranslate nohighlight">\(\tau^{-0.4}\)</span> as the maturity <span class="math notranslate nohighlight">\(\tau\)</span> shrinks, while Markovian
+stochastic volatility models such as Heston give a skew that levels
+off. Christian Bayer, Peter Friz and Jim Gatheral replaced the
+variance’s Brownian driver in Bergomi’s forward-variance model with a
+Riemann-Liouville fractional process whose kernel
+<span class="math notranslate nohighlight">\((t - s)^{H - 1/2}\)</span> is singular for <span class="math notranslate nohighlight">\(H &lt; 1/2\)</span>. The skew then
+scales like <span class="math notranslate nohighlight">\(\tau^{H - 1/2}\)</span>. With <span class="math notranslate nohighlight">\(H \approx 0.07\)</span> and only
+three parameters beyond the forward variance curve, the model fitted the
+whole S&amp;P 500 surface. They priced by simulating the Gaussian pair of
+the Volterra process and its Brownian driver exactly, by Cholesky
+factorisation of their joint covariance.</p>
+<div class="math notranslate nohighlight">
+\[v_t = \xi_0(t)\exp\left(\eta\sqrt{2H}\int_0^t (t - s)^{H - 1/2}\,dW_s - \tfrac12\eta^2 t^{2H}\right), \qquad
+\frac{dS_t}{S_t} = \sqrt{v_t}\,\left(\rho\,dW_t + \sqrt{1 - \rho^2}\,dW_t^{\perp}\right)\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/stochastic_volatility.html#financialkit.stochastic_volatility.RoughBergomiModel" title="financialkit.stochastic_volatility.systems.rough.RoughBergomiModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.stochastic_volatility.systems.rough.RoughBergomiModel</span></code></a>
+holds the model,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">volterra_covariance()</span></code>
+gives the joint covariance through the hypergeometric function,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">rough_bergomi_paths()</span></code>
+with <code class="docutils literal notranslate"><span class="pre">scheme=&quot;cholesky&quot;</span></code> simulates it exactly, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">rough_bergomi_mc_price()</span></code>
+prices by Monte Carlo. The example plots smiles with Bayer, Friz and
+Gatheral’s parameters and fits the power law of the at-the-money skew
+against Heston’s.</p>
+<p><em>References:</em> C. Bayer, P. Friz and J. Gatheral, “Pricing Under Rough
+Volatility,” <em>Quantitative Finance</em> 16 (2016) 887-904; L. Bergomi,
+“Smile Dynamics II,” <em>Risk</em> 18(10) (2005) 67-73.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Classical stochastic volatility models such as Heston produce an at-the-money skew that flattens to a constant as the maturity shrinks, while in equity markets it keeps growing roughly like \tau^{-0.4}. Bayer, Friz and Gatheral (2016) drove the variance by a Volterra process with a singular power kernel,"><img alt="" src="../_images/sphx_glr_plot_01_rough_bergomi_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/stochastic_volatility/rough/plot_01_rough_bergomi.html"><span class="doc">Bayer, Friz and Gatheral’s Rough Bergomi</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bayer, Friz and Gatheral's Rough Bergomi</div>
+</div></div></section>
+<section id="bennedsen-lunde-and-pakkanen-s-hybrid-scheme">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2017 – Bennedsen, Lunde and Pakkanen’s Hybrid Scheme</a><a class="headerlink" href="#bennedsen-lunde-and-pakkanen-s-hybrid-scheme" title="Link to this heading">#</a></h2>
+<p>Exact sampling of a Volterra process costs <span class="math notranslate nohighlight">\(O(n^2)\)</span> per path on
+<span class="math notranslate nohighlight">\(n\)</span> steps, and the obvious Riemann sum fails near the singularity
+of the kernel: for small <span class="math notranslate nohighlight">\(H\)</span> it loses much of the variance. Mikkel
+Bennedsen, Asger Lunde and Mikko Pakkanen integrated the kernel exactly
+over the last few steps, as Wiener integrals jointly Gaussian with the
+Brownian increments, and replaced it elsewhere by its value at optimally
+chosen points inside each step. The remaining sum is a discrete
+convolution, computed by FFT in <span class="math notranslate nohighlight">\(O(n \log n)\)</span> per path. The
+scheme is nearly exact for every <span class="math notranslate nohighlight">\(H\)</span> and became the standard way
+to simulate rough volatility models.</p>
+<div class="math notranslate nohighlight">
+\[\tilde W_{t_i} \approx \sqrt{2H}\left[\int_{t_{i-1}}^{t_i}(t_i - s)^{\alpha}\,dW_s
++ \sum_{k=2}^{i} (b_k\Delta)^{\alpha}\,\Delta W_{i-k}\right], \qquad
+b_k = \left(\frac{k^{\alpha+1} - (k-1)^{\alpha+1}}{\alpha + 1}\right)^{1/\alpha}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.stochastic_volatility.systems.rough.volterra_paths()</span></code>
+implements the hybrid scheme with <span class="math notranslate nohighlight">\(\kappa = 1\)</span> and the convolution
+by <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/fft.html#module-scipy.fft" title="(in SciPy v1.18.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.fft</span></code></a>, alongside exact Cholesky sampling and the Riemann
+sum, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">hybrid_scheme_variance()</span></code>
+gives each scheme’s variance from its weights. The example compares the
+variances with <span class="math notranslate nohighlight">\(t^{2H}\)</span>, rough Bergomi prices across the three
+schemes, and paths for three Hurst exponents.</p>
+<p><em>References:</em> M. Bennedsen, A. Lunde and M. S. Pakkanen, “Hybrid Scheme
+for Brownian Semistationary Processes,” <em>Finance and Stochastics</em> 21
+(2017) 931-965; R. McCrickerd and M. S. Pakkanen, “Turbocharging Monte
+Carlo Pricing for the Rough Bergomi Model,” <em>Quantitative Finance</em> 18
+(2018) 1877-1886.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Exact Cholesky simulation of a Volterra process costs O(n^3) to factorise and O(n^2) per path. Approximating the integral \int_0^t (t - s)^{\alpha} dW_s by a Riemann sum is cheap but fails near s = t, where the kernel is singular: for H = 0.07 it loses about half the variance. Bennedsen, Lunde and Pakkanen (2017) integrated the kernel exactly over the last \kappa steps, as Wiener integrals jointly Gaussian with the Brownian increments, and evaluated it at optimal points"><img alt="" src="../_images/sphx_glr_plot_02_hybrid_scheme_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/stochastic_volatility/rough/plot_02_hybrid_scheme.html"><span class="doc">Bennedsen, Lunde and Pakkanen’s Hybrid Scheme</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bennedsen, Lunde and Pakkanen's Hybrid Scheme</div>
+</div></div></section>
+<section id="gatheral-jaisson-and-rosenbaum-volatility-is-rough">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">2018 – Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</a><a class="headerlink" href="#gatheral-jaisson-and-rosenbaum-volatility-is-rough" title="Link to this heading">#</a></h2>
+<p>Jim Gatheral, Thibault Jaisson and Mathieu Rosenbaum measured how
+increments of log-volatility, estimated from high-frequency realized
+variance, scale with the lag. For every moment <span class="math notranslate nohighlight">\(q\)</span> the empirical
+moments lay on a straight line in the log lag, with slopes proportional
+to <span class="math notranslate nohighlight">\(q\)</span>, the signature of fractional Brownian motion. The Hurst
+exponent was about 0.1 across equity indices and decades, far below the
+<span class="math notranslate nohighlight">\(1/2\)</span> of Brownian motion. Their rough fractional stochastic
+volatility model, log-volatility as a fractional Brownian motion, also
+explained the apparent long memory of volatility and forecast it well.
+Their paper first circulated in 2014 and gave the rough volatility
+models their empirical basis.</p>
+<div class="math notranslate nohighlight">
+\[E\left[|\log\sigma_{t+\Delta} - \log\sigma_t|^q\right] \propto \Delta^{qH}, \qquad
+\log\sigma_t = \nu W^H_t + \text{const}, \qquad H \approx 0.1\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.stochastic_volatility.systems.rough.volatility_roughness()</span></code>
+computes the moments and fits <span class="math notranslate nohighlight">\(\zeta_q = qH\)</span>,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">fbm_paths()</span></code>
+samples fractional Brownian motion exactly by Davies and Harte’s
+circulant embedding, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.stochastic_volatility.visualizers.plot_roughness()</span></code>
+draws the scaling plot. The example recovers <span class="math notranslate nohighlight">\(H\)</span> from a synthetic
+RFSV log-volatility and contrasts it with Heston’s log-volatility.</p>
+<p><em>References:</em> J. Gatheral, T. Jaisson and M. Rosenbaum, “Volatility Is
+Rough,” <em>Quantitative Finance</em> 18 (2018) 933-949; R. B. Davies and
+D. S. Harte, “Tests for Hurst Effect,” <em>Biometrika</em> 74 (1987) 95-101.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Gatheral, Jaisson and Rosenbaum (2018) took realized-variance estimates of daily volatility for thousands of days and many indices, and measured how log-volatility increments scale with the lag:"><img alt="" src="../_images/sphx_glr_plot_03_volatility_is_rough_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/stochastic_volatility/rough/plot_03_volatility_is_rough.html"><span class="doc">Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</div>
+</div></div></section>
 </section>
 
 
@@ -970,7 +1153,7 @@ Biased Simulation Schemes for Stochastic Volatility Models,”
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -999,6 +1182,10 @@ Biased Simulation Schemes for Stochastic Volatility Models,”
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#andersen-s-quadratic-exponential-scheme">2008 – Andersen’s Quadratic-Exponential Scheme</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fang-and-oosterlee-s-cos-method">2008 – Fang and Oosterlee’s COS Method</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lord-koekkoek-and-van-dijk-s-full-truncation">2010 – Lord, Koekkoek and van Dijk’s Full Truncation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gatheral-and-jacquier-s-arbitrage-free-ssvi-surfaces">2014 – Gatheral and Jacquier’s Arbitrage-Free SSVI Surfaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bayer-friz-and-gatheral-s-rough-bergomi">2016 – Bayer, Friz and Gatheral’s Rough Bergomi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bennedsen-lunde-and-pakkanen-s-hybrid-scheme">2017 – Bennedsen, Lunde and Pakkanen’s Hybrid Scheme</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gatheral-jaisson-and-rosenbaum-volatility-is-rough">2018 – Gatheral, Jaisson and Rosenbaum: Volatility Is Rough</a></li>
 </ul>
   </nav></div>
 
@@ -1023,9 +1210,9 @@ Biased Simulation Schemes for Stochastic Volatility Models,”
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1045,7 +1232,7 @@ Biased Simulation Schemes for Stochastic Volatility Models,”
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1058,7 +1245,7 @@ Biased Simulation Schemes for Stochastic Volatility Models,”
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

@@ -88,7 +88,7 @@ hard cut-off.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116d7dbe0>
+    <matplotlib.legend.Legend object at 0x1200eb590>
 
 
 
@@ -100,7 +100,7 @@ Returns from a GARCH process with a crisis in the middle. EWMA follows the
 true conditional volatility closely without any fitting; the 30-day
 window lags it and drops abruptly 30 days after the shock.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-68
+.. GENERATED FROM PYTHON SOURCE LINES 49-76
 
 .. code-block:: Python
 
@@ -124,6 +124,14 @@ window lags it and drops abruptly 30 days after the shock.
     ax.legend()
 
 
+    def tracking_error(v):
+        return np.mean(np.abs(np.sqrt(v[sl]) - np.sqrt(true_var[sl])))
+
+
+    print(f"mean |error| in daily vol: EWMA {tracking_error(ewma):.2e}, window {tracking_error(window):.2e}")
+    assert tracking_error(ewma) < 0.75 * tracking_error(window)
+
+
 
 
 .. image-sg:: /api/gallery/time_series/volatility/images/sphx_glr_plot_06_riskmetrics_ewma_002.png
@@ -136,12 +144,12 @@ window lags it and drops abruptly 30 days after the shock.
 
  .. code-block:: none
 
-
-    <matplotlib.legend.Legend object at 0x116d874d0>
-
+    mean |error| in daily vol: EWMA 8.14e-04, window 1.50e-03
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-75
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-83
 
 Estimating lambda
 -----------------
@@ -150,12 +158,14 @@ RiskMetrics instead
 fixed 0.94 for every series, trading a little fit for simplicity and
 comparability across a whole portfolio.
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-78
+.. GENERATED FROM PYTHON SOURCE LINES 83-88
 
 .. code-block:: Python
 
 
-    print(f"maximum-likelihood lambda: {EWMA.fit(r).params['lam']:.3f}")
+    lam_hat = EWMA.fit(r).params["lam"]
+    print(f"maximum-likelihood lambda: {lam_hat:.3f}")
+    assert 0.8 < lam_hat < 1
     plt.show()
 
 
@@ -173,7 +183,7 @@ comparability across a whole portfolio.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.054 seconds)
+   **Total running time of the script:** (0 minutes 0.059 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_volatility_plot_06_riskmetrics_ewma.py:

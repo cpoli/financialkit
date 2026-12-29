@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/interest_rate_models_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/interest_rate_models_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -478,7 +518,9 @@ today’s curve as an input instead of an output, which Hull and White,
 Black, Derman and Toy, and finally Heath, Jarrow and Morton turned into
 a general no-arbitrage framework. The third was to model the rates the
 market actually quotes, LIBOR and swap rates, so that the traders’
-Black formulas became exact. This chronology traces the ideas behind
+Black formulas became exact, and, after LIBOR, overnight rates
+compounded in arrears. Trees and simulation carried the models to
+callable bonds and mortgages. This chronology traces the ideas behind
 <a class="reference internal" href="../api/interest_rate_models.html#module-financialkit.interest_rate_models" title="financialkit.interest_rate_models"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.interest_rate_models</span></code></a>.</p>
 <nav class="contents local" id="timeline">
 <p class="topic-title">Timeline</p>
@@ -491,15 +533,18 @@ Black formulas became exact. This chronology traces the ideas behind
 <li><p><a class="reference internal" href="#the-ho-lee-model" id="id6">1986 – The Ho-Lee Model</a></p></li>
 <li><p><a class="reference internal" href="#jamshidian-s-bond-option-formula" id="id7">1989 – Jamshidian’s Bond Option Formula</a></p></li>
 <li><p><a class="reference internal" href="#jamshidian-s-decomposition-swaptions" id="id8">1989 – Jamshidian’s Decomposition: Swaptions</a></p></li>
-<li><p><a class="reference internal" href="#the-hull-white-model" id="id9">1990 – The Hull-White Model</a></p></li>
-<li><p><a class="reference internal" href="#the-black-derman-toy-tree" id="id10">1990 – The Black-Derman-Toy Tree</a></p></li>
-<li><p><a class="reference internal" href="#the-futures-convexity-adjustment" id="id11">1990 – The Futures Convexity Adjustment</a></p></li>
-<li><p><a class="reference internal" href="#the-heath-jarrow-morton-drift-condition" id="id12">1992 – The Heath-Jarrow-Morton Drift Condition</a></p></li>
-<li><p><a class="reference internal" href="#duffie-kan-affine-term-structures" id="id13">1996 – Duffie-Kan Affine Term Structures</a></p></li>
-<li><p><a class="reference internal" href="#bgm-caps-and-floors-by-black-s-formula" id="id14">1997 – BGM: Caps and Floors by Black’s Formula</a></p></li>
-<li><p><a class="reference internal" href="#jamshidian-s-swap-market-model" id="id15">1997 – Jamshidian’s Swap Market Model</a></p></li>
-<li><p><a class="reference internal" href="#brigo-mercurio-g2" id="id16">2001 – Brigo-Mercurio G2++</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id17">See Also</a></p></li>
+<li><p><a class="reference internal" href="#richard-roll-mbs-prepayment-under-a-short-rate-model" id="id9">1989 – Richard-Roll: MBS Prepayment under a Short-Rate Model</a></p></li>
+<li><p><a class="reference internal" href="#the-hull-white-model" id="id10">1990 – The Hull-White Model</a></p></li>
+<li><p><a class="reference internal" href="#the-black-derman-toy-tree" id="id11">1990 – The Black-Derman-Toy Tree</a></p></li>
+<li><p><a class="reference internal" href="#the-futures-convexity-adjustment" id="id12">1990 – The Futures Convexity Adjustment</a></p></li>
+<li><p><a class="reference internal" href="#the-heath-jarrow-morton-drift-condition" id="id13">1992 – The Heath-Jarrow-Morton Drift Condition</a></p></li>
+<li><p><a class="reference internal" href="#hull-white-trinomial-tree-callable-bonds-and-the-oas" id="id14">1994 – Hull-White Trinomial Tree: Callable Bonds and the OAS</a></p></li>
+<li><p><a class="reference internal" href="#duffie-kan-affine-term-structures" id="id15">1996 – Duffie-Kan Affine Term Structures</a></p></li>
+<li><p><a class="reference internal" href="#bgm-caps-and-floors-by-black-s-formula" id="id16">1997 – BGM: Caps and Floors by Black’s Formula</a></p></li>
+<li><p><a class="reference internal" href="#jamshidian-s-swap-market-model" id="id17">1997 – Jamshidian’s Swap Market Model</a></p></li>
+<li><p><a class="reference internal" href="#brigo-mercurio-g2" id="id18">2001 – Brigo-Mercurio G2++</a></p></li>
+<li><p><a class="reference internal" href="#lyashenko-mercurio-forward-market-model-for-backward-looking-rates" id="id19">2019 – Lyashenko-Mercurio: Forward Market Model for Backward-Looking Rates</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id20">See Also</a></p></li>
 </ul>
 </nav>
 <section id="feynman-kac-bond-prices-by-monte-carlo">
@@ -695,8 +740,41 @@ Finance</em> 44(1) (1989) 205-209.</p>
 <p><a class="reference internal" href="../api/gallery/interest_rate_models/options/plot_02_jamshidian_swaption.html"><span class="doc">Jamshidian’s decomposition: swaptions in one-factor models</span></a></p>
   <div class="sphx-glr-thumbnail-title">Jamshidian's decomposition: swaptions in one-factor models</div>
 </div></div></section>
+<section id="richard-roll-mbs-prepayment-under-a-short-rate-model">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">1989 – Richard-Roll: MBS Prepayment under a Short-Rate Model</a><a class="headerlink" href="#richard-roll-mbs-prepayment-under-a-short-rate-model" title="Link to this heading">#</a></h2>
+<p>A mortgage pass-through hands its investor every payment the
+homeowners make, including early repayments, and homeowners repay
+early mostly when rates have fallen enough to refinance. The investor
+is short an option whose exercise depends on the path of rates and on
+how borrowers actually behave. Scott Richard and Richard Roll, at
+Goldman Sachs, modelled the prepayment rate as a product of four
+effects estimated from pool data: a refinancing incentive that is an
+S-shaped function of the gap between the mortgage rate and current
+rates, seasoning, seasonality and burnout. Run along simulated
+short-rate paths, as Schwartz and Torous proposed the same year, the
+model values pass-throughs and shows their negative convexity.</p>
+<div class="math notranslate nohighlight">
+\[\text{CPR}_t = \underbrace{\left[0.28 + 0.14\arctan\big(-8.57 + 430(\text{WAC} - R_t)\big)\right]}_{\text{refinancing}}
+\cdot \min\left(1, \frac{t}{30}\right) \cdot s_{m(t)} \cdot \left(0.3 + 0.7\frac{B_{t-1}}{B_0}\right)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.mbs.richard_roll_cpr()</span></code>
+gives the four effects in the arctangent parameterisation used in
+textbooks, and <code class="xref py py-func docutils literal notranslate"><span class="pre">mbs_price()</span></code>
+amortises a pool month by month along the paths of any one-factor
+short-rate model, with the model’s 10-year yield as the refinancing
+rate, and discounts each path with its own rates. The example draws the
+S-curve with burnout, the expected prepayments along Hull-White paths
+and the price compression as rates fall.</p>
+<p><em>References:</em> S. F. Richard and R. Roll, “Prepayments on Fixed-Rate
+Mortgage-Backed Securities,” <em>Journal of Portfolio Management</em> 15(3)
+(1989) 73-82; E. S. Schwartz and W. N. Torous, “Prepayment and the
+Valuation of Mortgage-Backed Securities,” <em>Journal of Finance</em> 44(2)
+(1989) 375-392.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A mortgage pass-through passes the homeowners&#x27; payments to the investor, prepayments included, and homeowners prepay most when rates have fallen. Richard and Roll (1989) wrote the conditional prepayment rate as the product of four effects: a refinancing incentive (an S-curve in the gap between the mortgage rate and the refinancing rate), seasoning (young loans prepay slowly), seasonality (people move in summer) and burnout (once the eager refinancers are gone the rest prepay less)."><img alt="" src="../_images/sphx_glr_plot_01_richard_roll_prepayment_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interest_rate_models/mbs/plot_01_richard_roll_prepayment.html"><span class="doc">Richard-Roll: MBS prepayment under a short-rate model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Richard-Roll: MBS prepayment under a short-rate model</div>
+</div></div></section>
 <section id="the-hull-white-model">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">1990 – The Hull-White Model</a><a class="headerlink" href="#the-hull-white-model" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1990 – The Hull-White Model</a><a class="headerlink" href="#the-hull-white-model" title="Link to this heading">#</a></h2>
 <p>John Hull and Alan White extended Vasicek’s model the way Ho and Lee
 had extended Merton’s: a time-dependent drift fits today’s curve, while
 mean reversion keeps rates bounded and makes long yields less volatile
@@ -710,15 +788,21 @@ default one-factor model.</p>
 <p><em>Implementation:</em> <a class="reference internal" href="../api/interest_rate_models.html#financialkit.interest_rate_models.HullWhiteModel" title="financialkit.interest_rate_models.systems.curve_fitted.HullWhiteModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.curve_fitted.HullWhiteModel</span></code></a>
 writes the rate as an exact Ornstein-Uhlenbeck deviation from a
 deterministic shift, so simulation has no discretisation bias. The
-example contrasts its rate paths and yield volatilities with Ho-Lee’s.</p>
+first example contrasts its rate paths and yield volatilities with
+Ho-Lee’s. <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.calibration.hull_white_calibrate()</span></code>
+fits <span class="math notranslate nohighlight">\((a, \sigma)\)</span> to Black cap or swaption volatilities, which the
+second example recovers from quotes generated by a known model.</p>
 <p><em>References:</em> J. Hull and A. White, “Pricing Interest-Rate-Derivative
 Securities,” <em>Review of Financial Studies</em> 3(4) (1990) 573-592.</p>
 <div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="John Hull and Alan White (1990) combined Vasicek&#x27;s mean reversion with Ho and Lee&#x27;s curve fitting,"><img alt="" src="../_images/sphx_glr_plot_02_hull_white_thumb.png" />
 <p><a class="reference internal" href="../api/gallery/interest_rate_models/curve_fitted/plot_02_hull_white.html"><span class="doc">Hull-White: extended Vasicek</span></a></p>
   <div class="sphx-glr-thumbnail-title">Hull-White: extended Vasicek</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Hull-White fits today&#x27;s curve by construction, which leaves the mean reversion a and volatility \sigma to be chosen. In practice they are fitted to the options the model will hedge: caps, quoted as flat Black volatilities, and swaptions, quoted as Black volatilities of the forward swap rate. Each quote becomes a price with Black&#x27;s formula, and scipy.optimize.least_squares matches the model&#x27;s prices (caplets as puts on zero-coupon bonds, swaptions by Jamshidian&#x27;s decomposition), each error divided by its Black vega so the fit is in volatility points."><img alt="" src="../_images/sphx_glr_plot_05_hull_white_calibration_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interest_rate_models/curve_fitted/plot_05_hull_white_calibration.html"><span class="doc">Hull-White calibrated to caps and swaptions</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hull-White calibrated to caps and swaptions</div>
 </div></div></section>
 <section id="the-black-derman-toy-tree">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">1990 – The Black-Derman-Toy Tree</a><a class="headerlink" href="#the-black-derman-toy-tree" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">1990 – The Black-Derman-Toy Tree</a><a class="headerlink" href="#the-black-derman-toy-tree" title="Link to this heading">#</a></h2>
 <p>Fischer Black, Emanuel Derman and William Toy built Goldman Sachs’s
 bond-option model as a binomial tree of lognormal short rates. Rates
 cannot go negative, the tree is fitted level by level to the market
@@ -745,7 +829,7 @@ Income</em> 1(1) (1991) 62-74.</p>
   <div class="sphx-glr-thumbnail-title">Black-Derman-Toy: a lognormal rate tree</div>
 </div></div></section>
 <section id="the-futures-convexity-adjustment">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">1990 – The Futures Convexity Adjustment</a><a class="headerlink" href="#the-futures-convexity-adjustment" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">1990 – The Futures Convexity Adjustment</a><a class="headerlink" href="#the-futures-convexity-adjustment" title="Link to this heading">#</a></h2>
 <p>A Eurodollar futures contract is marked to market every day; a forward
 rate agreement pays only at the end. Daily settlement means futures
 gains are reinvested when rates are high and losses financed when they
@@ -768,7 +852,7 @@ Hull, <em>Options, Futures, and Other Derivatives</em>, 10th ed. (Pearson,
   <div class="sphx-glr-thumbnail-title">The futures convexity adjustment</div>
 </div></div></section>
 <section id="the-heath-jarrow-morton-drift-condition">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">1992 – The Heath-Jarrow-Morton Drift Condition</a><a class="headerlink" href="#the-heath-jarrow-morton-drift-condition" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">1992 – The Heath-Jarrow-Morton Drift Condition</a><a class="headerlink" href="#the-heath-jarrow-morton-drift-condition" title="Link to this heading">#</a></h2>
 <p>David Heath, Robert Jarrow and Andrew Morton stopped modelling the short
 rate and modelled the whole forward curve, started from today’s market.
 Their theorem says that once the volatility of forward rates is chosen,
@@ -793,8 +877,40 @@ Claims Valuation,” <em>Econometrica</em> 60(1) (1992) 77-105.</p>
 <p><a class="reference internal" href="../api/gallery/interest_rate_models/hjm/plot_01_hjm_drift_condition.html"><span class="doc">Heath-Jarrow-Morton: the drift condition</span></a></p>
   <div class="sphx-glr-thumbnail-title">Heath-Jarrow-Morton: the drift condition</div>
 </div></div></section>
+<section id="hull-white-trinomial-tree-callable-bonds-and-the-oas">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">1994 – Hull-White Trinomial Tree: Callable Bonds and the OAS</a><a class="headerlink" href="#hull-white-trinomial-tree-callable-bonds-and-the-oas" title="Link to this heading">#</a></h2>
+<p>Hull and White’s procedure for building their model numerically made it
+the industry’s tool for bonds with embedded options. The rate deviation
+lives on a trinomial grid whose branch probabilities match the mean
+reversion; at a level <span class="math notranslate nohighlight">\(j_{max}\)</span> the branching turns inward, so the
+tree stops widening, and a shift per time step, found by forward
+induction through Arrow-Debreu prices, reprices today’s curve exactly.
+Backward induction then values callable and putable bonds, and the
+option-adjusted spread, the spread over the tree’s rates at which the
+model matches a bond’s market price, separates the pay for credit and
+liquidity from the value of the embedded call.</p>
+<div class="math notranslate nohighlight">
+\[p_m = \tfrac23 - j^2M^2, \quad p_{u,d} = \tfrac16 + \tfrac12(j^2M^2 \pm jM), \qquad
+\alpha_i = \frac{1}{\Delta t}\ln\frac{\sum_j Q_{i,j}\,e^{-j\Delta x\,\Delta t}}{P(0, t_{i+1})}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.curve_fitted.hull_white_tree()</span></code>
+builds the tree as a <a class="reference internal" href="../api/interest_rate_models.html#financialkit.interest_rate_models.TrinomialRateTree" title="financialkit.interest_rate_models.core.base.TrinomialRateTree"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrinomialRateTree</span></code></a>
+and reproduces Hull’s three-step example;
+<code class="xref py py-func docutils literal notranslate"><span class="pre">callable_bond_price()</span></code>
+values callable bonds on it and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">option_adjusted_spread()</span></code>
+finds the OAS with <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html#scipy.optimize.brentq" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.brentq()</span></code></a>. The example shows the
+tree converging to Jamshidian’s closed form, the callable bond’s price
+compression and the OAS against the Z-spread.</p>
+<p><em>References:</em> J. Hull and A. White, “Numerical Procedures for
+Implementing Term Structure Models I: Single-Factor Models,” <em>Journal of
+Derivatives</em> 2(1) (1994) 7-16; J. C. Hull, <em>Options, Futures, and Other
+Derivatives</em>, 10th ed. (Pearson, 2018), Section 32.7.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hull and White (1994) built their model as a trinomial tree. The rate deviation sits on a grid j\Delta x, \Delta x = \sigma\sqrt{3\Delta t}, its branch probabilities match the mean reversion, and at |j| = j_{max} the branching turns inward, so the tree stops widening. A shift per time step, fitted by forward induction, makes the tree reprice today&#x27;s curve."><img alt="" src="../_images/sphx_glr_plot_06_callable_bond_oas_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interest_rate_models/curve_fitted/plot_06_callable_bond_oas.html"><span class="doc">Hull-White trinomial tree: callable bonds and the option-adjusted spread</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hull-White trinomial tree: callable bonds and the option-adjusted spread</div>
+</div></div></section>
 <section id="duffie-kan-affine-term-structures">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">1996 – Duffie-Kan Affine Term Structures</a><a class="headerlink" href="#duffie-kan-affine-term-structures" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">1996 – Duffie-Kan Affine Term Structures</a><a class="headerlink" href="#duffie-kan-affine-term-structures" title="Link to this heading">#</a></h2>
 <p>Darrell Duffie and Rui Kan characterised the models in which bond
 yields are affine in the state variables: those whose drift and
 variance are themselves affine. Vasicek and CIR are one-dimensional
@@ -816,7 +932,7 @@ Rates,” <em>Mathematical Finance</em> 6(4) (1996) 379-406.</p>
   <div class="sphx-glr-thumbnail-title">Duffie-Kan: affine term structures</div>
 </div></div></section>
 <section id="bgm-caps-and-floors-by-black-s-formula">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">1997 – BGM: Caps and Floors by Black’s Formula</a><a class="headerlink" href="#bgm-caps-and-floors-by-black-s-formula" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">1997 – BGM: Caps and Floors by Black’s Formula</a><a class="headerlink" href="#bgm-caps-and-floors-by-black-s-formula" title="Link to this heading">#</a></h2>
 <p>Traders had priced each caplet with Black’s formula on its forward
 LIBOR rate since the 1980s, with no model to say why. Alan Brace,
 Dariusz Gatarek and Marek Musiela (and independently Miltersen,
@@ -843,7 +959,7 @@ K. R. Miltersen, K. Sandmann and D. Sondermann, <em>Journal of Finance</em>
   <div class="sphx-glr-thumbnail-title">Brace-Gatarek-Musiela: caps and floors by Black's formula</div>
 </div></div></section>
 <section id="jamshidian-s-swap-market-model">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">1997 – Jamshidian’s Swap Market Model</a><a class="headerlink" href="#jamshidian-s-swap-market-model" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">1997 – Jamshidian’s Swap Market Model</a><a class="headerlink" href="#jamshidian-s-swap-market-model" title="Link to this heading">#</a></h2>
 <p>Swaptions were also quoted through Black’s formula, applied to the
 forward swap rate. Jamshidian showed that this too is exact in a model
 of its own: with the fixed leg’s annuity as numeraire, the forward swap
@@ -866,7 +982,7 @@ Measures,” <em>Finance and Stochastics</em> 1(4) (1997) 293-330.</p>
   <div class="sphx-glr-thumbnail-title">Jamshidian's swap market model: Black swaptions</div>
 </div></div></section>
 <section id="brigo-mercurio-g2">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">2001 – Brigo-Mercurio G2++</a><a class="headerlink" href="#brigo-mercurio-g2" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2001 – Brigo-Mercurio G2++</a><a class="headerlink" href="#brigo-mercurio-g2" title="Link to this heading">#</a></h2>
 <p>In any one-factor model a single shock moves the whole curve, so the
 1-year and 30-year yields are perfectly correlated, which the data
 reject. Damiano Brigo and Fabio Mercurio’s G2++ adds a second Gaussian
@@ -880,19 +996,63 @@ curve. The model is equivalent to Hull and White’s two-factor model of
 dy = -b y\,dt + \eta\,dW_2, \quad dW_1\,dW_2 = \rho\,dt\]</div>
 <p><em>Implementation:</em> <a class="reference internal" href="../api/interest_rate_models.html#financialkit.interest_rate_models.G2PlusPlusModel" title="financialkit.interest_rate_models.systems.two_factor.G2PlusPlusModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.two_factor.G2PlusPlusModel</span></code></a>
 gives bond prices, bond-option volatilities, the yield correlation
-structure and simulated factors on correlated increments. The example
-maps the correlation between maturities and checks the fitted curve by
-simulation.</p>
+structure and simulated factors on correlated increments.
+<code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.two_factor.g2pp_swaption()</span></code>
+prices swaptions by Brigo and Mercurio’s one-dimensional integral, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.calibration.g2pp_calibrate()</span></code>
+fits the model to caps or swaptions. The first example maps the
+correlation between maturities and checks the fitted curve by simulation;
+the second fits G2++ and Hull-White to a swaption grid, which only the
+two-factor model matches across tenors.</p>
 <p><em>References:</em> D. Brigo and F. Mercurio, <em>Interest Rate Models – Theory
-and Practice</em> (Springer, 2001; 2nd ed. 2006), Chapter 4.2; J. Hull and
+and Practice</em> (Springer, 2001; 2nd ed. 2006), Chapter 4.2 (Theorem 4.2.3
+for swaptions); J. Hull and
 A. White, “Numerical Procedures for Implementing Term Structure Models
 II: Two-Factor Models,” <em>Journal of Derivatives</em> 2(2) (1994) 37-48.</p>
 <div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In a one-factor model a single shock moves every yield, so the 1-year and 30-year rates are perfectly correlated, which the data flatly reject. Damiano Brigo and Fabio Mercurio&#x27;s G2++ (2001) adds a second Gaussian factor,"><img alt="" src="../_images/sphx_glr_plot_07_g2pp_thumb.png" />
 <p><a class="reference internal" href="../api/gallery/interest_rate_models/short_rate/plot_07_g2pp.html"><span class="doc">Brigo-Mercurio G2++: two Gaussian factors</span></a></p>
   <div class="sphx-glr-thumbnail-title">Brigo-Mercurio G2++: two Gaussian factors</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A one-factor model moves the whole curve with one shock, so a swaption on a 1-year swap and one on a 10-year swap see the same source of risk; the model has nothing to trade off between short and long tenors. G2++&#x27;s two correlated factors do. Swaptions have no Jamshidian decomposition in two factors, but Brigo and Mercurio (2001) reduce the price to a one-dimensional integral: given the first factor at expiry, the swap is in the money on one side of a single level of the second, so the conditional price is a closed form in normal CDFs."><img alt="" src="../_images/sphx_glr_plot_08_g2pp_swaption_calibration_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interest_rate_models/short_rate/plot_08_g2pp_swaption_calibration.html"><span class="doc">G2++ calibrated to a swaption grid</span></a></p>
+  <div class="sphx-glr-thumbnail-title">G2++ calibrated to a swaption grid</div>
+</div></div></section>
+<section id="lyashenko-mercurio-forward-market-model-for-backward-looking-rates">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2019 – Lyashenko-Mercurio: Forward Market Model for Backward-Looking Rates</a><a class="headerlink" href="#lyashenko-mercurio-forward-market-model-for-backward-looking-rates" title="Link to this heading">#</a></h2>
+<p>When LIBOR was replaced by overnight rates such as SOFR, the term rate
+paid at the end of a period became the overnight rate compounded in
+arrears, known only when the period ends. The LIBOR market model had no
+place for it, because its rates are fixed at the start. Andrei Lyashenko
+and Fabio Mercurio extended each forward rate past the start of its
+period: it keeps moving as the overnight fixings arrive, ends at the
+compounded rate, and stays a martingale under its payment-date forward
+measure. With its volatility decaying to zero over the period, the
+market model prices both kinds of rate, and the in-arrears caplet keeps
+Black’s formula with a third of the accrual period added to the
+variance.</p>
+<div class="math notranslate nohighlight">
+\[dR_j = \sigma_j\,g_j(t)\,R_j\,dW, \quad g_j(t) = \min\left(1, \frac{(T_j - t)^+}{\tau_j}\right), \qquad
+\text{caplet}_j = \tau_j P(0, T_j)\,\text{Black}\left(R_j(0), K, \sigma_j^2\left(T_{j-1} + \tfrac{\tau_j}{3}\right)\right)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.interest_rate_models.systems.forward_market.fmm_caplet_price()</span></code>
+prices lognormal and normal caplets and floorlets on backward- or
+forward-looking rates,
+<code class="xref py py-func docutils literal notranslate"><span class="pre">simulate_fmm_rate()</span></code>
+simulates the extended forward rate with exact variance increments, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">fmm_volatility_decay()</span></code>
+gives <span class="math notranslate nohighlight">\(g_j\)</span>. The example shows the paths freezing over the
+accrual period, checks the caplet against simulation, plots the
+volatility uplift and recovers the forward from compounded Hull-White
+short rates.</p>
+<p><em>References:</em> A. Lyashenko and F. Mercurio, “Looking Forward to
+Backward-Looking Rates: A Modeling Framework for Term Rates Replacing
+LIBOR,” SSRN 3330240 (2019); A. Lyashenko and F. Mercurio, “Looking
+Forward to Backward-Looking Rates: Completing the Generalized Forward
+Market Model,” SSRN 3482132 (2019).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="LIBOR was fixed at the start of its accrual period. Its replacements are overnight rates compounded in arrears, known only at the end of the period. Lyashenko and Mercurio (2019) extended the forward rate R_j(t) = [P(t, T_{j-1})/P(t, T_j) - 1]/\tau past T_{j-1}: it keeps moving as the overnight fixings arrive and ends at the compounded rate itself, a martingale under the T_j-forward measure throughout. Its volatility decays to zero over the accrual period, \sigma g_j(t), and with a linear decay a caplet on the compounded rate is Black&#x27;s formula with total variance"><img alt="" src="../_images/sphx_glr_plot_05_lyashenko_mercurio_fmm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interest_rate_models/options/plot_05_lyashenko_mercurio_fmm.html"><span class="doc">Lyashenko-Mercurio forward market model for backward-looking rates</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Lyashenko-Mercurio forward market model for backward-looking rates</div>
 </div></div></section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/interest_rate_models.html"><span class="doc">financialkit.interest_rate_models</span></a></p></li>
 <li><p><a class="reference internal" href="fixed_income_breakthroughs.html"><span class="doc">Breakthroughs in Fixed Income</span></a></p></li>
@@ -936,7 +1096,7 @@ II: Two-Factor Models,” <em>Journal of Derivatives</em> 2(2) (1994) 37-48.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -956,14 +1116,17 @@ II: Two-Factor Models,” <em>Journal of Derivatives</em> 2(2) (1994) 37-48.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-ho-lee-model">1986 – The Ho-Lee Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jamshidian-s-bond-option-formula">1989 – Jamshidian’s Bond Option Formula</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jamshidian-s-decomposition-swaptions">1989 – Jamshidian’s Decomposition: Swaptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#richard-roll-mbs-prepayment-under-a-short-rate-model">1989 – Richard-Roll: MBS Prepayment under a Short-Rate Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hull-white-model">1990 – The Hull-White Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-black-derman-toy-tree">1990 – The Black-Derman-Toy Tree</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-futures-convexity-adjustment">1990 – The Futures Convexity Adjustment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-heath-jarrow-morton-drift-condition">1992 – The Heath-Jarrow-Morton Drift Condition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hull-white-trinomial-tree-callable-bonds-and-the-oas">1994 – Hull-White Trinomial Tree: Callable Bonds and the OAS</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duffie-kan-affine-term-structures">1996 – Duffie-Kan Affine Term Structures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bgm-caps-and-floors-by-black-s-formula">1997 – BGM: Caps and Floors by Black’s Formula</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jamshidian-s-swap-market-model">1997 – Jamshidian’s Swap Market Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brigo-mercurio-g2">2001 – Brigo-Mercurio G2++</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lyashenko-mercurio-forward-market-model-for-backward-looking-rates">2019 – Lyashenko-Mercurio: Forward Market Model for Backward-Looking Rates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>
   </nav></div>
@@ -989,9 +1152,9 @@ II: Two-Factor Models,” <em>Journal of Derivatives</em> 2(2) (1994) 37-48.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1011,7 +1174,7 @@ II: Two-Factor Models,” <em>Journal of Derivatives</em> 2(2) (1994) 37-48.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1024,7 +1187,7 @@ II: Two-Factor Models,” <em>Journal of Derivatives</em> 2(2) (1994) 37-48.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

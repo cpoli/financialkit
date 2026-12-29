@@ -55,7 +55,7 @@ the NPV polynomial in :math:`1/(1 + r)`, and
 The pump
 --------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-37
+.. GENERATED FROM PYTHON SOURCE LINES 28-39
 
 .. code-block:: Python
 
@@ -67,6 +67,8 @@ The pump
         warnings.simplefilter("always")
         irr(pump)
     print("irr() warned:", any(issubclass(w.category, MultipleIRRWarning) for w in caught))
+    assert sign_changes(pump) == 2 and np.allclose(irr_all(pump), [0.25, 4.0])
+    assert any(issubclass(w.category, MultipleIRRWarning) for w in caught)
 
 
 
@@ -83,14 +85,14 @@ The pump
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-42
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
 
 The NPV profile is a hump
 -------------------------
 Is a 25% IRR "good"? Is 400%? Neither tells the investor anything; the
 NPV at the cost of capital does.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-49
+.. GENERATED FROM PYTHON SOURCE LINES 44-51
 
 .. code-block:: Python
 
@@ -116,7 +118,7 @@ NPV at the cost of capital does.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.027 seconds)
+   **Total running time of the script:** (0 minutes 0.030 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_value_irr_plot_02_lorie_savage_multiple_irr.py:

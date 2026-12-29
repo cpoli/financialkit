@@ -54,13 +54,15 @@ ahead of predicted rises pays.
 Without information: the even split
 -----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-31
+.. GENERATED FROM PYTHON SOURCE LINES 27-33
 
 .. code-block:: Python
 
 
     plain = bertsimas_lo(S, T, theta)
     print(f"trades {plain.trades[:3]} ..., excess cost {plain.expected_cost:.0f} = theta S^2 (T + 1) / (2T)")
+    assert np.allclose(plain.trades, S / T)
+    assert np.isclose(plain.expected_cost, theta * S**2 * (T + 1) / (2 * T))
 
 
 
@@ -75,7 +77,7 @@ Without information: the even split
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-37
+.. GENERATED FROM PYTHON SOURCE LINES 34-39
 
 A signal tilts the schedule
 ---------------------------
@@ -83,10 +85,13 @@ A signal tilts the schedule
 With a positive signal prices are expected to rise, so the trader buys
 early; with a negative one it waits.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-47
+.. GENERATED FROM PYTHON SOURCE LINES 39-52
 
 .. code-block:: Python
 
+
+    early, late = bertsimas_lo(S, T, theta, gamma, rho, sigma_eta, x0=3.0).trades, bertsimas_lo(S, T, theta, gamma, rho, sigma_eta, x0=-3.0).trades
+    assert early[0] > S / T > late[0] and np.isclose(early.sum(), S) and np.isclose(late.sum(), S)
 
     fig, ax = plt.subplots(figsize=(7, 3.5))
     k = np.arange(T)
@@ -109,7 +114,7 @@ early; with a negative one it waits.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-53
+.. GENERATED FROM PYTHON SOURCE LINES 53-58
 
 The value of reacting to the signal
 -----------------------------------
@@ -117,7 +122,7 @@ The value of reacting to the signal
 Simulate the signal and prices, follow the closed-loop policy along each
 realised path, and compare costs with the even split.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-76
+.. GENERATED FROM PYTHON SOURCE LINES 58-82
 
 .. code-block:: Python
 
@@ -136,6 +141,7 @@ realised path, and compare costs with the even split.
             out[j] = P @ trades
     saving = cost_twap - cost_opt
     print(f"average saving over TWAP {saving.mean():.0f} ± {saving.std() / np.sqrt(n_paths):.0f} (TWAP excess cost {plain.expected_cost:.0f})")
+    assert saving.mean() > 4 * saving.std() / np.sqrt(n_paths)
 
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.hist(saving, bins=50, color="C0")
@@ -165,7 +171,7 @@ realised path, and compare costs with the even split.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.152 seconds)
+   **Total running time of the script:** (0 minutes 0.150 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_execution_plot_02_bertsimas_lo.py:

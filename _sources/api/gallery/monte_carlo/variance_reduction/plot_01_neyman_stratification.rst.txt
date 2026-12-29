@@ -67,7 +67,7 @@ the money.
 Crude, proportional and Neyman allocations
 ------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-51
+.. GENERATED FROM PYTHON SOURCE LINES 40-53
 
 .. code-block:: Python
 
@@ -78,6 +78,8 @@ Crude, proportional and Neyman allocations
     ney = stratified_estimate(call, n, n_strata=20, allocation="neyman", rng=2)
     for res in (crude, prop, ney):
         print(f"{res.method:24s} {res.estimate:.4f} +/- {res.std_error:.4f}  variance reduction x{res.variance_ratio(crude):.1f}")
+        assert abs(res.estimate - exact) < 3 * res.std_error
+    assert ney.std_error < prop.std_error < crude.std_error
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     plot_estimator_comparison([crude, prop, ney], exact=exact, ax=axes[0])
@@ -103,19 +105,20 @@ Crude, proportional and Neyman allocations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-56
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
 
 Where Neyman puts the samples
 -----------------------------
 Strata of low :math:`U` end out of the money with zero variance and get
 only the two-sample floor.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-60
+.. GENERATED FROM PYTHON SOURCE LINES 58-63
 
 .. code-block:: Python
 
 
     plot_allocation(ney, ax=axes[1])
+    assert np.argmax(ney.allocation) == len(ney.allocation) - 1 and ney.allocation[0] == ney.allocation.min()
     fig.tight_layout()
     plt.show()
 
@@ -128,7 +131,7 @@ only the two-sample floor.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.064 seconds)
+   **Total running time of the script:** (0 minutes 0.080 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_variance_reduction_plot_01_neyman_stratification.py:

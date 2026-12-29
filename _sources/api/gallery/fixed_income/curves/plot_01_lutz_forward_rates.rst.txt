@@ -52,7 +52,7 @@ below it.
 Hull's Table 4.5
 ----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-32
+.. GENERATED FROM PYTHON SOURCE LINES 25-33
 
 .. code-block:: Python
 
@@ -62,6 +62,7 @@ Hull's Table 4.5
     fwd = forward_rates(tenors, zeros)
     for T, r, f in zip(tenors, zeros, fwd, strict=True):
         print(f"year {T:.0f}: zero {100 * r:.2f}%  forward for year {T:.0f} {100 * f:.2f}%")
+    assert np.allclose(fwd, [0.03, 0.05, 0.058, 0.062, 0.065])
 
 
 
@@ -80,12 +81,12 @@ Hull's Table 4.5
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-35
+.. GENERATED FROM PYTHON SOURCE LINES 34-36
 
 Forwards above a rising curve, below a falling one
 --------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-48
+.. GENERATED FROM PYTHON SOURCE LINES 36-50
 
 .. code-block:: Python
 
@@ -95,6 +96,7 @@ Forwards above a rising curve, below a falling one
     shapes = {"rising": 0.02 + 0.03 * (1 - np.exp(-t / 3)), "inverted": 0.05 - 0.02 * (1 - np.exp(-t / 2))}
     for ax, (name, r) in zip(axes, shapes.items(), strict=True):
         f = forward_rates(t, r)
+        assert np.all(f >= r - 1e-12) if name == "rising" else np.all(f <= r + 1e-12)
         ax.step(np.r_[0, t], 100 * np.r_[f, f[-1]], where="post", label="one-year forwards")
         ax.plot(t, 100 * r, "o-", label="zero rates")
         ax.set_title(name)
@@ -116,23 +118,25 @@ Forwards above a rising curve, below a falling one
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116d9cc20>
+    <matplotlib.legend.Legend object at 0x117c0a2a0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 Zero rates are time averages of forwards
 ----------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-56
+.. GENERATED FROM PYTHON SOURCE LINES 53-60
 
 .. code-block:: Python
 
 
     curve = ZeroCurve(t, shapes["rising"])
     f = forward_rates(t, shapes["rising"])
-    print("max |average of forwards - zero rate| =", np.abs(np.cumsum(f) / t - curve.zero_rate(t)).max())
+    average_error = np.abs(np.cumsum(f) / t - curve.zero_rate(t)).max()
+    print("max |average of forwards - zero rate| =", average_error)
+    assert average_error < 1e-12
     plt.show()
 
 
@@ -150,7 +154,7 @@ Zero rates are time averages of forwards
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.034 seconds)
+   **Total running time of the script:** (0 minutes 0.071 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_curves_plot_01_lutz_forward_rates.py:

@@ -51,13 +51,14 @@ dimension, with an error close to :math:`(\log n)^d / n`.
 Van der Corput fills the largest gap
 ------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-35
+.. GENERATED FROM PYTHON SOURCE LINES 24-36
 
 .. code-block:: Python
 
 
     print("base 2:", van_der_corput(8).tolist())
     print("base 3:", np.round(van_der_corput(8, base=3), 4).tolist())
+    assert np.allclose(van_der_corput(7), [1 / 2, 1 / 4, 3 / 4, 1 / 8, 5 / 8, 3 / 8, 7 / 8])
 
     fig, axes = plt.subplots(1, 4, figsize=(17, 4))
     x = van_der_corput(16)
@@ -86,12 +87,12 @@ Van der Corput fills the largest gap
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-38
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
 
 Halton points against random points
 -----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-42
+.. GENERATED FROM PYTHON SOURCE LINES 39-43
 
 .. code-block:: Python
 
@@ -112,14 +113,14 @@ Halton points against random points
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-47
+.. GENERATED FROM PYTHON SOURCE LINES 44-48
 
 Large neighbouring primes correlate
 -----------------------------------
 Coordinates 15 and 16 (bases 47 and 53) march in step for the first
 points; scrambling the digits breaks the pattern.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-50
+.. GENERATED FROM PYTHON SOURCE LINES 48-51
 
 .. code-block:: Python
 
@@ -139,12 +140,12 @@ points; scrambling the digits breaks the pattern.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-53
+.. GENERATED FROM PYTHON SOURCE LINES 52-54
 
 Integration error
 -----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-63
+.. GENERATED FROM PYTHON SOURCE LINES 54-66
 
 .. code-block:: Python
 
@@ -154,6 +155,8 @@ Integration error
     fig, ax = plt.subplots(figsize=(6, 4))
     mc = [abs(f(np.random.default_rng(n).random((n, 3))).mean() - 1) for n in ns]
     ha = [abs(f(halton(n, 3)).mean() - 1) for n in ns]
+    print(f"N = {ns[-1]}: random error {mc[-1]:.1e}, Halton error {ha[-1]:.1e}")
+    assert ha[-1] < mc[-1] / 10
     plot_error_convergence(ns, mc, ax=ax, label="random", rates=(0.5,))
     plot_error_convergence(ns, ha, ax=ax, label="Halton", rates=(1.0,))
     ax.set_title("d = 3")
@@ -167,13 +170,19 @@ Integration error
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    N = 16384: random error 4.5e-03, Halton error 3.6e-04
+
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.092 seconds)
+   **Total running time of the script:** (0 minutes 0.163 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_quasi_monte_carlo_plot_01_halton.py:

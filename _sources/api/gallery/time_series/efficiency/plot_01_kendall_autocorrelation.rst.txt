@@ -88,7 +88,7 @@ Every autocorrelation of the changes sits inside the 95% band
 :math:`\pm 1.96/\sqrt n` (or close to it, as one in twenty should not),
 while the levels decay only slowly from one.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-54
+.. GENERATED FROM PYTHON SOURCE LINES 43-58
 
 .. code-block:: Python
 
@@ -100,8 +100,12 @@ while the levels decay only slowly from one.
     ax2.set_title("...but the changes are uncorrelated")
     fig.tight_layout()
 
+    band = bartlett_band(changes.size)
     rho = autocorrelation(changes, 30)[1:]
-    print(f"band: +/-{bartlett_band(changes.size):.3f}; lags outside it: {np.sum(np.abs(rho) > bartlett_band(changes.size))} of 30")
+    outside = np.sum(np.abs(rho) > band)
+    print(f"band: +/-{band:.3f}; lags outside it: {outside} of 30")
+    assert outside <= 4  # 1.5 expected by chance
+    assert autocorrelation(log_price, 1)[1] > 0.95
     plt.show()
 
 
@@ -124,7 +128,7 @@ while the levels decay only slowly from one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.554 seconds)
+   **Total running time of the script:** (0 minutes 0.084 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_efficiency_plot_01_kendall_autocorrelation.py:

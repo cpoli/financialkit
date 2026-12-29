@@ -5,9 +5,10 @@ Examples
 
 This gallery walks through every public feature of ``financialkit.risk``:
 value at risk by historical, parametric, Cornish-Fisher, Monte Carlo,
-age-weighted and filtered historical methods; Roy's safety-first
-criterion; expected shortfall, coherence and Euler allocation; extreme
-value theory; VaR backtests; copulas and tail dependence; and drawdowns.
+age-weighted, filtered historical and delta-gamma methods, and adjusted
+for liquidity; Roy's safety-first criterion; expected shortfall,
+coherence, Euler allocation and the FRTB's liquidity horizons; extreme
+value theory; VaR and ES backtests; copulas and tail dependence; and drawdowns.
 
 See also the narrative tutorial:
 
@@ -20,12 +21,13 @@ Sections
 --------
 
 - **var** -- Cornish-Fisher, Roy's safety first, parametric (RiskMetrics)
-  VaR, Monte Carlo VaR, hybrid VaR and filtered historical simulation.
+  VaR, Monte Carlo VaR, hybrid VaR, filtered historical simulation,
+  Rouvinez's delta-gamma VaR and liquidity-adjusted VaR.
 - **expected_shortfall** -- the coherence axioms, Euler risk allocation
-  and the Acerbi-Tasche estimator.
+  the Acerbi-Tasche estimator and the FRTB liquidity-horizon cascade.
 - **extreme_value** -- Fisher-Tippett block maxima and peaks over threshold.
-- **backtesting** -- Kupiec's test, the Basel traffic light and
-  Christoffersen's independence test.
+- **backtesting** -- Kupiec's test, the Basel traffic light,
+  Christoffersen's independence test and Acerbi-Szekely ES backtests.
 - **copulas** -- Sklar's theorem with the Gaussian copula, and the t
   copula's tail dependence.
 - **drawdowns** -- maximum drawdown and the Calmar ratio.
@@ -52,7 +54,8 @@ Backtesting
 -----------
 
 Checking a VaR model against realised losses: the number of exceptions,
-the regulator's zones and whether exceptions cluster.
+the regulator's zones, whether exceptions cluster, and backtests of
+expected shortfall.
 
 
 .. raw:: html
@@ -114,6 +117,23 @@ the regulator's zones and whether exceptions cluster.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Christoffersen's independence test</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Expected shortfall was long said to be impossible to backtest, because it is not elicitable: no scoring function is minimised by the true ES. Acerbi and Szekely (2014) showed that this does not matter for a test, and proposed statistics with expectation zero under a correct model:">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/backtesting/images/thumb/sphx_glr_plot_04_acerbi_szekely_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/backtesting/plot_04_acerbi_szekely`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Acerbi-Szekely: backtesting expected shortfall</div>
     </div>
 
 
@@ -225,7 +245,8 @@ Expected shortfall and coherence
 --------------------------------
 
 What makes a risk measure coherent, why VaR is not, and how expected
-shortfall is estimated and allocated to positions.
+shortfall is estimated, allocated to positions and scaled to liquidity
+horizons under the FRTB.
 
 
 .. raw:: html
@@ -287,6 +308,23 @@ shortfall is estimated and allocated to positions.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Acerbi-Tasche expected shortfall</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Basel Committee&#x27;s Fundamental Review of the Trading Book (2016) made two changes to internal-model capital. The 99% VaR became a 97.5% expected shortfall, the same figure for normal returns but much larger when the tail is fat. And the single ten-day horizon became five liquidity horizons, 10 to 120 days, one for each risk factor. Ten-day ES figures are computed with the shocks of ever fewer, ever less liquid factors, and cascaded:">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/expected_shortfall/images/thumb/sphx_glr_plot_04_frtb_expected_shortfall_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/expected_shortfall/plot_04_frtb_expected_shortfall`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FRTB: 97.5% expected shortfall with liquidity horizons</div>
     </div>
 
 
@@ -358,8 +396,9 @@ Value at risk
 -------------
 
 The loss that is exceeded with a given small probability, estimated in
-closed form, by expansion, by simulation and from weighted or filtered
-history.
+closed form, by expansion, by simulation, from weighted or filtered
+history, to second order in an option book's Greeks, and with the cost
+of liquidating at the bid-ask spread.
 
 
 .. raw:: html
@@ -472,6 +511,40 @@ history.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Barone-Adesi: filtered historical simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A delta-normal VaR sees only the first derivatives of an option book, so it misses the convexity that dominates the loss of a short-option position. The second-order approximation">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/var/images/thumb/sphx_glr_plot_07_delta_gamma_var_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/var/plot_07_delta_gamma_var`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rouvinez: delta-gamma VaR</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A market VaR values the position at the mid price. Selling it means crossing half the bid-ask spread, and spreads widen exactly when prices fall. Bangia, Diebold, Schuermann and Stroughair (1999) added the cost of liquidating at a stressed relative spread to a lognormal VaR:">
+
+.. only:: html
+
+  .. image:: /api/gallery/risk/var/images/thumb/sphx_glr_plot_08_liquidity_adjusted_var_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/risk/var/plot_08_liquidity_adjusted_var`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bangia-Diebold-Schuermann-Stroughair: liquidity-adjusted VaR</div>
     </div>
 
 

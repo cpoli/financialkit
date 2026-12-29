@@ -33,34 +33,37 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'history/options_breakthroughs';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/history/options_breakthroughs.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -91,7 +94,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -106,7 +110,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -117,7 +121,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -184,6 +188,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -195,10 +206,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -207,14 +218,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -242,6 +253,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -251,16 +273,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -274,7 +296,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -317,6 +339,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -331,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -365,6 +394,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -437,7 +477,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -476,9 +516,10 @@ century and in London and Paris long before anyone could say what one
 was worth. The answer came in stages: a model of random prices in 1900,
 model-free relations in the late 1960s, the Black-Scholes replication
 argument in 1973, then the trees, approximations and inversions that
-turned one formula into a trading tool, and finally the smile that
-showed where the formula fails. This chronology traces the ideas behind
-<a class="reference internal" href="../api/options.html#module-financialkit.options" title="financialkit.options"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.options</span></code></a>.</p>
+turned one formula into a trading tool, the smile that showed where the
+formula fails, and the cash dividends, FX quotes, machine-precision
+inversion and negative prices that practice demanded since. This
+chronology traces the ideas behind <a class="reference internal" href="../api/options.html#module-financialkit.options" title="financialkit.options"><code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.options</span></code></a>.</p>
 <nav class="contents local" id="timeline">
 <p class="topic-title">Timeline</p>
 <ul class="simple">
@@ -497,7 +538,12 @@ showed where the formula fails. This chronology traces the ideas behind
 <li><p><a class="reference internal" href="#the-barone-adesi-whaley-approximation" id="id13">1987 – The Barone-Adesi-Whaley Approximation</a></p></li>
 <li><p><a class="reference internal" href="#the-volatility-smile" id="id14">1987 – The Volatility Smile</a></p></li>
 <li><p><a class="reference internal" href="#brenner-and-subrahmanyam-s-at-the-money-formula" id="id15">1988 – Brenner and Subrahmanyam’s At-the-Money Formula</a></p></li>
-<li><p><a class="reference internal" href="#the-leisen-reimer-tree" id="id16">1996 – The Leisen-Reimer Tree</a></p></li>
+<li><p><a class="reference internal" href="#the-bjerksund-stensland-american-approximation" id="id16">1993 – The Bjerksund-Stensland American Approximation</a></p></li>
+<li><p><a class="reference internal" href="#the-leisen-reimer-tree" id="id17">1996 – The Leisen-Reimer Tree</a></p></li>
+<li><p><a class="reference internal" href="#haug-haug-lewis-discrete-cash-dividends" id="id18">2003 – Haug-Haug-Lewis: Discrete Cash Dividends</a></p></li>
+<li><p><a class="reference internal" href="#castagna-mercurio-the-vanna-volga-fx-smile" id="id19">2007 – Castagna-Mercurio: the Vanna-Volga FX Smile</a></p></li>
+<li><p><a class="reference internal" href="#jackel-s-let-s-be-rational" id="id20">2015 – Jäckel’s “Let’s Be Rational”</a></p></li>
+<li><p><a class="reference internal" href="#negative-oil-futures-bachelier-returns-to-the-exchange" id="id21">2020 – Negative Oil Futures: Bachelier Returns to the Exchange</a></p></li>
 </ul>
 </nav>
 <section id="bachelier-s-theory-of-speculation">
@@ -612,7 +658,9 @@ practice the hedge is rebalanced discretely, and Boyle and Emanuel
 \[\Theta + \tfrac12 \sigma^2 S^2 \Gamma + (r - q) S \Delta = r V\]</div>
 <p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.options.systems.greeks.black_scholes_greeks()</span></code>
 returns all first-order Greeks plus vanna and volga, tested against
-<code class="xref py py-func docutils literal notranslate"><span class="pre">finite_difference_greeks()</span></code>.
+<code class="xref py py-func docutils literal notranslate"><span class="pre">finite_difference_greeks()</span></code>,
+which is built on <code class="xref py py-func docutils literal notranslate"><span class="pre">bump_greek()</span></code>,
+the Greek in any named input of any pricer.
 <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.options.systems.hedging.delta_hedge()</span></code> simulates a
 short option hedged at a chosen frequency. The examples check the
 Greeks and the PDE, then measure the hedging error.</p>
@@ -854,8 +902,35 @@ Compute the Implied Standard Deviation,” <em>Financial Analysts Journal</em>
 <p><a class="reference internal" href="../api/gallery/options/implied_vol/plot_04_brenner_subrahmanyam.html"><span class="doc">The Brenner-Subrahmanyam approximation</span></a></p>
   <div class="sphx-glr-thumbnail-title">The Brenner-Subrahmanyam approximation</div>
 </div></div></section>
+<section id="the-bjerksund-stensland-american-approximation">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">1993 – The Bjerksund-Stensland American Approximation</a><a class="headerlink" href="#the-bjerksund-stensland-american-approximation" title="Link to this heading">#</a></h2>
+<p>Petter Bjerksund and Gunnar Stensland took a different route to the
+American option. Instead of approximating the optimal policy’s value,
+they valued a simple policy exactly: exercise the first time the spot
+touches a flat trigger. With a flat barrier, the option is a portfolio
+of knock-out claims with closed forms. The trigger is placed between
+the exercise boundary just before expiry and the perpetual boundary,
+by a rule fitted to typical maturities. A feasible but suboptimal
+policy can only be worth less than the optimal one, so the price is a
+lower bound. It needs no root search, and for years it was the default
+American pricer in trading systems.</p>
+<div class="math notranslate nohighlight">
+\[C = \alpha S^\beta - \alpha\phi(S, T, \beta, I, I) + \phi(S, T, 1, I, I)
+    - \phi(S, T, 1, K, I) - K\phi(S, T, 0, I, I) + K\phi(S, T, 0, K, I)\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.options.systems.american.bjerksund_stensland()</span></code>
+prices calls and, through the put-call transformation, puts, and returns
+the trigger. The example reproduces Haug’s worked value, shows the
+price staying below a fine tree, and sets the flat trigger against the
+tree’s exercise boundary.</p>
+<p><em>References:</em> P. Bjerksund and G. Stensland, “Closed-Form Approximation
+of American Options,” <em>Scandinavian Journal of Management</em> 9 (1993)
+S87-S99.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Petter Bjerksund and Gunnar Stensland (1993) did not approximate the early-exercise premium. They valued one exercise policy exactly: exercise the first time the spot touches a flat trigger I, placed between the boundary just before expiry and the perpetual one. With a flat barrier every term is a closed-form knock-out claim, so the price needs no root search at all, and since the policy is feasible but not optimal the result is a lower bound on the American value."><img alt="" src="../_images/sphx_glr_plot_07_bjerksund_stensland_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/options/trees/plot_07_bjerksund_stensland.html"><span class="doc">The Bjerksund-Stensland American approximation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Bjerksund-Stensland American approximation</div>
+</div></div></section>
 <section id="the-leisen-reimer-tree">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">1996 – The Leisen-Reimer Tree</a><a class="headerlink" href="#the-leisen-reimer-tree" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">1996 – The Leisen-Reimer Tree</a><a class="headerlink" href="#the-leisen-reimer-tree" title="Link to this heading">#</a></h2>
 <p>The CRR price zigzags around Black-Scholes as the number of steps
 grows, because the strike moves between nodes. Dietmar Leisen and
 Matthias Reimer chose the tree’s probabilities instead of its jumps:
@@ -878,6 +953,118 @@ Finance</em> 3 (1996) 319-346.</p>
 <div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dietmar Leisen and Matthias Reimer (1996) removed the binomial tree&#x27;s oscillation. Instead of fixing u and d from the volatility, they choose the probabilities so that the tree&#x27;s cumulative binomial distribution reproduces Black-Scholes&#x27;s N(d_2) and N(d_1), using the Peizer-Pratt inversion of the normal onto the binomial. The tree is centred on the strike, and European prices converge smoothly at order 1/n^2."><img alt="" src="../_images/sphx_glr_plot_06_leisen_reimer_thumb.png" />
 <p><a class="reference internal" href="../api/gallery/options/trees/plot_06_leisen_reimer.html"><span class="doc">The Leisen-Reimer tree</span></a></p>
   <div class="sphx-glr-thumbnail-title">The Leisen-Reimer tree</div>
+</div></div></section>
+<section id="haug-haug-lewis-discrete-cash-dividends">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2003 – Haug-Haug-Lewis: Discrete Cash Dividends</a><a class="headerlink" href="#haug-haug-lewis-discrete-cash-dividends" title="Link to this heading">#</a></h2>
+<p>Stocks pay fixed cash amounts on known dates, not a continuous yield.
+The textbook fixes treat the dividends’ present value as riskless and
+subtract it from the spot (the escrowed model) or add it to the
+strike, which changes the volatility of what is being modelled. The
+errors are largest for dividends just before expiry, and trees with
+cash dividends no longer recombine. Espen Haug, Jørgen Haug and Alan
+Lewis went back to the definition. Just after a dividend, the option is
+a plain European option on the reduced stock, so its value today is a
+one-dimensional integral of the Black-Scholes price over the stock’s
+distribution just before the dividend, and several dividends nest the
+integrals.</p>
+<div class="math notranslate nohighlight">
+\[c_0 = e^{-r t_D}\int_0^\infty c_{BS}\big(\max(S - D, 0), K, T - t_D\big)\,
+      f_{S_{t_D}}(S)\, dS\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.options.systems.dividends.discrete_dividend_price()</span></code>
+evaluates the nested integrals by Gauss-Legendre quadrature split at the
+kinks of the integrand. The example checks it against a simulation and
+against a dividend at expiry, then shows the escrowed model’s error
+growing as the dividend date approaches expiry.</p>
+<p><em>References:</em> E. G. Haug, J. Haug and A. Lewis, “Back to Basics: a New
+Approach to the Discrete Dividend Problem,” <em>Wilmott Magazine</em>
+(September 2003).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A stock that pays a cash dividend D at t_D drops by D, so it is not a geometric Brownian motion over the option&#x27;s life. The usual fix, Hull&#x27;s escrowed model, subtracts the dividend&#x27;s present value from the spot and keeps the volatility. Espen Haug, Jørgen Haug and Alan Lewis (2003) went back to the definition: just after the dividend the option is a plain European on the reduced stock, so today&#x27;s value is its expectation over the stock just before,"><img alt="" src="../_images/sphx_glr_plot_08_discrete_dividends_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/options/closed_form/plot_08_discrete_dividends.html"><span class="doc">Haug-Haug-Lewis: discrete cash dividends</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Haug-Haug-Lewis: discrete cash dividends</div>
+</div></div></section>
+<section id="castagna-mercurio-the-vanna-volga-fx-smile">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2007 – Castagna-Mercurio: the Vanna-Volga FX Smile</a><a class="headerlink" href="#castagna-mercurio-the-vanna-volga-fx-smile" title="Link to this heading">#</a></h2>
+<p>Currency option brokers quote three volatilities per expiry: at the
+money, the 25-delta risk reversal and the 25-delta butterfly. FX
+traders priced every other strike by a hedging rule of thumb. The
+option is worth its Black-Scholes value at the at-the-money volatility,
+plus the market cost of the three quoted options that hedge its vega,
+vanna and volga. Antonio Castagna and Fabio Mercurio wrote the hedge
+weights in closed form, proved that the rule reproduces the three
+quotes, and derived approximations of the implied smile. The
+second-order one is accurate far into the wings.</p>
+<div class="math notranslate nohighlight">
+\[C(K) = C_{BS}(K, \sigma_{ATM}) + \sum_{i=1}^{3} \frac{\mathcal V(K)}{\mathcal V(K_i)}
+       \prod_{j \ne i}\frac{\ln(K_j/K)}{\ln(K_j/K_i)}
+       \big[C_{\text{mkt}}(K_i) - C_{BS}(K_i, \sigma_{ATM})\big]\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.options.systems.vanna_volga.vanna_volga_price()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">vanna_volga_smile()</span></code>,
+with the pillar strikes from
+<code class="xref py py-func docutils literal notranslate"><span class="pre">fx_pillar_strikes()</span></code>. The
+example builds a smile from broker quotes, rebuilds the price from the
+vega-vanna-volga hedge, and compares the two approximations.</p>
+<p><em>References:</em> A. Castagna and F. Mercurio, “The Vanna-Volga Method for
+Implied Volatilities,” <em>Risk</em> 20(1) (2007) 106-111.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="An FX options broker quotes three numbers per expiry: the at-the-money volatility, the 25-delta risk reversal (call minus put volatility) and the 25-delta butterfly (their average minus at the money). Traders priced every other strike by hedging: at the at-the-money volatility, plus the market cost of the three pillar options that neutralise the option&#x27;s vega, vanna (\partial^2 V/\partial S\,\partial\sigma) and volga (\partial^2 V/\partial\sigma^2). Antonio Castagna and Fabio Mercurio (2007) gave the hedge weights in closed form, proved that the method reproduces the three quotes, and derived simple approximations of the smile it implies."><img alt="" src="../_images/sphx_glr_plot_06_vanna_volga_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/options/implied_vol/plot_06_vanna_volga.html"><span class="doc">Castagna-Mercurio: the vanna-volga FX smile</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Castagna-Mercurio: the vanna-volga FX smile</div>
+</div></div></section>
+<section id="jackel-s-let-s-be-rational">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2015 – Jäckel’s “Let’s Be Rational”</a><a class="headerlink" href="#jackel-s-let-s-be-rational" title="Link to this heading">#</a></h2>
+<p>Inverting Black’s formula looks easy until the prices run to
+<span class="math notranslate nohighlight">\(10^{-80}\)</span> or come within rounding of their bounds. Then Newton’s
+method diverges, and bracketing solvers need a tolerance and dozens of
+iterations. Peter Jäckel first normalised the problem to one price
+function of two variables, log-moneyness and total volatility, and
+evaluated it to full relative precision in every regime. He then
+interpolated its inverse with rational cubics on four branches split at
+the inflection point, and finished with Householder’s third-order
+method on a transformed objective for each branch. Two iterations reach
+machine precision for every input. Open-source and commercial pricing
+libraries have since adopted it.</p>
+<div class="math notranslate nohighlight">
+\[b(x, s) = e^{x/2} N\!\left(\frac{x}{s} + \frac{s}{2}\right)
+        - e^{-x/2} N\!\left(\frac{x}{s} - \frac{s}{2}\right), \qquad
+x = \ln\frac{F}{K}, \quad s = \sigma\sqrt{T}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-mod docutils literal notranslate"><span class="pre">financialkit.options.systems.lets_be_rational</span></code>
+(<code class="xref py py-func docutils literal notranslate"><span class="pre">normalised_black_call()</span></code>
+and <code class="xref py py-func docutils literal notranslate"><span class="pre">normalised_implied_volatility()</span></code>),
+used by <code class="docutils literal notranslate"><span class="pre">implied_volatility(...,</span> <span class="pre">method=&quot;jaeckel&quot;)</span></code> and vectorised
+over the whole array. The example draws the four branches, measures the
+error after zero, one and two iterations, and compares the result with
+the Newton solver.</p>
+<p><em>References:</em> P. Jäckel, “Let’s Be Rational,” <em>Wilmott</em> 2015(75)
+40-53.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Every implied-volatility solver has to cope with prices that span hundreds of orders of magnitude: a far out-of-the-money option on a short expiry is worth 10^{-80} of its strike or less. Peter Jäckel (2015) normalised the Black price to b(x, s) = c / \sqrt{FK} with x = \ln(F/K) and total volatility s = \sigma\sqrt{T}, evaluated it to full relative precision everywhere, built an initial guess from four rational cubic branches around the inflection point s_c = \sqrt{2|x|}, and showed that two Householder steps then reach machine precision, with no bracket and no tolerance to choose."><img alt="" src="../_images/sphx_glr_plot_05_jaeckel_lets_be_rational_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/options/implied_vol/plot_05_jaeckel_lets_be_rational.html"><span class="doc">Jäckel’s “Let’s be rational” implied volatility</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Jäckel's "Let's be rational" implied volatility</div>
+</div></div></section>
+<section id="negative-oil-futures-bachelier-returns-to-the-exchange">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">2020 – Negative Oil Futures: Bachelier Returns to the Exchange</a><a class="headerlink" href="#negative-oil-futures-bachelier-returns-to-the-exchange" title="Link to this heading">#</a></h2>
+<p>On 20 April 2020 the expiring May contract for West Texas Intermediate
+crude oil settled at -37.63 dollars a barrel. With storage at Cushing,
+Oklahoma, nearly full, holders paid others to take delivery. Black’s
+model, which assumes a lognormal futures price, has no value for an
+option on a negative price. CME Clearing had announced that from
+22 April it would value its crude oil options with Bachelier’s normal
+model. So 120 years after the thesis, the first option-pricing model
+was back in production, quoted in normal volatility, which is
+measured in dollars rather than percent.</p>
+<div class="math notranslate nohighlight">
+\[c = e^{-rT}\left[(F - K) N(d) + \sigma_N\sqrt{T}\, n(d)\right], \qquad
+d = \frac{F - K}{\sigma_N\sqrt{T}}, \quad F, K \in \mathbb{R}\]</div>
+<p><em>Implementation:</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">financialkit.options.systems.implied_vol.bachelier_implied_volatility()</span></code>
+inverts <code class="xref py py-func docutils literal notranslate"><span class="pre">bachelier_price()</span></code>
+for any sign of the futures price and strike. The example prices options
+around a futures price of -37.63, recovers the normal volatility, and
+shows a flat normal volatility as a lognormal skew.</p>
+<p><em>References:</em> CME Group, “Switch to Bachelier Options Pricing Model –
+Effective April 22, 2020,” CME Clearing Advisory (April 2020);
+L. Bachelier, <em>Annales scientifiques de l’École Normale Supérieure</em> 17
+(1900) 21-86.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="On 20 April 2020, the day before it expired, the May WTI crude oil futures contract settled at -37.63 dollars a barrel: storage at Cushing was full and holders paid to be rid of delivery. Black&#x27;s lognormal model cannot price an option on a negative futures price, and CME Clearing had already announced that from 22 April it would value its crude oil options with Bachelier&#x27;s 1900 normal model, in which prices can take any sign. The example prices options around a negative futures price, inverts the normal implied volatility, and compares the two models where both apply."><img alt="" src="../_images/sphx_glr_plot_07_bachelier_negative_prices_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/options/closed_form/plot_07_bachelier_negative_prices.html"><span class="doc">Negative oil futures: Bachelier returns to the exchange</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Negative oil futures: Bachelier returns to the exchange</div>
 </div></div></section>
 </section>
 
@@ -916,7 +1103,7 @@ Finance</em> 3 (1996) 319-346.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -943,7 +1130,12 @@ Finance</em> 3 (1996) 319-346.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-barone-adesi-whaley-approximation">1987 – The Barone-Adesi-Whaley Approximation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-volatility-smile">1987 – The Volatility Smile</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brenner-and-subrahmanyam-s-at-the-money-formula">1988 – Brenner and Subrahmanyam’s At-the-Money Formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bjerksund-stensland-american-approximation">1993 – The Bjerksund-Stensland American Approximation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-leisen-reimer-tree">1996 – The Leisen-Reimer Tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#haug-haug-lewis-discrete-cash-dividends">2003 – Haug-Haug-Lewis: Discrete Cash Dividends</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#castagna-mercurio-the-vanna-volga-fx-smile">2007 – Castagna-Mercurio: the Vanna-Volga FX Smile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jackel-s-let-s-be-rational">2015 – Jäckel’s “Let’s Be Rational”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#negative-oil-futures-bachelier-returns-to-the-exchange">2020 – Negative Oil Futures: Bachelier Returns to the Exchange</a></li>
 </ul>
   </nav></div>
 
@@ -968,9 +1160,9 @@ Finance</em> 3 (1996) 319-346.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -990,7 +1182,7 @@ Finance</em> 3 (1996) 319-346.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -1003,7 +1195,7 @@ Finance</em> 3 (1996) 319-346.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

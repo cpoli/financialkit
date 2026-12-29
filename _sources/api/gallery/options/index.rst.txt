@@ -168,6 +168,40 @@ the model-free relations every price must obey.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="On 20 April 2020, the day before it expired, the May WTI crude oil futures contract settled at -37.63 dollars a barrel: storage at Cushing was full and holders paid to be rid of delivery. Black&#x27;s lognormal model cannot price an option on a negative futures price, and CME Clearing had already announced that from 22 April it would value its crude oil options with Bachelier&#x27;s 1900 normal model, in which prices can take any sign. The example prices options around a negative futures price, inverts the normal implied volatility, and compares the two models where both apply.">
+
+.. only:: html
+
+  .. image:: /api/gallery/options/closed_form/images/thumb/sphx_glr_plot_07_bachelier_negative_prices_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/options/closed_form/plot_07_bachelier_negative_prices`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Negative oil futures: Bachelier returns to the exchange</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A stock that pays a cash dividend D at t_D drops by D, so it is not a geometric Brownian motion over the option&#x27;s life. The usual fix, Hull&#x27;s escrowed model, subtracts the dividend&#x27;s present value from the spot and keeps the volatility. Espen Haug, Jørgen Haug and Alan Lewis (2003) went back to the definition: just after the dividend the option is a plain European on the reduced stock, so today&#x27;s value is its expectation over the stock just before,">
+
+.. only:: html
+
+  .. image:: /api/gallery/options/closed_form/images/thumb/sphx_glr_plot_08_discrete_dividends_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/options/closed_form/plot_08_discrete_dividends`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Haug-Haug-Lewis: discrete cash dividends</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -319,6 +353,40 @@ risk-neutral density.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every implied-volatility solver has to cope with prices that span hundreds of orders of magnitude: a far out-of-the-money option on a short expiry is worth 10^{-80} of its strike or less. Peter Jäckel (2015) normalised the Black price to b(x, s) = c / \sqrt{FK} with x = \ln(F/K) and total volatility s = \sigma\sqrt{T}, evaluated it to full relative precision everywhere, built an initial guess from four rational cubic branches around the inflection point s_c = \sqrt{2|x|}, and showed that two Householder steps then reach machine precision, with no bracket and no tolerance to choose.">
+
+.. only:: html
+
+  .. image:: /api/gallery/options/implied_vol/images/thumb/sphx_glr_plot_05_jaeckel_lets_be_rational_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/options/implied_vol/plot_05_jaeckel_lets_be_rational`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Jäckel's "Let's be rational" implied volatility</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An FX options broker quotes three numbers per expiry: the at-the-money volatility, the 25-delta risk reversal (call minus put volatility) and the 25-delta butterfly (their average minus at the money). Traders priced every other strike by hedging: at the at-the-money volatility, plus the market cost of the three pillar options that neutralise the option&#x27;s vega, vanna (\partial^2 V/\partial S\,\partial\sigma) and volga (\partial^2 V/\partial\sigma^2). Antonio Castagna and Fabio Mercurio (2007) gave the hedge weights in closed form, proved that the method reproduces the three quotes, and derived simple approximations of the smile it implies.">
+
+.. only:: html
+
+  .. image:: /api/gallery/options/implied_vol/images/thumb/sphx_glr_plot_06_vanna_volga_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/options/implied_vol/plot_06_vanna_volga`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Castagna-Mercurio: the vanna-volga FX smile</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -442,6 +510,23 @@ exercise of American options, and an analytic approximation to it.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">The Leisen-Reimer tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Petter Bjerksund and Gunnar Stensland (1993) did not approximate the early-exercise premium. They valued one exercise policy exactly: exercise the first time the spot touches a flat trigger I, placed between the boundary just before expiry and the perpetual one. With a flat barrier every term is a closed-form knock-out claim, so the price needs no root search at all, and since the policy is feasible but not optimal the result is a lower bound on the American value.">
+
+.. only:: html
+
+  .. image:: /api/gallery/options/trees/images/thumb/sphx_glr_plot_07_bjerksund_stensland_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/options/trees/plot_07_bjerksund_stensland`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Bjerksund-Stensland American approximation</div>
     </div>
 
 

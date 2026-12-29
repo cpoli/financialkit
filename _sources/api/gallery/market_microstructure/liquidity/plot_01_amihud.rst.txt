@@ -55,7 +55,7 @@ Each stock's daily return is its Kyle lambda times its signed dollar
 order flow plus public news. Lambdas span two orders of magnitude, and
 less liquid stocks trade less.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-52
+.. GENERATED FROM PYTHON SOURCE LINES 28-53
 
 .. code-block:: Python
 
@@ -73,6 +73,7 @@ less liquid stocks trade less.
 
     rho = stats.spearmanr(lam, amihud).statistic
     print(f"rank correlation between Amihud's ratio and the true lambda: {rho:.2f}")
+    assert rho > 0.9
 
     fig, ax = plt.subplots(figsize=(6, 4.5))
     ax.loglog(lam, amihud, "o", color="C0", label="Amihud ratio (per $1M)")
@@ -104,7 +105,7 @@ less liquid stocks trade less.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.066 seconds)
+   **Total running time of the script:** (0 minutes 0.064 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_liquidity_plot_01_amihud.py:

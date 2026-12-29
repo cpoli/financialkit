@@ -54,7 +54,7 @@ checked here against a finite difference of the price.
 Hull's Example 19.1, analytic and by finite differences
 -------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-34
+.. GENERATED FROM PYTHON SOURCE LINES 27-35
 
 .. code-block:: Python
 
@@ -64,6 +64,7 @@ Hull's Example 19.1, analytic and by finite differences
     fd = finite_difference_greeks(black_scholes_price, *args)
     for name in ("delta", "gamma", "vega", "theta", "rho", "epsilon", "vanna", "volga"):
         print(f"{name:>7}: analytic {getattr(g, name):+10.5f}   finite difference {getattr(fd, name):+10.5f}")
+        assert np.isclose(getattr(g, name), getattr(fd, name), rtol=1e-4)
 
 
 
@@ -85,12 +86,12 @@ Hull's Example 19.1, analytic and by finite differences
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 The PDE holds across spot
 -------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-44
+.. GENERATED FROM PYTHON SOURCE LINES 38-46
 
 .. code-block:: Python
 
@@ -100,6 +101,7 @@ The PDE holds across spot
     g = black_scholes_greeks(S, K, T, r, sigma, q)
     residual = g.theta + 0.5 * sigma**2 * S**2 * g.gamma + r * S * g.delta - r * black_scholes_price(S, K, T, r, sigma)
     print(f"max PDE residual: {np.max(np.abs(residual)):.1e}")
+    assert np.max(np.abs(residual)) < 1e-10
 
 
 
@@ -109,17 +111,17 @@ The PDE holds across spot
 
  .. code-block:: none
 
-    max PDE residual: 2.7e-15
+    max PDE residual: 2.4e-15
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-47
+.. GENERATED FROM PYTHON SOURCE LINES 47-49
 
 The Greeks of a call against spot
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-54
+.. GENERATED FROM PYTHON SOURCE LINES 49-56
 
 .. code-block:: Python
 
@@ -145,7 +147,7 @@ The Greeks of a call against spot
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.133 seconds)
+   **Total running time of the script:** (0 minutes 0.124 seconds)
 
 
 .. _sphx_glr_download_api_gallery_options_greeks_plot_01_greeks.py:

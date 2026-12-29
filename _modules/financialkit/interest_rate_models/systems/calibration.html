@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>financialkit.interest_rate_models.systems.calibration &#8212; financialkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/interest_rate_models/systems/calibration';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/interest_rate_models/systems/calibration.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/financialkit_logo_transparent.png" class="logo__image only-light" alt="financialkit logo"/>
+    <img src="../../../../_static/financialkit_logo_transparent.png" class="logo__image only-dark pst-js-only" alt="financialkit logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">financialkit.interest_rate_models.systems.calibration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for financialkit.interest_rate_models.systems.calibration</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Calibrating Hull-White and G2++ to Black cap and swaption volatilities.</span>
+
+<span class="sd">A curve-fitted model reprices today's curve by construction; its</span>
+<span class="sd">volatility parameters are what is left to fit, and they are fitted to</span>
+<span class="sd">the options the model will hedge. The market quotes caps and swaptions</span>
+<span class="sd">as Black volatilities, so each quote is turned into a price with</span>
+<span class="sd">:func:`~financialkit.interest_rate_models.systems.bond_options.cap_floor_price`</span>
+<span class="sd">or :func:`~financialkit.interest_rate_models.systems.bond_options.black_swaption_price`,</span>
+<span class="sd">and the model's parameters are chosen by :func:`scipy.optimize.least_squares`</span>
+<span class="sd">to match those prices, priced in the model by</span>
+<span class="sd">:func:`~financialkit.interest_rate_models.systems.bond_options.model_cap_floor_price`</span>
+<span class="sd">or :func:`~financialkit.interest_rate_models.systems.bond_options.jamshidian_swaption`</span>
+<span class="sd">(:func:`~financialkit.interest_rate_models.systems.two_factor.g2pp_swaption`</span>
+<span class="sd">in G2++). Each price error is divided by the instrument's Black vega, so the fit</span>
+<span class="sd">minimises volatility errors without inverting Black's formula at every</span>
+<span class="sd">step.</span>
+
+<span class="sd">* :func:`hull_white_calibrate`: :math:`(a, \\sigma)` to caps or swaptions.</span>
+<span class="sd">* :func:`model_implied_vols`: the Black volatilities a model implies,</span>
+<span class="sd">  for quoting a fitted model the way the market does.</span>
+<span class="sd">* :func:`g2pp_calibrate`: :math:`(a, \\sigma, b, \\eta, \\rho)` to caps or</span>
+<span class="sd">  swaptions, the latter priced by Brigo and Mercurio's two-factor</span>
+<span class="sd">  swaption integral.</span>
+
+<span class="sd">References: J. C. Hull, *Options, Futures, and Other Derivatives*, 10th</span>
+<span class="sd">ed. (Pearson, 2018), Sec. 32.8; D. Brigo and F. Mercurio, *Interest Rate</span>
+<span class="sd">Models -- Theory and Practice*, 2nd ed. (Springer, 2006), Ch. 3.3 and 4.2 (Theorem 4.2.3 for G2++ swaptions).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span><span class="p">,</span> <span class="n">least_squares</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_ATOL</span><span class="p">,</span> <span class="n">DEFAULT_MAX_ITER</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.fixed_income.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CurveLike</span><span class="p">,</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">as_curve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianShortRateModel</span><span class="p">,</span> <span class="n">ShortRateCalibration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models.systems.bond_options</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_cap_schedule</span><span class="p">,</span>
+    <span class="n">black_swaption_price</span><span class="p">,</span>
+    <span class="n">cap_floor_price</span><span class="p">,</span>
+    <span class="n">forward_swap_rate</span><span class="p">,</span>
+    <span class="n">jamshidian_swaption</span><span class="p">,</span>
+    <span class="n">model_cap_floor_price</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models.systems.curve_fitted</span><span class="w"> </span><span class="kn">import</span> <span class="n">HullWhiteModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models.systems.two_factor</span><span class="w"> </span><span class="kn">import</span> <span class="n">G2PlusPlusModel</span><span class="p">,</span> <span class="n">g2pp_swaption</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"hull_white_calibrate"</span><span class="p">,</span> <span class="s2">"g2pp_calibrate"</span><span class="p">,</span> <span class="s2">"model_implied_vols"</span><span class="p">]</span>
+
+<span class="n">_VOL_BRACKET</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_atm_strike</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expiry</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tenor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"swaption"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">forward_swap_rate</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">tenor</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="n">resets</span><span class="p">,</span> <span class="n">pays</span> <span class="o">=</span> <span class="n">_cap_schedule</span><span class="p">(</span><span class="n">expiry</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="n">curve</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">resets</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="n">curve</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">pays</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">pays</span> <span class="o">-</span> <span class="n">resets</span><span class="p">)</span> <span class="o">*</span> <span class="n">curve</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">pays</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_black_price</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expiry</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tenor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"cap"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">cap_floor_price</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">strike</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">vol</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">price</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">black_swaption_price</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">tenor</span><span class="p">,</span> <span class="n">strike</span><span class="p">,</span> <span class="n">vol</span><span class="p">,</span> <span class="n">freq</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_model_price</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">GaussianShortRateModel</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expiry</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tenor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"cap"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">model_cap_floor_price</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">strike</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">price</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">G2PlusPlusModel</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">g2pp_swaption</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">tenor</span><span class="p">,</span> <span class="n">strike</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jamshidian_swaption</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">tenor</span><span class="p">,</span> <span class="n">strike</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">price</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_implied_vol</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expiry</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tenor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">price</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_black_price</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">tenor</span><span class="p">,</span> <span class="n">strike</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span> <span class="o">-</span> <span class="n">price</span>
+
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">_VOL_BRACKET</span>
+    <span class="k">if</span> <span class="n">gap</span><span class="p">(</span><span class="n">lo</span><span class="p">)</span> <span class="o">*</span> <span class="n">gap</span><span class="p">(</span><span class="n">hi</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="k">return</span> <span class="n">brentq</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="n">DEFAULT_ATOL</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="n">DEFAULT_MAX_ITER</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quotes</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">YieldCurve</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expiries</span><span class="p">,</span> <span class="n">tenors</span><span class="p">,</span> <span class="n">strikes</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()):</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cap"</span><span class="p">,</span> <span class="s2">"swaption"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'kind must be "cap" or "swaption", got </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"swaption"</span> <span class="ow">and</span> <span class="n">tenors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"swaption quotes need tenors"</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">freq</span> <span class="k">if</span> <span class="n">freq</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="mi">4</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"cap"</span> <span class="k">else</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">tenors</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">tenors</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">tenors</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">expiries</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">tenors</span><span class="p">),</span> <span class="n">shape</span><span class="p">)</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">tau</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">expiries</span><span class="p">,</span> <span class="n">tenors</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">strikes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_atm_strike</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">strikes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">T</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">T</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">f</span>
+
+
+<div class="viewcode-block" id="model_implied_vols">
+<a class="viewcode-back" href="../../../../api/interest_rate_models.html#financialkit.interest_rate_models.model_implied_vols">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">model_implied_vols</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">GaussianShortRateModel</span><span class="p">,</span> <span class="n">expiries</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cap"</span><span class="p">,</span> <span class="n">tenors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">strikes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Black volatilities implied by a short-rate model's cap or swaption prices.</span>
+
+<span class="sd">    Each instrument is priced in the model (:func:`model_cap_floor_price`,</span>
+<span class="sd">    or :func:`jamshidian_swaption` and, for G2++, :func:`g2pp_swaption`), and Black's formula is inverted by</span>
+<span class="sd">    :func:`scipy.optimize.brentq` on the model's own initial curve.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model : GaussianShortRateModel</span>
+<span class="sd">        A curve-fitted model: one-factor, or G2++ for swaptions.</span>
+<span class="sd">    expiries : array_like, shape (n,)</span>
+<span class="sd">        Cap maturities, or swaption expiries.</span>
+<span class="sd">    kind : {"cap", "swaption"}</span>
+<span class="sd">    tenors, strikes : array_like, shape (n,), optional</span>
+<span class="sd">        As in :func:`hull_white_calibrate`.</span>
+<span class="sd">    freq : int, optional</span>
+<span class="sd">        As in :func:`hull_white_calibrate`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray, shape (n,)</span>
+<span class="sd">        ``nan`` where Black's formula cannot match the model price.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; hw = HullWhiteModel(0.04, 0.05, 0.01)</span>
+<span class="sd">    &gt;&gt;&gt; vols = model_implied_vols(hw, [2.0, 5.0, 10.0])</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.all(np.diff(vols) &lt; 0))</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">curve</span><span class="p">()</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">_quotes</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">expiries</span><span class="p">,</span> <span class="n">tenors</span><span class="p">,</span> <span class="n">strikes</span><span class="p">,</span> <span class="n">freq</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_implied_vol</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">,</span> <span class="n">_model_price</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_calibrate</span><span class="p">(</span>
+    <span class="n">build</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">GaussianShortRateModel</span><span class="p">],</span>
+    <span class="n">names</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">x0</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">vols</span><span class="p">,</span>
+    <span class="n">expiries</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">tenors</span><span class="p">,</span>
+    <span class="n">strikes</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortRateCalibration</span><span class="p">:</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">as_curve</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">vols</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">_quotes</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">expiries</span><span class="p">,</span> <span class="n">tenors</span><span class="p">,</span> <span class="n">strikes</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"need at least </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2"> quotes to fit </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2"> parameters"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">v</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"vols must be positive"</span><span class="p">)</span>
+    <span class="n">quotes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">black</span><span class="p">(</span><span class="n">vol</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_black_price</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">),</span> <span class="n">vi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">quotes</span><span class="p">,</span> <span class="n">vol</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+
+    <span class="n">market</span> <span class="o">=</span> <span class="n">black</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="mf">1e-4</span>
+    <span class="n">vega</span> <span class="o">=</span> <span class="p">(</span><span class="n">black</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">black</span><span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">h</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">prices</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="o">*</span><span class="n">p</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_model_price</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span> <span class="ow">in</span> <span class="n">quotes</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">resid</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">prices</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">-</span> <span class="n">market</span><span class="p">)</span> <span class="o">/</span> <span class="n">vega</span>
+
+    <span class="n">sol</span> <span class="o">=</span> <span class="n">least_squares</span><span class="p">(</span><span class="n">resid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">,</span> <span class="n">ftol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">,</span> <span class="n">gtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)</span>
+    <span class="n">fitted</span> <span class="o">=</span> <span class="n">prices</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">model_vols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_implied_vol</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">,</span> <span class="n">Pi</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">Ti</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Ki</span><span class="p">),</span> <span class="n">Pi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">quotes</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">ShortRateCalibration</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">build</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="o">*</span><span class="n">sol</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)},</span>
+        <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span>
+        <span class="n">expiries</span><span class="o">=</span><span class="n">T</span><span class="p">,</span>
+        <span class="n">tenors</span><span class="o">=</span><span class="n">tau</span><span class="p">,</span>
+        <span class="n">strikes</span><span class="o">=</span><span class="n">K</span><span class="p">,</span>
+        <span class="n">market_vols</span><span class="o">=</span><span class="n">v</span><span class="p">,</span>
+        <span class="n">model_vols</span><span class="o">=</span><span class="n">model_vols</span><span class="p">,</span>
+        <span class="n">market_prices</span><span class="o">=</span><span class="n">market</span><span class="p">,</span>
+        <span class="n">model_prices</span><span class="o">=</span><span class="n">fitted</span><span class="p">,</span>
+        <span class="n">rmse</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">model_vols</span> <span class="o">-</span> <span class="n">v</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))),</span>
+        <span class="n">converged</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">success</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="hull_white_calibrate">
+<a class="viewcode-back" href="../../../../api/interest_rate_models.html#financialkit.interest_rate_models.hull_white_calibrate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hull_white_calibrate</span><span class="p">(</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">vols</span><span class="p">,</span>
+    <span class="n">expiries</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cap"</span><span class="p">,</span>
+    <span class="n">tenors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">strikes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">x0</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortRateCalibration</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Fit Hull-White's :math:`(a, \sigma)` to Black cap or swaption volatilities.</span>
+
+<span class="sd">    Every quote is priced with Black's formula, then in the model, and</span>
+<span class="sd">    :func:`scipy.optimize.least_squares` minimises the vega-weighted</span>
+<span class="sd">    price errors :math:`(V^{\text{model}}_i - V^{\text{Black}}_i)/\nu_i`,</span>
+<span class="sd">    to first order the volatility errors. Caps are priced in the model as</span>
+<span class="sd">    puts on zero-coupon bonds, swaptions by Jamshidian's decomposition.</span>
+<span class="sd">    Two quotes at different expiries pin down both parameters: :math:`\sigma`</span>
+<span class="sd">    sets the level of the volatilities and :math:`a` how they fall with</span>
+<span class="sd">    expiry (Hull, 10th ed., Sec. 32.8).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    curve : YieldCurve or float</span>
+<span class="sd">        Initial term structure, used both by Black's formula and the model.</span>
+<span class="sd">    vols : array_like, shape (n,)</span>
+<span class="sd">        Black volatilities: flat cap volatilities, or swaption volatilities.</span>
+<span class="sd">    expiries : array_like, shape (n,)</span>
+<span class="sd">        Cap maturities, or swaption expiries.</span>
+<span class="sd">    kind : {"cap", "swaption"}</span>
+<span class="sd">    tenors : array_like, shape (n,), optional</span>
+<span class="sd">        Swaption tenors (required for swaptions, ignored for caps).</span>
+<span class="sd">    strikes : array_like, shape (n,), optional</span>
+<span class="sd">        Cap rates or fixed rates; at the money (the forward swap rate) by default.</span>
+<span class="sd">    freq : int, optional</span>
+<span class="sd">        Resets (caps) or fixed payments (swaptions) per year; 4 for caps and</span>
+<span class="sd">        2 for swaptions by default.</span>
+<span class="sd">    x0 : sequence of float</span>
+<span class="sd">        Starting :math:`(a, \sigma)`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ShortRateCalibration</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Round trip: quote caps at the Black volatilities a known Hull-White</span>
+<span class="sd">    model implies, and fit them back.</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.fixed_income import NelsonSiegelCurve</span>
+<span class="sd">    &gt;&gt;&gt; curve = NelsonSiegelCurve(0.04, -0.015, 0.01, 2.0)</span>
+<span class="sd">    &gt;&gt;&gt; mats = np.array([1.0, 2.0, 3.0, 5.0, 7.0, 10.0])</span>
+<span class="sd">    &gt;&gt;&gt; vols = model_implied_vols(HullWhiteModel(curve, 0.08, 0.009), mats)</span>
+<span class="sd">    &gt;&gt;&gt; fit = hull_white_calibrate(curve, vols, mats)</span>
+<span class="sd">    &gt;&gt;&gt; round(fit.params["a"], 6), round(fit.params["sigma"], 6), fit.rmse &lt; 1e-8</span>
+<span class="sd">    (0.08, 0.009, True)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_calibrate</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="n">HullWhiteModel</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">sigma</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">),</span> <span class="n">x0</span><span class="p">,</span> <span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span> <span class="n">curve</span><span class="p">,</span> <span class="n">vols</span><span class="p">,</span> <span class="n">expiries</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">tenors</span><span class="p">,</span> <span class="n">strikes</span><span class="p">,</span> <span class="n">freq</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="g2pp_calibrate">
+<a class="viewcode-back" href="../../../../api/interest_rate_models.html#financialkit.interest_rate_models.g2pp_calibrate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">g2pp_calibrate</span><span class="p">(</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">CurveLike</span><span class="p">,</span>
+    <span class="n">vols</span><span class="p">,</span>
+    <span class="n">maturities</span><span class="p">,</span>
+    <span class="n">strikes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">x0</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.008</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cap"</span><span class="p">,</span>
+    <span class="n">tenors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortRateCalibration</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Fit G2++'s :math:`(a, \sigma, b, \eta, \rho)` to Black cap or swaption volatilities.</span>
+
+<span class="sd">    The same vega-weighted least squares as :func:`hull_white_calibrate`,</span>
+<span class="sd">    with caps priced in the model as puts on zero-coupon bonds and</span>
+<span class="sd">    swaptions by :func:`g2pp_swaption`. A cap strip constrains the caplet</span>
+<span class="sd">    volatility term structure only, so different parameter sets can fit it</span>
+<span class="sd">    equally well (and :math:`(a, \sigma)` and :math:`(b, \eta)` can swap).</span>
+<span class="sd">    Swaptions on different tenors also see the correlation of short and</span>
+<span class="sd">    long rates, which pins down :math:`\rho`, so a swaption grid is the</span>
+<span class="sd">    usual target. Either way, check :attr:`ShortRateCalibration.rmse`</span>
+<span class="sd">    rather than the parameters (Brigo and Mercurio, 2nd ed., Ch. 4.2).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    curve : YieldCurve or float</span>
+<span class="sd">        Initial term structure.</span>
+<span class="sd">    vols : array_like, shape (n,)</span>
+<span class="sd">        Flat Black cap volatilities, or swaption volatilities, ``n &gt;= 5``.</span>
+<span class="sd">    maturities : array_like, shape (n,)</span>
+<span class="sd">        Cap maturities, or swaption expiries.</span>
+<span class="sd">    strikes : array_like, shape (n,), optional</span>
+<span class="sd">        Cap rates or fixed rates; at the money by default.</span>
+<span class="sd">    freq : int, optional</span>
+<span class="sd">        Resets (caps) or fixed payments (swaptions) per year; 4 for caps and</span>
+<span class="sd">        2 for swaptions by default.</span>
+<span class="sd">    x0 : sequence of float</span>
+<span class="sd">        Starting :math:`(a, \sigma, b, \eta, \rho)`.</span>
+<span class="sd">    kind : {"cap", "swaption"}</span>
+<span class="sd">    tenors : array_like, shape (n,), optional</span>
+<span class="sd">        Swaption tenors (required for swaptions, ignored for caps).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ShortRateCalibration</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Round trip on a grid of swaptions quoted from a known model.</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.fixed_income import NelsonSiegelCurve</span>
+<span class="sd">    &gt;&gt;&gt; curve = NelsonSiegelCurve(0.04, -0.015, 0.01, 2.0)</span>
+<span class="sd">    &gt;&gt;&gt; expiries, tenors = np.meshgrid([1.0, 3.0, 5.0], [2.0, 10.0])</span>
+<span class="sd">    &gt;&gt;&gt; truth = G2PlusPlusModel(curve, 0.6, 0.012, 0.06, 0.007, -0.6)</span>
+<span class="sd">    &gt;&gt;&gt; vols = model_implied_vols(truth, expiries.ravel(), "swaption", tenors.ravel())</span>
+<span class="sd">    &gt;&gt;&gt; fit = g2pp_calibrate(curve, vols, expiries.ravel(), kind="swaption", tenors=tenors.ravel())</span>
+<span class="sd">    &gt;&gt;&gt; bool(fit.rmse &lt; 1e-8)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_calibrate</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">:</span> <span class="n">G2PlusPlusModel</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"eta"</span><span class="p">,</span> <span class="s2">"rho"</span><span class="p">),</span>
+        <span class="n">x0</span><span class="p">,</span>
+        <span class="p">([</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.999</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">]),</span>
+        <span class="n">curve</span><span class="p">,</span>
+        <span class="n">vols</span><span class="p">,</span>
+        <span class="n">maturities</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">,</span>
+        <span class="n">tenors</span><span class="p">,</span>
+        <span class="n">strikes</span><span class="p">,</span>
+        <span class="n">freq</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, financialkit contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

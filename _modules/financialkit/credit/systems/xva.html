@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>financialkit.credit.systems.xva &#8212; financialkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/financialkit/credit/systems/xva';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/financialkit/_modules/financialkit/credit/systems/xva.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/financialkit_logo_transparent.png" class="logo__image only-light" alt="financialkit logo"/>
+    <img src="../../../../_static/financialkit_logo_transparent.png" class="logo__image only-dark pst-js-only" alt="financialkit logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/financialkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">financialkit.credit.systems.xva</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for financialkit.credit.systems.xva</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Valuation adjustments from exposure profiles: CVA, DVA and FVA.</span>
+
+<span class="sd">Each adjustment integrates a discounted exposure from</span>
+<span class="sd">:class:`~financialkit.credit.core.base.ExposureProfile` against a default</span>
+<span class="sd">or funding curve. Rates and defaults are taken independent (no</span>
+<span class="sd">wrong-way risk), so the integrals separate. On the profile's dates</span>
+<span class="sd">:math:`t_0 &lt; \\dots &lt; t_m`, a default in :math:`(t_{i-1}, t_i]` is settled</span>
+<span class="sd">on the exposure at :math:`t_i`, Brigo and Masetti's discretization.</span>
+
+<span class="sd">* Unilateral CVA (Brigo and Masetti 2005): the expected loss from the</span>
+<span class="sd">  counterparty's default, :math:`(1 - R_C) \\sum_i EPE(t_i)\\,</span>
+<span class="sd">  [Q_C(t_{i-1}) - Q_C(t_i)]`. For a swap the discounted positive</span>
+<span class="sd">  exposure at a payment date is a swaption, so CVA is a strip of</span>
+<span class="sd">  swaptions (:func:`swap_cva_swaptions`).</span>
+<span class="sd">* Bilateral CVA and DVA (Gregory 2009): our own default is a gain on</span>
+<span class="sd">  the negative exposure. Counting each default only if the other party</span>
+<span class="sd">  survived it (first to default) makes the two parties agree on the</span>
+<span class="sd">  price: one side's DVA is the other's CVA.</span>
+<span class="sd">* FVA (Burgard and Kjaer 2011): uncollateralised positive exposure must</span>
+<span class="sd">  be funded at a borrowing spread over the risk-free rate (cost, FCA),</span>
+<span class="sd">  and negative exposure can be lent at a lending spread (benefit, FBA),</span>
+<span class="sd">  weighted by both parties' survival. When the funding spread is our</span>
+<span class="sd">  own credit spread :math:`(1 - R_B)\\lambda_B`, the benefit equals the</span>
+<span class="sd">  DVA, which is why DVA and FBA must not both be counted.</span>
+
+<span class="sd">References: D. Brigo and M. Masetti, "Risk Neutral Pricing of</span>
+<span class="sd">Counterparty Risk," in M. Pykhtin (ed.), *Counterparty Credit Risk</span>
+<span class="sd">Modelling* (Risk Books, 2005); J. Gregory, "Being Two-Faced over</span>
+<span class="sd">Counterparty Credit Risk," *Risk* 22(2) (2009) 86-90; C. Burgard and</span>
+<span class="sd">M. Kjaer, "Partial Differential Equation Representations of Derivatives</span>
+<span class="sd">with Bilateral Counterparty Risk and Funding Costs," *J. Credit Risk*</span>
+<span class="sd">7(3) (2011) 75-93; J. Gregory, *Counterparty Credit Risk and Credit</span>
+<span class="sd">Value Adjustment*, 2nd ed. (Wiley, 2012), Ch. 12-14.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.credit.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BilateralCVAResult</span><span class="p">,</span> <span class="n">ExposureProfile</span><span class="p">,</span> <span class="n">FVAResult</span><span class="p">,</span> <span class="n">SurvivalCurve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">financialkit.interest_rate_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianShortRateModel</span><span class="p">,</span> <span class="n">jamshidian_swaption</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"unilateral_cva"</span><span class="p">,</span> <span class="s2">"swap_cva_swaptions"</span><span class="p">,</span> <span class="s2">"bilateral_cva"</span><span class="p">,</span> <span class="s2">"funding_valuation_adjustment"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_buckets</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":math:`Q(t_{i-1}) - Q(t_i)` for every bucket of the dates `t`."""</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">survival</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_survival</span><span class="p">(</span><span class="n">curve</span><span class="p">:</span> <span class="n">SurvivalCurve</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">if</span> <span class="n">curve</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">survival</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_recovery</span><span class="p">(</span><span class="o">**</span><span class="n">recoveries</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">R</span> <span class="ow">in</span> <span class="n">recoveries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">R</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must lie in [0, 1], got </span><span class="si">{</span><span class="n">R</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="unilateral_cva">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.unilateral_cva">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">unilateral_cva</span><span class="p">(</span><span class="n">profile</span><span class="p">:</span> <span class="n">ExposureProfile</span><span class="p">,</span> <span class="n">counterparty</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span> <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Unilateral credit valuation adjustment (Brigo and Masetti 2005).</span>
+
+<span class="sd">    .. math:: \\text{CVA} = (1 - R) \\sum_{i=1}^{m} E[D(0, t_i) V(t_i)^+]\\,[Q_C(t_{i-1}) - Q_C(t_i)],</span>
+
+<span class="sd">    the expected discounted loss if the counterparty defaults, rates and</span>
+<span class="sd">    default independent.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    profile : ExposureProfile</span>
+<span class="sd">    counterparty : SurvivalCurve</span>
+<span class="sd">        The counterparty's risk-neutral survival curve.</span>
+<span class="sd">    recovery : float</span>
+<span class="sd">        Recovery as a fraction of the exposure.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        CVA, a positive number subtracted from the risk-free value.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A constant exposure of 1 loses :math:`(1 - R)` times the default probability:</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import ExposureProfile, HazardCurve</span>
+<span class="sd">    &gt;&gt;&gt; t = np.linspace(0.0, 5.0, 11)</span>
+<span class="sd">    &gt;&gt;&gt; prof = ExposureProfile(t, np.ones((2, 11)), np.ones((2, 11)), "exact")</span>
+<span class="sd">    &gt;&gt;&gt; curve = HazardCurve.flat(0.02)</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(unilateral_cva(prof, curve), 0.6 * curve.default_probability(5.0)))</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_check_recovery</span><span class="p">(</span><span class="n">recovery</span><span class="o">=</span><span class="n">recovery</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">recovery</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">epe</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">_default_buckets</span><span class="p">(</span><span class="n">counterparty</span><span class="p">,</span> <span class="n">profile</span><span class="o">.</span><span class="n">times</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="swap_cva_swaptions">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.swap_cva_swaptions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">swap_cva_swaptions</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">GaussianShortRateModel</span><span class="p">,</span>
+    <span class="n">fixed_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">maturity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">counterparty</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
+    <span class="n">recovery</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">notional</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">payer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Unilateral CVA of a swap as a strip of swaptions (Brigo and Masetti 2005).</span>
+
+<span class="sd">    After the payment at :math:`T_i`, a payer swap is worth the remaining</span>
+<span class="sd">    swap, so its discounted positive exposure there is a payer swaption</span>
+<span class="sd">    expiring at :math:`T_i` on the swap to :math:`T_n`. With defaults in</span>
+<span class="sd">    :math:`(T_{i-1}, T_i]` settled at :math:`T_i`,</span>
+
+<span class="sd">    .. math:: \\text{CVA} = (1 - R) \\sum_{i=1}^{n-1} [Q_C(T_{i-1}) - Q_C(T_i)]\\,</span>
+<span class="sd">              \\text{Swaption}(T_i, T_n; K),</span>
+
+<span class="sd">    each swaption priced in closed form by</span>
+<span class="sd">    :func:`~financialkit.interest_rate_models.jamshidian_swaption`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model : GaussianShortRateModel</span>
+<span class="sd">        One-factor model, e.g. :class:`~financialkit.interest_rate_models.HullWhiteModel`.</span>
+<span class="sd">    fixed_rate : float</span>
+<span class="sd">    maturity : float</span>
+<span class="sd">        A whole number of periods.</span>
+<span class="sd">    counterparty : SurvivalCurve</span>
+<span class="sd">    recovery : float</span>
+<span class="sd">    freq : int</span>
+<span class="sd">        Payments per year on both legs.</span>
+<span class="sd">    notional : float</span>
+<span class="sd">    payer : bool</span>
+<span class="sd">        Pay fixed (exposure is a payer swaption) or receive fixed.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import HazardCurve</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.interest_rate_models import HullWhiteModel</span>
+<span class="sd">    &gt;&gt;&gt; cva = swap_cva_swaptions(HullWhiteModel(0.03, 0.1, 0.01), 0.03, 5.0, HazardCurve.flat(0.02))</span>
+<span class="sd">    &gt;&gt;&gt; bool(0.0 &lt; cva &lt; 1e-3)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_check_recovery</span><span class="p">(</span><span class="n">recovery</span><span class="o">=</span><span class="n">recovery</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">maturity</span> <span class="o">*</span> <span class="n">freq</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">maturity</span> <span class="o">*</span> <span class="n">freq</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"maturity must be a whole number of payment periods"</span><span class="p">)</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">freq</span>
+    <span class="n">swaptions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">jamshidian_swaption</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">T</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="n">T</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">fixed_rate</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">payer</span><span class="p">,</span> <span class="n">notional</span><span class="p">)</span><span class="o">.</span><span class="n">price</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">recovery</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">_default_buckets</span><span class="p">(</span><span class="n">counterparty</span><span class="p">,</span> <span class="n">T</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">swaptions</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="bilateral_cva">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.bilateral_cva">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bilateral_cva</span><span class="p">(</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="n">ExposureProfile</span><span class="p">,</span>
+    <span class="n">counterparty</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
+    <span class="n">own</span><span class="p">:</span> <span class="n">SurvivalCurve</span><span class="p">,</span>
+    <span class="n">recovery_counterparty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">recovery_own</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">first_to_default</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BilateralCVAResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bilateral CVA and DVA (Gregory 2009).</span>
+
+<span class="sd">    .. math:: \\text{CVA} = (1 - R_C) \\sum_i EPE(t_i)\\,Q_B(t_i)\\,[Q_C(t_{i-1}) - Q_C(t_i)],</span>
+
+<span class="sd">    .. math:: \\text{DVA} = (1 - R_B) \\sum_i ENE(t_i)\\,Q_C(t_i)\\,[Q_B(t_{i-1}) - Q_B(t_i)],</span>
+
+<span class="sd">    with :math:`Q_B` our own survival and the two defaults independent.</span>
+<span class="sd">    The survival factors count a default only if the other party has not</span>
+<span class="sd">    defaulted first; without them (``first_to_default=False``) both</span>
+<span class="sd">    defaults are counted and the adjustment is overstated. With them,</span>
+<span class="sd">    the counterparty's DVA on the same trade equals our CVA, so both</span>
+<span class="sd">    sides agree on the price.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    profile : ExposureProfile</span>
+<span class="sd">        Values from our side.</span>
+<span class="sd">    counterparty, own : SurvivalCurve</span>
+<span class="sd">    recovery_counterparty, recovery_own : float</span>
+<span class="sd">    first_to_default : bool</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    BilateralCVAResult</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import ExposureProfile, HazardCurve</span>
+<span class="sd">    &gt;&gt;&gt; t = np.linspace(0.0, 5.0, 11)</span>
+<span class="sd">    &gt;&gt;&gt; V = np.array([np.ones(11), -np.ones(11)])</span>
+<span class="sd">    &gt;&gt;&gt; prof = ExposureProfile(t, V, np.ones((2, 11)), "exact")</span>
+<span class="sd">    &gt;&gt;&gt; res = bilateral_cva(prof, HazardCurve.flat(0.02), HazardCurve.flat(0.02))</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(res.cva, res.dva)), res.bva == res.dva - res.cva</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    """</span>
+    <span class="n">_check_recovery</span><span class="p">(</span><span class="n">recovery_counterparty</span><span class="o">=</span><span class="n">recovery_counterparty</span><span class="p">,</span> <span class="n">recovery_own</span><span class="o">=</span><span class="n">recovery_own</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">times</span>
+    <span class="n">survive_own</span> <span class="o">=</span> <span class="n">_survival</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="n">first_to_default</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="n">survive_cpty</span> <span class="o">=</span> <span class="n">_survival</span><span class="p">(</span><span class="n">counterparty</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="n">first_to_default</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="n">cva</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">recovery_counterparty</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">epe</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">survive_own</span> <span class="o">*</span> <span class="n">_default_buckets</span><span class="p">(</span><span class="n">counterparty</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+    <span class="n">dva</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">recovery_own</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">ene</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">survive_cpty</span> <span class="o">*</span> <span class="n">_default_buckets</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">BilateralCVAResult</span><span class="p">(</span><span class="n">cva</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">cva</span><span class="p">),</span> <span class="n">dva</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">dva</span><span class="p">),</span> <span class="n">first_to_default</span><span class="o">=</span><span class="n">first_to_default</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="funding_valuation_adjustment">
+<a class="viewcode-back" href="../../../../api/credit.html#financialkit.credit.funding_valuation_adjustment">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">funding_valuation_adjustment</span><span class="p">(</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="n">ExposureProfile</span><span class="p">,</span>
+    <span class="n">borrowing_spread</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">lending_spread</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">counterparty</span><span class="p">:</span> <span class="n">SurvivalCurve</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">own</span><span class="p">:</span> <span class="n">SurvivalCurve</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FVAResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Funding cost and benefit adjustments (Burgard and Kjaer 2011).</span>
+
+<span class="sd">    .. math:: \\text{FCA} = \\sum_i s_b(t_i)\\,EPE(t_i)\\,Q_B(t_i) Q_C(t_i)\\,\\Delta t_i,</span>
+<span class="sd">              \\qquad</span>
+<span class="sd">              \\text{FBA} = \\sum_i s_l(t_i)\\,ENE(t_i)\\,Q_B(t_i) Q_C(t_i)\\,\\Delta t_i.</span>
+
+<span class="sd">    An uncollateralised positive value must be financed at the bank's</span>
+<span class="sd">    borrowing spread :math:`s_b` over the risk-free rate, and a negative</span>
+<span class="sd">    one earns the lending spread :math:`s_l`, for as long as neither</span>
+<span class="sd">    party has defaulted. In Burgard and Kjaer's semi-replication, funding</span>
+<span class="sd">    with the bank's own bonds makes :math:`s_b = (1 - R_B)\\lambda_B`, and</span>
+<span class="sd">    then a symmetric FBA is the DVA.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    profile : ExposureProfile</span>
+<span class="sd">    borrowing_spread : array_like</span>
+<span class="sd">        Spread over the risk-free rate paid on funding, a number or one per profile date.</span>
+<span class="sd">    lending_spread : array_like, optional</span>
+<span class="sd">        Spread earned on surplus cash; the borrowing spread if omitted.</span>
+<span class="sd">    counterparty, own : SurvivalCurve, optional</span>
+<span class="sd">        Survival curves that stop the funding at either default; none if omitted.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    FVAResult</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A constant exposure of 1 funded at 100 bp for 5 years, nobody defaulting:</span>
+
+<span class="sd">    &gt;&gt;&gt; from financialkit.credit import ExposureProfile</span>
+<span class="sd">    &gt;&gt;&gt; t = np.linspace(0.0, 5.0, 11)</span>
+<span class="sd">    &gt;&gt;&gt; prof = ExposureProfile(t, np.ones((2, 11)), np.ones((2, 11)), "exact")</span>
+<span class="sd">    &gt;&gt;&gt; res = funding_valuation_adjustment(prof, 0.01)</span>
+<span class="sd">    &gt;&gt;&gt; round(res.fca, 10), res.fba</span>
+<span class="sd">    (0.05, 0.0)</span>
+<span class="sd">    """</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">times</span>
+    <span class="n">s_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">borrowing_spread</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">s_l</span> <span class="o">=</span> <span class="n">s_b</span> <span class="k">if</span> <span class="n">lending_spread</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lending_spread</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">weight</span> <span class="o">=</span> <span class="n">_survival</span><span class="p">(</span><span class="n">counterparty</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">*</span> <span class="n">_survival</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">fca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s_b</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">profile</span><span class="o">.</span><span class="n">epe</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">weight</span><span class="p">)</span>
+    <span class="n">fba</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s_l</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">profile</span><span class="o">.</span><span class="n">ene</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">weight</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">FVAResult</span><span class="p">(</span><span class="n">fca</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">fca</span><span class="p">),</span> <span class="n">fba</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">fba</span><span class="p">))</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, financialkit contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

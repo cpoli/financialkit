@@ -51,7 +51,7 @@ Survival and the value of a life annuity
 ----------------------------------------
 Annual payments of 1 florin, discounted at 4%.
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-32
+.. GENERATED FROM PYTHON SOURCE LINES 24-36
 
 .. code-block:: Python
 
@@ -60,7 +60,11 @@ Annual payments of 1 florin, discounted at 4%.
     k = np.arange(1, 78)
     for age in ages:
         p = de_witt_survival(age, k, base_hazard=0.015)
-        print(f"age {age:2d}: life annuity worth {life_annuity_value(1.0, 0.04, p):5.2f} years' purchase")
+        value = life_annuity_value(1.0, 0.04, p)
+        print(f"age {age:2d}: life annuity worth {value:5.2f} years' purchase")
+        assert value < annuity_factor(0.04, 10_000)
+        if age <= 40:
+            assert value > 14.0  # sold too cheaply to young buyers
     print(f"perpetual annuity-certain at 4%: {annuity_factor(0.04, 10_000):.2f}")
 
 
@@ -81,12 +85,12 @@ Annual payments of 1 florin, discounted at 4%.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-35
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
 
 The ingredients
 ---------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-56
+.. GENERATED FROM PYTHON SOURCE LINES 39-61
 
 .. code-block:: Python
 
@@ -103,6 +107,7 @@ The ingredients
     buy_ages = np.arange(3, 79)
     values = [life_annuity_value(1.0, 0.04, de_witt_survival(a, k, base_hazard=0.015)) for a in buy_ages]
     axes[1].plot(buy_ages, values)
+    assert np.all(np.diff(values) < 0)
     axes[1].axhline(14.0, color="gray", ls="--", label="price charged: 14 years' purchase")
     axes[1].set_xlabel("age of annuitant")
     axes[1].set_ylabel("value of 1 a year for life")
@@ -126,7 +131,7 @@ The ingredients
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.083 seconds)
+   **Total running time of the script:** (0 minutes 0.692 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_value_annuities_plot_01_de_witt_life_annuity.py:

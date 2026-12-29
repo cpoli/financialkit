@@ -82,7 +82,7 @@ Fractional Gaussian noise with three exponents, cumulated into "flows".
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1169dfa10>
+    <matplotlib.legend.Legend object at 0x117231a00>
 
 
 
@@ -95,7 +95,7 @@ The dashed line is Anis and Lloyd's exact expectation for independent
 data; its slope exceeds 1/2 in short windows, which is why the corrected
 estimate measures the excess over it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-53
+.. GENERATED FROM PYTHON SOURCE LINES 44-54
 
 .. code-block:: Python
 
@@ -105,6 +105,7 @@ estimate measures the excess over it.
         res = hurst_exponent(x)
         plot_rescaled_range(res, ax=ax, label=f"true {H}:")
         print(f"true H = {H}: raw slope {res.hurst:.2f}, corrected {res.hurst_corrected:.2f}")
+        assert abs(res.hurst_corrected - H) < 0.08
     ax.legend(fontsize=8)
     plt.show()
 
@@ -128,18 +129,20 @@ estimate measures the excess over it.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 The returns of a random-walk price have :math:`H \approx 1/2` once the
 small-sample bias is removed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 57-62
 
 .. code-block:: Python
 
 
     returns = 0.01 * np.random.default_rng(0).standard_normal(4096)
-    print(f"random-walk returns: corrected H = {hurst_exponent(returns).hurst_corrected:.2f}")
+    H_rw = hurst_exponent(returns).hurst_corrected
+    print(f"random-walk returns: corrected H = {H_rw:.2f}")
+    assert abs(H_rw - 0.5) < 0.05
 
 
 
@@ -156,7 +159,7 @@ small-sample bias is removed.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.077 seconds)
+   **Total running time of the script:** (0 minutes 0.064 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_long_memory_plot_01_hurst_exponent.py:

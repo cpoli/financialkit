@@ -62,7 +62,7 @@ correlation most years are quiet and a few are disasters.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11659a660>
+    <matplotlib.legend.Legend object at 0x1176819a0>
 
 
 
@@ -71,17 +71,21 @@ correlation most years are quiet and a few are disasters.
 Finite pools converge to the limit
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-46
+.. GENERATED FROM PYTHON SOURCE LINES 33-50
 
 .. code-block:: Python
 
 
     rho = 0.12
     fig, ax = plt.subplots(figsize=(7, 4))
+    ks = []
     for n in (50, 500, 5000):
         frac = np.sort(simulate_one_factor_defaults(p, rho, n, 20000, rng=0) / n)
+        assert abs(frac.mean() - p) < 4 * frac.std() / np.sqrt(frac.size)
+        ks.append(np.max(np.abs(np.arange(1, frac.size + 1) / frac.size - vasicek_cdf(frac, p, rho))))
         ax.step(frac, np.arange(1, frac.size + 1) / frac.size, where="post", label=f"{n} loans (simulated)")
     ax.plot(x, vasicek_cdf(x, p, rho), "k", lw=2, label="Vasicek limit")
+    assert np.all(np.diff(ks) < 0) and ks[-1] < 0.02
     ax.set_xlim(0, 0.08)
     ax.set_xlabel("portfolio default rate")
     ax.set_ylabel("cumulative probability")
@@ -103,7 +107,7 @@ Finite pools converge to the limit
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.089 seconds)
+   **Total running time of the script:** (0 minutes 0.111 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_portfolio_loss_plot_01_vasicek_lhp.py:

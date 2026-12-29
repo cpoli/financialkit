@@ -58,15 +58,17 @@ Sellers arrive at 1.2 per minute and buyers at 1.0, so the inventory
 drifts upward; cash is unlimited here. Simulation agrees with the
 closed form.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-42
+.. GENERATED FROM PYTHON SOURCE LINES 31-44
 
 .. code-block:: Python
 
 
     starts = np.arange(0, 21, 2)
     sim = [simulate_garman(int(i), np.inf, 1.0, 1.0, 1.0, 1.2, n_events=1500, n_paths=800, rng=int(i)).failed.mean() for i in starts]
+    exact = garman_ruin_probability(starts, 1.0, 1.2)
+    assert np.all(np.abs(sim - exact) <= 4 * np.sqrt(exact * (1 - exact) / 800))
     fig, ax = plt.subplots(figsize=(6, 3.5))
-    ax.plot(starts, garman_ruin_probability(starts, 1.0, 1.2), "k-", label=r"$(\lambda_a/\lambda_b)^{I_0}$")
+    ax.plot(starts, exact, "k-", label=r"$(\lambda_a/\lambda_b)^{I_0}$")
     ax.plot(starts, sim, "o", color="C0", label="simulated")
     ax.set_xlabel("initial inventory $I_0$")
     ax.set_ylabel("probability of running out")
@@ -85,7 +87,7 @@ closed form.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-49
+.. GENERATED FROM PYTHON SOURCE LINES 45-51
 
 Without a spread the dealer fails
 ---------------------------------
@@ -94,13 +96,14 @@ At equal quotes the order flow that keeps stock from falling drains
 cash, and vice versa. A spread with a little more selling than buying
 lets both grow.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-60
+.. GENERATED FROM PYTHON SOURCE LINES 51-63
 
 .. code-block:: Python
 
 
     flat = simulate_garman(10, 10.0, 1.0, 1.0, 1.0, 1.0, n_events=3000, n_paths=200, rng=0)
     wide = simulate_garman(10, 10.0, 1.2, 0.8, 1.0, 1.25, n_events=3000, n_paths=200, rng=0)
+    assert flat.failed.mean() > 0.95 and wide.failed.mean() < 0.5
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
     plot_garman(flat, ax=axes[0])
     axes[0].set_title(f"a = b: {flat.failed.mean():.0%} fail")
@@ -124,7 +127,7 @@ lets both grow.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.364 seconds)
+   **Total running time of the script:** (0 minutes 0.398 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_dealers_plot_01_garman_inventory.py:

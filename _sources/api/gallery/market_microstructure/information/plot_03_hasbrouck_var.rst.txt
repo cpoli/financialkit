@@ -58,7 +58,7 @@ probability 0.75). Only the *surprise* in each trade moves the efficient
 price, by 2 cents; the dealer also shades the quote by 1.5 cents per
 trade for inventory, and works it off at 30% per trade.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-51
+.. GENERATED FROM PYTHON SOURCE LINES 31-52
 
 .. code-block:: Python
 
@@ -78,6 +78,7 @@ trade for inventory, and works it off at 30% per trade.
     res = hasbrouck_var(r, x[1:], lags=10, horizon=25)
     print(f"immediate impact {res.impulse[0]:.4f}, permanent impact {res.permanent_impact:.4f} (true {lam})")
     print(f"share of efficient-price variance due to trades {res.trade_share:.2f}")
+    assert abs(res.permanent_impact - lam) < 0.1 * lam and res.impulse[0] > 1.5 * res.permanent_impact
     ax = plot_impulse_response(res)
     ax.axhline(lam, color="k", lw=0.8, ls=":", label="true information content")
     ax.legend(fontsize="small")
@@ -98,16 +99,16 @@ trade for inventory, and works it off at 30% per trade.
     immediate impact 0.0350, permanent impact 0.0194 (true 0.02)
     share of efficient-price variance due to trades 0.71
 
-    <matplotlib.legend.Legend object at 0x116e7eba0>
+    <matplotlib.legend.Legend object at 0x1308e1a30>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-54
+.. GENERATED FROM PYTHON SOURCE LINES 53-55
 
 The VAR coefficients
 --------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-63
+.. GENERATED FROM PYTHON SOURCE LINES 55-64
 
 .. code-block:: Python
 
@@ -135,7 +136,7 @@ The VAR coefficients
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.086 seconds)
+   **Total running time of the script:** (0 minutes 0.112 seconds)
 
 
 .. _sphx_glr_download_api_gallery_market_microstructure_information_plot_03_hasbrouck_var.py:

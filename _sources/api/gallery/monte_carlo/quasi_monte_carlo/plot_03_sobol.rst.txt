@@ -52,7 +52,7 @@ Every elementary box holds one point
 The first 64 points hit each cell of an 8 x 8, a 4 x 16 and a 16 x 4 grid
 exactly once.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-37
+.. GENERATED FROM PYTHON SOURCE LINES 25-39
 
 .. code-block:: Python
 
@@ -67,6 +67,8 @@ exactly once.
         axes[1].axhline(k / 4, color="0.8", lw=0.5)
     counts = np.histogram2d(x[:, 0], x[:, 1], bins=[16, 4], range=[[0, 1], [0, 1]])[0]
     print("points per 16 x 4 cell:", np.unique(counts))
+    for bins in ([8, 8], [4, 16], [16, 4]):
+        assert np.all(np.histogram2d(x[:, 0], x[:, 1], bins=bins, range=[[0, 1], [0, 1]])[0] == 1)
 
 
 
@@ -86,14 +88,14 @@ exactly once.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-42
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
 
 Integration error in eight dimensions
 -------------------------------------
 A smooth product integrand with integral 1: Sobol keeps close to
 :math:`1/N` where Halton's high bases start to lag.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-56
+.. GENERATED FROM PYTHON SOURCE LINES 44-59
 
 .. code-block:: Python
 
@@ -106,6 +108,7 @@ A smooth product integrand with integral 1: Sobol keeps close to
         "Halton": [abs(f(halton(n, d)).mean() - 1) for n in ns],
         "Sobol": [abs(f(sobol(n, d, rng=0)).mean() - 1) for n in ns],
     }
+    assert errs["Sobol"][-1] < errs["Halton"][-1] < errs["random"][-1]
     for name, e in errs.items():
         plot_error_convergence(ns, e, ax=axes[2], label=name, rates=(1.0,) if name == "Sobol" else ())
     axes[2].set_title(f"d = {d}")
@@ -121,7 +124,7 @@ A smooth product integrand with integral 1: Sobol keeps close to
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.096 seconds)
+   **Total running time of the script:** (0 minutes 0.169 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_quasi_monte_carlo_plot_03_sobol.py:

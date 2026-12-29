@@ -55,7 +55,7 @@ less than nothing, and a one-touch pays as soon as a barrier is hit.
 A vanilla call from two digitals
 --------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-39
+.. GENERATED FROM PYTHON SOURCE LINES 28-40
 
 .. code-block:: Python
 
@@ -67,6 +67,7 @@ A vanilla call from two digitals
     axes[0].plot(S, cash, label=f"{K:g} cash-or-nothing calls")
     axes[0].plot(S, asset - cash, lw=3, label="difference")
     axes[0].plot(S, black_scholes_price(S, K, T, r, sigma), "k--", label="Black-Scholes call")
+    assert np.allclose(asset - cash, black_scholes_price(S, K, T, r, sigma), rtol=1e-10, atol=1e-10)
     axes[0].set_xlabel("spot S")
     axes[0].legend()
 
@@ -84,16 +85,16 @@ A vanilla call from two digitals
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1171f06e0>
+    <matplotlib.legend.Legend object at 0x132d2d220>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-42
+.. GENERATED FROM PYTHON SOURCE LINES 41-43
 
 The digital's delta spikes at the strike near expiry
 ----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-49
+.. GENERATED FROM PYTHON SOURCE LINES 43-50
 
 .. code-block:: Python
 
@@ -113,11 +114,11 @@ The digital's delta spikes at the strike near expiry
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116f112b0>
+    <matplotlib.legend.Legend object at 0x132d1a4e0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-56
+.. GENERATED FROM PYTHON SOURCE LINES 51-57
 
 Gap options and one-touches
 ---------------------------
@@ -126,12 +127,17 @@ S_T - 57 is worth a fraction of a cent less than zero. The one-touch
 pays 1 the first time the price reaches 120 and is worth roughly twice
 the digital that pays at expiry if S_T > 120 (the reflection principle).
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-65
+.. GENERATED FROM PYTHON SOURCE LINES 57-71
 
 .. code-block:: Python
 
 
-    print(f"gap call: {gap_option_price(50.0, 50.0, 57.0, 0.5, 0.09, 0.20):.4f}")
+    gap = gap_option_price(50.0, 50.0, 57.0, 0.5, 0.09, 0.20)
+    print(f"gap call: {gap:.4f}")
+    assert abs(gap - -0.0053) < 1e-4
+    # With drift the one-touch is a little under twice the digital: within 5%.
+    touch_ratio = one_touch_price(S[S < 120], 120.0, T, r, sigma) / (2 * cash_or_nothing_price(S[S < 120], 120.0, T, r, sigma))
+    assert np.all((0.95 < touch_ratio) & (touch_ratio < 1.0))
     axes[2].plot(S[S < 120], one_touch_price(S[S < 120], 120.0, T, r, sigma), label="one-touch at 120")
     axes[2].plot(S, cash_or_nothing_price(S, 120.0, T, r, sigma), label="digital call, K = 120")
     axes[2].plot(S[S < 120], 2 * cash_or_nothing_price(S[S < 120], 120.0, T, r, sigma), ":", label="twice the digital")
@@ -155,7 +161,7 @@ the digital that pays at expiry if S_T > 120 (the reflection principle).
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.093 seconds)
+   **Total running time of the script:** (0 minutes 0.064 seconds)
 
 
 .. _sphx_glr_download_api_gallery_exotic_options_binaries_plot_01_digital_options.py:

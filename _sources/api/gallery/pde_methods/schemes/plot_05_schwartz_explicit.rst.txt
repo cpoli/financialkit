@@ -32,7 +32,7 @@ must stay below a limit set by the finest spot spacing.
 :class:`~financialkit.pde_methods.ExplicitScheme` reproduces Hull's
 Example 15.6 call, and its whole grid matches Black-Scholes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-30
+.. GENERATED FROM PYTHON SOURCE LINES 18-32
 
 .. code-block:: Python
 
@@ -47,6 +47,8 @@ Example 15.6 call, and its whole grid matches Black-Scholes.
     res = ExplicitScheme(320, 2500, s_max=160.0).price(S, K, T, r, sigma)
     print(f"explicit {res.price:.4f}, Black-Scholes {black_scholes_price(S, K, T, r, sigma):.4f}")
     print(f"time step {res.stability.number:.2e} below the limit {res.stability.limit:.2e}: {res.stability.stable}")
+    assert res.stability.stable
+    assert abs(res.price - black_scholes_price(S, K, T, r, sigma)) < 0.005
 
 
 
@@ -62,12 +64,12 @@ Example 15.6 call, and its whole grid matches Black-Scholes.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-33
+.. GENERATED FROM PYTHON SOURCE LINES 33-35
 
 The whole grid at once
 ----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-43
+.. GENERATED FROM PYTHON SOURCE LINES 35-46
 
 .. code-block:: Python
 
@@ -75,6 +77,7 @@ The whole grid at once
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     plot_value_profile(res, exact=black_scholes_price(res.S, K, T, r, sigma), ax=axes[0], xlim=(20, 70))
     err = res.V - black_scholes_price(res.S, K, T, r, sigma)
+    assert abs(err).max() < 0.005
     axes[1].plot(res.S, err)
     axes[1].set_xlim(0, 100)
     axes[1].set_xlabel("spot S")
@@ -96,7 +99,7 @@ The whole grid at once
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.103 seconds)
+   **Total running time of the script:** (0 minutes 0.107 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pde_methods_schemes_plot_05_schwartz_explicit.py:

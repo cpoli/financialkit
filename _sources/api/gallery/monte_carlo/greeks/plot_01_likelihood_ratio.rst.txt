@@ -86,7 +86,7 @@ Vanilla call: delta, vega and gamma
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1123d6120>
+    <matplotlib.legend.Legend object at 0x13275bbf0>
 
 
 
@@ -97,7 +97,7 @@ Digital call delta
 Cash-or-nothing call: :math:`V = e^{-rT}N(d_2)`, delta
 :math:`e^{-rT} n(d_2) / (S\sigma\sqrt T)`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-58
+.. GENERATED FROM PYTHON SOURCE LINES 46-62
 
 .. code-block:: Python
 
@@ -111,6 +111,10 @@ Cash-or-nothing call: :math:`V = e^{-rT}N(d_2)`, delta
     axes[3].legend()
     g = lr[6]
     print(f"ATM: delta {g.delta:.4f} +/- {g.delta_se:.4f} (BS {bs.delta[6]:.4f}), gamma {g.gamma:.5f} +/- {g.gamma_se:.5f} (BS {bs.gamma[6]:.5f})")
+    for name in ("delta", "vega", "gamma"):
+        assert np.all(np.abs([getattr(x, name) for x in lr] - getattr(bs, name)) < 4 * np.array([getattr(x, name + "_se") for x in lr]))
+    digital_delta = np.exp(-r * T) * norm.pdf(d2) / (spots * sigma * np.sqrt(T))
+    assert np.all(np.abs([x.delta for x in dig] - digital_delta) < 4 * np.array([x.delta_se for x in dig]))
     fig.tight_layout()
     plt.show()
 
@@ -129,7 +133,7 @@ Cash-or-nothing call: :math:`V = e^{-rT}N(d_2)`, delta
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.127 seconds)
+   **Total running time of the script:** (0 minutes 0.134 seconds)
 
 
 .. _sphx_glr_download_api_gallery_monte_carlo_greeks_plot_01_likelihood_ratio.py:

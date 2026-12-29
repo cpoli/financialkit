@@ -99,7 +99,7 @@ The sample autocorrelations oscillate and decay, as the model's do. Solving
 the Yule-Walker equations on a longer simulated record recovers the
 coefficients and the period.
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-62
+.. GENERATED FROM PYTHON SOURCE LINES 48-65
 
 .. code-block:: Python
 
@@ -108,6 +108,9 @@ coefficients and the period.
     fit = yule_walker(long, 2)
     print(f"Yule-Walker estimates: phi = {fit.ar.round(3)}, sigma^2 = {fit.sigma2:.3f}")
     print(f"estimated pseudo-period: {ar_cycle_period(fit.ar):.1f} years")
+    assert np.allclose(fit.ar, phi, atol=0.03)
+    assert abs(ar_cycle_period(fit.ar) - ar_cycle_period(phi)) < 0.5
+    assert np.max(np.abs(autocorrelation(long, 30) - arma_acf(ar=phi, nlags=30))) < 0.1
 
     fig, ax = plt.subplots()
     k = np.arange(31)
@@ -139,7 +142,7 @@ coefficients and the period.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.074 seconds)
+   **Total running time of the script:** (0 minutes 0.067 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_linear_models_plot_01_yule_autoregression.py:

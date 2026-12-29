@@ -35,7 +35,7 @@ come from Cox's CEV model, whose local volatility
 grid can be checked against it. Simulating the recovered diffusion then
 reprices the options.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-44
+.. GENERATED FROM PYTHON SOURCE LINES 21-46
 
 .. code-block:: Python
 
@@ -54,7 +54,9 @@ reprices the options.
     true = cev_local_vol(K, sigma, beta)
     # The first maturity row uses one-sided differences in T, which are least accurate in the wings.
     inner = (K > 60) & (K < 160)
-    print("max |Dupire - CEV| for 60 < K < 160, T > 0.25:", f"{np.nanmax(np.abs(lv.vol[1:, inner] - true[inner])):.1e}")
+    err = np.nanmax(np.abs(lv.vol[1:, inner] - true[inner]))
+    print("max |Dupire - CEV| for 60 < K < 160, T > 0.25:", f"{err:.1e}")
+    assert err < 5e-3
 
     fig, ax = plt.subplots(figsize=(7, 4))
     plot_local_vol(lv, maturities=[0.5, 1.0, 1.5], ax=ax)
@@ -77,16 +79,16 @@ reprices the options.
 
     max |Dupire - CEV| for 60 < K < 160, T > 0.25: 3.7e-03
 
-    <matplotlib.legend.Legend object at 0x1172b4050>
+    <matplotlib.legend.Legend object at 0x132ca5e50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-47
+.. GENERATED FROM PYTHON SOURCE LINES 47-49
 
 Repricing by simulation
 -----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-54
+.. GENERATED FROM PYTHON SOURCE LINES 49-57
 
 .. code-block:: Python
 
@@ -95,6 +97,7 @@ Repricing by simulation
     for k in (80.0, 100.0, 120.0):
         pay = np.exp(-r) * np.maximum(paths[:, -1] - k, 0.0)
         print(f"K = {k:5.0f}: CEV {cev_price(S, k, 1.0, r, sigma, beta):.4f}, local-vol MC {pay.mean():.4f} +/- {2 * pay.std() / np.sqrt(pay.size):.4f}")
+        assert abs(cev_price(S, k, 1.0, r, sigma, beta) - pay.mean()) < 3 * pay.std() / np.sqrt(pay.size)
 
     plt.show()
 
@@ -115,7 +118,7 @@ Repricing by simulation
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.561 seconds)
+   **Total running time of the script:** (0 minutes 0.265 seconds)
 
 
 .. _sphx_glr_download_api_gallery_stochastic_volatility_local_vol_plot_02_dupire.py:

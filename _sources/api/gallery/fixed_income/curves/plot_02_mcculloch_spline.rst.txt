@@ -74,7 +74,7 @@ A noisy cross-section of 40 coupon bonds
 Quadratic and cubic fits
 ------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-53
+.. GENERATED FROM PYTHON SOURCE LINES 34-55
 
 .. code-block:: Python
 
@@ -87,6 +87,8 @@ Quadratic and cubic fits
     for degree in (2, 3):
         res = fit_mcculloch_spline(bonds, prices, knots=knots, degree=degree)
         print(f"degree {degree}: price RMSE {res.rmse:.4f}")
+        assert res.rmse < 0.1  # within twice the 0.05 price noise
+        assert np.abs(res.curve.discount(t) - true.discount(t)).max() < 1e-3
         axes[0].plot(t, res.curve.discount(t), label=f"degree {degree}")
         axes[1].plot(t, 100 * res.curve.zero_rate(t), label=f"degree {degree}")
     for k in knots:
@@ -119,7 +121,7 @@ Quadratic and cubic fits
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.043 seconds)
+   **Total running time of the script:** (0 minutes 0.084 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_curves_plot_02_mcculloch_spline.py:

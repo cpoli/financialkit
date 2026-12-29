@@ -33,33 +33,36 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/gallery/asset_pricing/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/financialkit/api/gallery/asset_pricing/index.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -88,7 +91,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -103,7 +107,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -114,7 +118,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -181,6 +185,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -192,10 +203,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -204,14 +215,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -239,6 +250,17 @@
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
 </ul></div>
       
     </div>
@@ -248,16 +270,16 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -273,7 +295,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -316,6 +338,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -330,14 +359,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -364,6 +393,17 @@
           
           
           <a href="https://pypi.org/project/financialkit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
         </li>
 </ul></div>
         
@@ -403,7 +443,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Examples</span></li>
@@ -469,7 +509,8 @@ whether a portfolio is mean-variance efficient.</p>
 <section id="consumption-based-pricing">
 <h2>Consumption-based pricing<a class="headerlink" href="#consumption-based-pricing" title="Link to this heading">#</a></h2>
 <p>Asset prices from a representative agent’s Euler equation: Lucas’s
-tree, the consumption CAPM and the equity premium puzzle.</p>
+tree, the consumption CAPM, the Euler equation estimated by GMM, the
+equity premium puzzle, and its habit and long-run-risk resolutions.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Robert Lucas (1978) priced assets in the simplest economy that has them: a representative agent with power utility owns a tree whose fruit is the only consumption good. Prices must make the agent content to hold the tree and eat its dividend, which gives the Euler equation"><img alt="" src="../../../_images/sphx_glr_plot_01_lucas_tree_thumb.png" />
 <p><a class="reference internal" href="consumption/plot_01_lucas_tree.html"><span class="doc">Lucas’s tree</span></a></p>
   <div class="sphx-glr-thumbnail-title">Lucas's tree</div>
@@ -479,12 +520,22 @@ tree, the consumption CAPM and the equity premium puzzle.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Rajnish Mehra and Edward Prescott (1985) calibrated a two-state version of Lucas&#x27;s economy to US consumption growth from 1889 to 1978 (mean 1.8%, standard deviation 3.6%, autocorrelation -0.14). Over the same period stocks earned 6.98% a year and short-term bills 0.80%: a premium of 6.18%. Searching over every time preference \beta &lt; 1 and risk aversion \gamma \le 10, they could produce a premium of at most 0.35% while keeping the riskless rate below 4%. Consumption is simply too smooth for stocks to be that risky to a power-utility agent."><img alt="" src="../../../_images/sphx_glr_plot_03_equity_premium_puzzle_thumb.png" />
 <p><a class="reference internal" href="consumption/plot_03_equity_premium_puzzle.html"><span class="doc">The equity premium puzzle</span></a></p>
   <div class="sphx-glr-thumbnail-title">The equity premium puzzle</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen and Kenneth Singleton (1982) estimated the consumption-based model without solving it. Whatever drives consumption and returns, a power-utility investor&#x27;s first-order condition says that the pricing error \beta G_{t+1}^{-\gamma} R_{t+1} - 1 cannot be predicted by anything known at t. Each asset times each instrument is a moment condition, and GMM estimates the time preference \beta and the risk aversion \gamma directly."><img alt="" src="../../../_images/sphx_glr_plot_04_hansen_singleton_thumb.png" />
+<p><a class="reference internal" href="consumption/plot_04_hansen_singleton.html"><span class="doc">Hansen-Singleton: the Euler equation estimated</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hansen-Singleton: the Euler equation estimated</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="John Campbell and John Cochrane (1999) kept Mehra and Prescott&#x27;s i.i.d. consumption growth and power utility, but applied the utility to consumption above a slowly moving habit X_t. The surplus ratio S_t = (C_t - X_t)/C_t sets the local curvature \gamma / S_t. In bad times consumption falls toward the habit and the investor becomes very risk averse, so prices fall and expected returns rise. The habit&#x27;s sensitivity \lambda(s) is chosen to keep the riskless rate constant, which avoids the volatile interest rates of earlier habit models."><img alt="" src="../../../_images/sphx_glr_plot_05_campbell_cochrane_habit_thumb.png" />
+<p><a class="reference internal" href="consumption/plot_05_campbell_cochrane_habit.html"><span class="doc">Campbell-Cochrane habit formation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Campbell-Cochrane habit formation</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Ravi Bansal and Amir Yaron (2004) gave consumption growth a small, very persistent predictable component x_t, too small to detect in a century of data, plus slowly moving volatility. With Epstein-Zin preferences, a risk aversion of 10 and an elasticity of intertemporal substitution \psi = 1.5, the investor fears news about long-run growth much more than a shock to today&#x27;s consumption. Dividends load three times on x_t, so stocks are very exposed to that news. The model produces a large equity premium, a low and stable riskless rate, and volatile prices."><img alt="" src="../../../_images/sphx_glr_plot_06_bansal_yaron_thumb.png" />
+<p><a class="reference internal" href="consumption/plot_06_bansal_yaron.html"><span class="doc">Bansal-Yaron long-run risk</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bansal-Yaron long-run risk</div>
 </div></div></section>
 <section id="factor-models">
 <h2>Factor models<a class="headerlink" href="#factor-models" title="Link to this heading">#</a></h2>
 <p>Estimating risk premia from the cross-section, the arbitrage argument
-for linear pricing, and factors built by sorting stocks on size, value
-and momentum.</p>
+for linear pricing, factors built by sorting stocks on size, value,
+momentum, profitability and investment, and the multiple-testing hurdle
+for a new factor.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Eugene Fama and James MacBeth (1973) estimated risk premia with a cross-sectional regression each month,"><img alt="" src="../../../_images/sphx_glr_plot_01_fama_macbeth_thumb.png" />
 <p><a class="reference internal" href="factors/plot_01_fama_macbeth.html"><span class="doc">Fama-MacBeth regressions</span></a></p>
   <div class="sphx-glr-thumbnail-title">Fama-MacBeth regressions</div>
@@ -497,23 +548,33 @@ and momentum.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Jegadeesh and Titman (1993) found that stocks with the highest returns over the past year keep outperforming for months, which the Fama-French factors cannot explain. Mark Carhart (1997) added a fourth factor, UMD (up minus down), long last year&#x27;s winners and short its losers, skipping the most recent month. With it, most of the apparent persistence in mutual fund performance disappeared: winning funds had simply held winning stocks."><img alt="" src="../../../_images/sphx_glr_plot_04_carhart_momentum_thumb.png" />
 <p><a class="reference internal" href="factors/plot_04_carhart_momentum.html"><span class="doc">Carhart’s momentum factor</span></a></p>
   <div class="sphx-glr-thumbnail-title">Carhart's momentum factor</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Rewriting the dividend discount model as M/B = \sum_t E[Y_t - dB_t]/(1 + r)^t / B shows that, holding price-to-book fixed, firms with higher profitability Y or lower investment dB must have higher expected returns. Eugene Fama and Kenneth French (2015) added two factors built from those characteristics to their three. RMW is robust minus weak operating profitability, and CMA is conservative minus aggressive investment. Each comes from a 2 x 3 sort on size and the characteristic. The five-factor model priced the profitability and investment anomalies, and HML became redundant: its average return was explained by its loadings on the other four."><img alt="" src="../../../_images/sphx_glr_plot_05_fama_french_five_thumb.png" />
+<p><a class="reference internal" href="factors/plot_05_fama_french_five.html"><span class="doc">Fama-French five factors</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fama-French five factors</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="By 2012 more than 300 factors had been published as explaining the cross-section of expected returns, each with a t-statistic above 2. Campbell Harvey, Yan Liu and Heng Zhu (2016) pointed out that a 5% test applied 300 times will find about 15 factors by luck alone. Methods that control the family-wise error rate (Bonferroni, Holm) or the false discovery rate (Benjamini-Hochberg-Yekutieli, valid under any dependence) raise the hurdle. Their recommendation was that a new factor should clear a t-statistic of about 3.0."><img alt="" src="../../../_images/sphx_glr_plot_06_harvey_liu_zhu_thumb.png" />
+<p><a class="reference internal" href="factors/plot_06_harvey_liu_zhu.html"><span class="doc">Harvey-Liu-Zhu: the factor zoo and multiple testing</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Harvey-Liu-Zhu: the factor zoo and multiple testing</div>
 </div></div></section>
 <section id="the-stochastic-discount-factor">
 <h2>The stochastic discount factor<a class="headerlink" href="#the-stochastic-discount-factor" title="Link to this heading">#</a></h2>
-<p>No arbitrage as the existence of positive state prices, and the
-volatility a discount factor needs to price the assets.</p>
+<p>No arbitrage as the existence of positive state prices, the volatility
+a discount factor needs to price the assets, and Hansen’s generalized
+method of moments for estimating and testing it.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Michael Harrison and David Kreps (1979) proved the fundamental theorem of asset pricing: a market has no arbitrage if and only if some strictly positive linear rule prices every traded payoff. With finitely many states it is a vector of state prices q_s &gt; 0 with p = X&#x27;q; divided by the physical probabilities it is the stochastic discount factor m_s = q_s / \pi_s, so that p = E[m x]; normalised, it is the risk-neutral measure. In a complete market the state prices are unique. In an incomplete one, a new claim has an interval of arbitrage-free prices."><img alt="" src="../../../_images/sphx_glr_plot_01_harrison_kreps_thumb.png" />
 <p><a class="reference internal" href="sdf/plot_01_harrison_kreps.html"><span class="doc">Harrison-Kreps: state prices and the stochastic discount factor</span></a></p>
   <div class="sphx-glr-thumbnail-title">Harrison-Kreps: state prices and the stochastic discount factor</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen and Ravi Jagannathan (1991) asked what asset returns alone reveal about the stochastic discount factor. Any m that prices the returns, E[m R] = 1, must satisfy"><img alt="" src="../../../_images/sphx_glr_plot_02_hansen_jagannathan_thumb.png" />
 <p><a class="reference internal" href="sdf/plot_02_hansen_jagannathan.html"><span class="doc">The Hansen-Jagannathan bound</span></a></p>
   <div class="sphx-glr-thumbnail-title">The Hansen-Jagannathan bound</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen (1982) gave asset pricing its estimator. A model says that some pricing errors have mean zero, here those of a linear discount factor m = 1 - b f on ten excess returns, E[R^e_i (1 - b f)] = 0. GMM picks b to make the ten sample means as small as possible in the metric g_T&#x27; W g_T. There are ten moments and only one parameter, and the leftover nine are a free test of the model: J = T g_T&#x27; \hat S^{-1} g_T is \chi^2_9 when the model is right."><img alt="" src="../../../_images/sphx_glr_plot_03_hansen_gmm_thumb.png" />
+<p><a class="reference internal" href="sdf/plot_03_hansen_gmm.html"><span class="doc">Hansen’s generalized method of moments</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hansen's generalized method of moments</div>
 </div></div></section>
 <section id="valuation">
 <h2>Valuation<a class="headerlink" href="#valuation" title="Link to this heading">#</a></h2>
 <p>What a share is worth: the present value of its dividends, the effect
-of leverage on the cost of capital, and whether prices move more than
-dividends justify.</p>
+of leverage on the cost of capital, whether prices move more than
+dividends justify, and what a moving dividend yield must forecast.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="John Burr Williams (1938) defined the investment value of a stock as the present value of all the dividends it will ever pay,"><img alt="" src="../../../_images/sphx_glr_plot_01_williams_ddm_thumb.png" />
 <p><a class="reference internal" href="valuation/plot_01_williams_ddm.html"><span class="doc">Williams’s dividend discount model</span></a></p>
   <div class="sphx-glr-thumbnail-title">Williams's dividend discount model</div>
@@ -526,6 +587,9 @@ dividends justify.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="If a price is the rational forecast of discounted future dividends, p_t = E_t[p^_t], then the ex-post rational price p^_t computed from the dividends actually paid equals the price plus an unforecastable error. An optimal forecast varies less than the thing it forecasts, so \sigma(p) \le \sigma(p^*). Robert Shiller (1981) found US stock prices five to thirteen times too volatile for this bound."><img alt="" src="../../../_images/sphx_glr_plot_04_shiller_excess_volatility_thumb.png" />
 <p><a class="reference internal" href="valuation/plot_04_shiller_excess_volatility.html"><span class="doc">Shiller’s excess volatility</span></a></p>
   <div class="sphx-glr-thumbnail-title">Shiller's excess volatility</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="John Campbell and Robert Shiller (1988) linearised the log return around the average dividend-price ratio,"><img alt="" src="../../../_images/sphx_glr_plot_05_campbell_shiller_thumb.png" />
+<p><a class="reference internal" href="valuation/plot_05_campbell_shiller.html"><span class="doc">Campbell-Shiller log-linear present value</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Campbell-Shiller log-linear present value</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
@@ -557,7 +621,7 @@ dividends justify.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -599,9 +663,9 @@ dividends justify.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -621,7 +685,7 @@ dividends justify.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -634,7 +698,7 @@ dividends justify.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

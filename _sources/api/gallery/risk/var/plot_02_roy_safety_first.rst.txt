@@ -55,7 +55,7 @@ form of the Sharpe ratio.
 The frontier and Roy's tangent
 ------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-47
+.. GENERATED FROM PYTHON SOURCE LINES 28-48
 
 .. code-block:: Python
 
@@ -69,6 +69,7 @@ The frontier and Roy's tangent
         w = safety_first_portfolio(mu, cov, d)
         m, s = w @ mu, np.sqrt(w @ cov @ w)
         sr = safety_first_ratio(m, s, d)
+        assert sr >= safety_first_ratio(port_mu, port_sd, d).max() and np.isclose(shortfall_probability(m, s, d), min(1.0, 1 / sr**2))
         xs = np.linspace(0, 0.3, 2)
         ax.plot(xs, d + sr * xs, color=color, lw=1)
         ax.plot(s, m, "o", color=color, label=f"d = {d:+.0%}: s = {sr:.2f}, P(R<d) <= {shortfall_probability(m, s, d):.2f}")
@@ -90,7 +91,7 @@ The frontier and Roy's tangent
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-53
+.. GENERATED FROM PYTHON SOURCE LINES 49-54
 
 Chebyshev's bound against the normal probability
 ------------------------------------------------
@@ -98,12 +99,13 @@ Chebyshev's bound against the normal probability
 Roy's bound holds for any distribution, which is why it is loose: for
 normal returns the true shortfall probability is far smaller.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-64
+.. GENERATED FROM PYTHON SOURCE LINES 54-66
 
 .. code-block:: Python
 
 
     s = np.linspace(0.5, 4, 100)
+    assert np.all(shortfall_probability(s, 1.0, 0.0) > shortfall_probability(s, 1.0, 0.0, "normal"))
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.semilogy(s, shortfall_probability(s, 1.0, 0.0), label="Chebyshev bound 1/s^2")
     ax.semilogy(s, shortfall_probability(s, 1.0, 0.0, "normal"), label="normal: Phi(-s)")
@@ -128,7 +130,7 @@ normal returns the true shortfall probability is far smaller.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.096 seconds)
+   **Total running time of the script:** (0 minutes 0.135 seconds)
 
 
 .. _sphx_glr_download_api_gallery_risk_var_plot_02_roy_safety_first.py:

@@ -33,7 +33,7 @@ practice an analyst forecasts a few years of dividends explicitly and
 then assumes steady growth, so most of the value often sits in the
 terminal value beyond the forecast horizon.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-31
+.. GENERATED FROM PYTHON SOURCE LINES 19-33
 
 .. code-block:: Python
 
@@ -48,6 +48,8 @@ terminal value beyond the forecast horizon.
     value = dividend_discount_value(divs, r, terminal_growth=0.03)
     explicit = dividend_discount_value(divs, r)
     print(f"value = {value:.2f}, of which explicit dividends {explicit:.2f} ({explicit / value:.0%})")
+    # The terminal value is Gordon's D_6 / (r - g), discounted five years.
+    assert np.isclose(value - explicit, divs[-1] * 1.03 / (r - 0.03) / (1 + r) ** 5)
 
 
 
@@ -62,7 +64,7 @@ terminal value beyond the forecast horizon.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-38
+.. GENERATED FROM PYTHON SOURCE LINES 34-40
 
 Where the value comes from
 --------------------------
@@ -71,7 +73,7 @@ Truncating the sum after :math:`n` years shows how slowly the present
 value of the dividends accumulates: decades of dividends are needed to
 reach the full value.
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-50
+.. GENERATED FROM PYTHON SOURCE LINES 40-54
 
 .. code-block:: Python
 
@@ -79,6 +81,8 @@ reach the full value.
     years = np.arange(1, 151)
     path = np.concatenate([divs, divs[-1] * 1.03 ** np.arange(1, years.size - divs.size + 1)])
     partial = np.array([dividend_discount_value(path[:n], r) for n in years])
+    # 150 years of dividends reach the full value to within 0.1%.
+    assert abs(partial[-1] / value - 1) < 1e-3
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(years, partial, label="PV of the first n dividends")
     ax.axhline(value, color="C3", ls="--", label=f"Williams's value = {value:.2f}")
@@ -99,12 +103,12 @@ reach the full value.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-53
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 Sensitivity to the discount rate
 --------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-62
+.. GENERATED FROM PYTHON SOURCE LINES 57-66
 
 .. code-block:: Python
 
@@ -132,7 +136,7 @@ Sensitivity to the discount rate
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.056 seconds)
+   **Total running time of the script:** (0 minutes 0.071 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_valuation_plot_01_williams_ddm.py:

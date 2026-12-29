@@ -58,7 +58,7 @@ slow factor decorrelates the ends of the curve.
 Correlation between yields
 --------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-41
+.. GENERATED FROM PYTHON SOURCE LINES 31-42
 
 .. code-block:: Python
 
@@ -71,6 +71,7 @@ Correlation between yields
     axes[0].set_title("instantaneous yield correlation")
     fig.colorbar(im, ax=axes[0])
     print(f"corr(1y, 30y): G2++ {model.yield_correlation(1.0, 30.0):.2f}; any one-factor model 1.00")
+    assert model.yield_correlation(1.0, 30.0) < 0.9
 
 
 
@@ -90,12 +91,12 @@ Correlation between yields
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-44
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
 
 The same correlation from simulated yield changes
 -------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-60
+.. GENERATED FROM PYTHON SOURCE LINES 45-63
 
 .. code-block:: Python
 
@@ -113,32 +114,29 @@ The same correlation from simulated yield changes
     axes[1].scatter(1e4 * dyield(1.0), 1e4 * dyield(30.0), s=2, alpha=0.3)
     axes[1].set_xlabel("1y yield change (bp)")
     axes[1].set_ylabel("30y yield change (bp)")
-    axes[1].set_title(f"sample corr {np.corrcoef(dyield(1.0), dyield(30.0))[0, 1]:.2f}")
+    sample_corr = np.corrcoef(dyield(1.0), dyield(30.0))[0, 1]
+    axes[1].set_title(f"sample corr {sample_corr:.2f}")
+    assert abs(sample_corr - model.yield_correlation(1.0, 30.0)) < 0.05  # 4000 draws: an SE near 0.015
 
 
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    Text(0.5, 1.0, 'sample corr 0.37')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-63
+.. GENERATED FROM PYTHON SOURCE LINES 64-66
 
 The fitted model reprices the curve
 -----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-74
+.. GENERATED FROM PYTHON SOURCE LINES 66-78
 
 .. code-block:: Python
 
 
     res = monte_carlo_bond_prices(model, np.arange(1.0, 11.0), n_steps=100, n_paths=8000, rng=1)
+    assert np.abs(res.z_scores).max() < 3
     axes[2].plot(res.maturities, 100 * -np.log(res.exact) / res.maturities, "k-", label="initial curve")
     yield_se = 100 * res.std_errors / res.prices / res.maturities
     axes[2].errorbar(res.maturities, 100 * -np.log(res.prices) / res.maturities, yerr=1.96 * yield_se, fmt="o", ms=3, label="G2++ Monte Carlo")
@@ -158,7 +156,7 @@ The fitted model reprices the curve
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.601 seconds)
+   **Total running time of the script:** (0 minutes 0.163 seconds)
 
 
 .. _sphx_glr_download_api_gallery_interest_rate_models_short_rate_plot_07_g2pp.py:

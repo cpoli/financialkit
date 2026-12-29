@@ -48,7 +48,7 @@ swap rate is the coupon that makes the two equal.
 Hull's Example 7.1
 ------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-26
+.. GENERATED FROM PYTHON SOURCE LINES 21-27
 
 .. code-block:: Python
 
@@ -56,6 +56,7 @@ Hull's Example 7.1
     curve = ZeroCurve([0.25, 0.75, 1.25], [0.10, 0.105, 0.11])
     v = interest_rate_swap_value(curve, 100.0, 0.08, 1.25, pay_fixed=False, floating_rate=0.102)
     print(f"fixed bond {v.receive_leg:.3f}, floating note {v.pay_leg:.3f}, swap to fixed receiver {v.value:.3f} ($m)")
+    assert np.allclose([v.receive_leg, v.pay_leg, v.value], [98.238, 102.505, -4.267], atol=5e-4)
 
 
 
@@ -70,18 +71,19 @@ Hull's Example 7.1
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-29
+.. GENERATED FROM PYTHON SOURCE LINES 28-30
 
 The par swap curve
 ------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-39
+.. GENERATED FROM PYTHON SOURCE LINES 30-41
 
 .. code-block:: Python
 
 
     ns = NelsonSiegelCurve(0.045, -0.025, 0.01, 2.0)
     T = np.arange(1, 31, dtype=float)
+    assert max(abs(interest_rate_swap_value(ns, 100.0, swap_rate(ns, t), t).value) for t in T) < 1e-10  # par swaps are worth zero
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     axes[0].plot(T, 100 * swap_rate(ns, T), "o-", ms=3, label="par swap rate")
     axes[0].plot(T, 100 * ns.zero_rate(T), label="zero rate")
@@ -103,23 +105,25 @@ The par swap curve
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116f0e120>
+    <matplotlib.legend.Legend object at 0x10754ff80>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-42
+.. GENERATED FROM PYTHON SOURCE LINES 42-44
 
 A 10-year payer swap after parallel moves
 -----------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-50
+.. GENERATED FROM PYTHON SOURCE LINES 44-54
 
 .. code-block:: Python
 
 
     K = swap_rate(ns, 10.0)
     shifts = np.linspace(-0.02, 0.02, 41)
-    axes[1].plot(1e4 * shifts, [interest_rate_swap_value(ns.shifted(s), 100.0, K, 10.0).value for s in shifts])
+    payer = np.array([interest_rate_swap_value(ns.shifted(s), 100.0, K, 10.0).value for s in shifts])
+    assert np.all(np.diff(payer) > 0)  # the fixed payer gains when rates rise
+    axes[1].plot(1e4 * shifts, payer)
     axes[1].axhline(0.0, color="0.6", lw=0.8)
     axes[1].set_xlabel("parallel shift (bp)")
     axes[1].set_ylabel("value to fixed payer per 100")
@@ -134,7 +138,7 @@ A 10-year payer swap after parallel moves
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.035 seconds)
+   **Total running time of the script:** (0 minutes 0.039 seconds)
 
 
 .. _sphx_glr_download_api_gallery_fixed_income_swaps_plot_02_interest_rate_swap.py:

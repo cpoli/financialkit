@@ -94,7 +94,7 @@ The term structure of default probabilities
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1165667b0>
+    <matplotlib.legend.Legend object at 0x1185e0b90>
 
 
 
@@ -103,7 +103,7 @@ The term structure of default probabilities
 exp(G t) interpolates the annual matrix powers
 ----------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-48
+.. GENERATED FROM PYTHON SOURCE LINES 41-49
 
 .. code-block:: Python
 
@@ -111,6 +111,7 @@ exp(G t) interpolates the annual matrix powers
     P1 = transition_from_generator(G, 1.0)
     years = np.arange(1, 11)
     powers = [np.linalg.matrix_power(P1, n)[3, -1] for n in years]
+    assert np.allclose(powers, Pt[8 * years, 3, -1], atol=1e-12)
     ax.plot(years, powers, "kx", label="P(1)^n, BBB")
     ax.legend(ncol=2)
 
@@ -123,25 +124,28 @@ exp(G t) interpolates the annual matrix powers
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x116565940>
+    <matplotlib.legend.Legend object at 0x118837380>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 Risky zero-coupon spreads by rating
 -----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-63
+.. GENERATED FROM PYTHON SOURCE LINES 52-67
 
 .. code-block:: Python
 
 
     T = np.linspace(0.25, 10, 40)
     fig, ax = plt.subplots(figsize=(7, 4))
+    spreads = []
     for i in range(1, 7):
         P = jlt_risky_zero(T, 0.03, G, i, recovery=0.4)
-        ax.plot(T, 1e4 * (-np.log(P) / T - 0.03), label=RATINGS[i])
+        spreads.append(1e4 * (-np.log(P) / T - 0.03))
+        ax.plot(T, spreads[-1], label=RATINGS[i])
+    assert np.all(np.diff(spreads, axis=0) > 0)
     ax.set_xlabel("maturity")
     ax.set_ylabel("spread (bp)")
     ax.set_yscale("log")
@@ -163,7 +167,7 @@ Risky zero-coupon spreads by rating
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.138 seconds)
+   **Total running time of the script:** (0 minutes 0.151 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_migration_plot_02_generator_matrix.py:

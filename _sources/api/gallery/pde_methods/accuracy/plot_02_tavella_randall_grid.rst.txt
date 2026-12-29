@@ -73,15 +73,19 @@ of the nodes.
 Error against the number of spot intervals
 ------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-45
+.. GENERATED FROM PYTHON SOURCE LINES 35-49
 
 .. code-block:: Python
 
 
     ms = np.array([20, 40, 80, 160])
+    errors = {}
     for grid, kw in (("uniform", {}), ("tavella_randall", {"concentration": 0.15})):
         err = [abs(CrankNicolson(m, 400, rannacher_steps=2, s_max=400.0, grid=grid, **kw).price(S, K, T, r, sigma).price - exact) for m in ms]
+        errors[grid] = np.array(err)
         axes[1].loglog(ms, err, "o-", label=grid)
+    assert np.all(errors["tavella_randall"] < errors["uniform"])
+    assert errors["tavella_randall"][1] < errors["uniform"][3]  # 40 clustered nodes beat 160 uniform ones
     axes[1].set_xlabel("spot intervals M")
     axes[1].set_ylabel("absolute error")
     axes[1].legend()
@@ -97,7 +101,7 @@ Error against the number of spot intervals
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.142 seconds)
+   **Total running time of the script:** (0 minutes 0.136 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pde_methods_accuracy_plot_02_tavella_randall_grid.py:

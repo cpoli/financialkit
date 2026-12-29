@@ -95,7 +95,7 @@ Fitting both models to EGARCH returns: the EGARCH fit recovers a
 significantly negative :math:`\gamma`, and its log-likelihood beats
 GARCH's with one extra parameter.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-59
+.. GENERATED FROM PYTHON SOURCE LINES 44-62
 
 .. code-block:: Python
 
@@ -106,6 +106,9 @@ GARCH's with one extra parameter.
     for k in ("alpha", "gamma", "beta"):
         print(f"{k:5s} true {egarch.params[k]:+.3f}  fitted {eg.params[k]:+.3f} +/- {eg.std_errors[k]:.3f}")
     print(f"log-likelihood: EGARCH {eg.loglik:.1f}, GARCH {ga.loglik:.1f}; AIC {eg.aic:.1f} vs {ga.aic:.1f}")
+    for k in ("alpha", "gamma", "beta"):
+        assert abs(eg.params[k] - egarch.params[k]) < 3 * eg.std_errors[k]
+    assert eg.params["gamma"] < -2 * eg.std_errors["gamma"] and eg.aic < ga.aic
 
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.plot(np.sqrt(eg.variance[:600]), label="EGARCH")
@@ -138,7 +141,7 @@ GARCH's with one extra parameter.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.216 seconds)
+   **Total running time of the script:** (0 minutes 0.270 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_volatility_plot_04_nelson_egarch.py:

@@ -142,7 +142,8 @@ Consumption-based pricing
 -------------------------
 
 Asset prices from a representative agent's Euler equation: Lucas's
-tree, the consumption CAPM and the equity premium puzzle.
+tree, the consumption CAPM, the Euler equation estimated by GMM, the
+equity premium puzzle, and its habit and long-run-risk resolutions.
 
 
 .. raw:: html
@@ -207,6 +208,57 @@ tree, the consumption CAPM and the equity premium puzzle.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen and Kenneth Singleton (1982) estimated the consumption-based model without solving it. Whatever drives consumption and returns, a power-utility investor&#x27;s first-order condition says that the pricing error \beta G_{t+1}^{-\gamma} R_{t+1} - 1 cannot be predicted by anything known at t. Each asset times each instrument is a moment condition, and GMM estimates the time preference \beta and the risk aversion \gamma directly.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/consumption/images/thumb/sphx_glr_plot_04_hansen_singleton_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/consumption/plot_04_hansen_singleton`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hansen-Singleton: the Euler equation estimated</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="John Campbell and John Cochrane (1999) kept Mehra and Prescott&#x27;s i.i.d. consumption growth and power utility, but applied the utility to consumption above a slowly moving habit X_t. The surplus ratio S_t = (C_t - X_t)/C_t sets the local curvature \gamma / S_t. In bad times consumption falls toward the habit and the investor becomes very risk averse, so prices fall and expected returns rise. The habit&#x27;s sensitivity \lambda(s) is chosen to keep the riskless rate constant, which avoids the volatile interest rates of earlier habit models.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/consumption/images/thumb/sphx_glr_plot_05_campbell_cochrane_habit_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/consumption/plot_05_campbell_cochrane_habit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Campbell-Cochrane habit formation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ravi Bansal and Amir Yaron (2004) gave consumption growth a small, very persistent predictable component x_t, too small to detect in a century of data, plus slowly moving volatility. With Epstein-Zin preferences, a risk aversion of 10 and an elasticity of intertemporal substitution \psi = 1.5, the investor fears news about long-run growth much more than a shock to today&#x27;s consumption. Dividends load three times on x_t, so stocks are very exposed to that news. The model produces a large equity premium, a low and stable riskless rate, and volatile prices.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/consumption/images/thumb/sphx_glr_plot_06_bansal_yaron_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/consumption/plot_06_bansal_yaron`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bansal-Yaron long-run risk</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -217,8 +269,9 @@ Factor models
 -------------
 
 Estimating risk premia from the cross-section, the arbitrage argument
-for linear pricing, and factors built by sorting stocks on size, value
-and momentum.
+for linear pricing, factors built by sorting stocks on size, value,
+momentum, profitability and investment, and the multiple-testing hurdle
+for a new factor.
 
 
 .. raw:: html
@@ -300,6 +353,40 @@ and momentum.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rewriting the dividend discount model as M/B = \sum_t E[Y_t - dB_t]/(1 + r)^t / B shows that, holding price-to-book fixed, firms with higher profitability Y or lower investment dB must have higher expected returns. Eugene Fama and Kenneth French (2015) added two factors built from those characteristics to their three. RMW is robust minus weak operating profitability, and CMA is conservative minus aggressive investment. Each comes from a 2 x 3 sort on size and the characteristic. The five-factor model priced the profitability and investment anomalies, and HML became redundant: its average return was explained by its loadings on the other four.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/factors/images/thumb/sphx_glr_plot_05_fama_french_five_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/factors/plot_05_fama_french_five`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fama-French five factors</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="By 2012 more than 300 factors had been published as explaining the cross-section of expected returns, each with a t-statistic above 2. Campbell Harvey, Yan Liu and Heng Zhu (2016) pointed out that a 5% test applied 300 times will find about 15 factors by luck alone. Methods that control the family-wise error rate (Bonferroni, Holm) or the false discovery rate (Benjamini-Hochberg-Yekutieli, valid under any dependence) raise the hurdle. Their recommendation was that a new factor should clear a t-statistic of about 3.0.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/factors/images/thumb/sphx_glr_plot_06_harvey_liu_zhu_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/factors/plot_06_harvey_liu_zhu`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Harvey-Liu-Zhu: the factor zoo and multiple testing</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -309,8 +396,9 @@ and momentum.
 The stochastic discount factor
 ------------------------------
 
-No arbitrage as the existence of positive state prices, and the
-volatility a discount factor needs to price the assets.
+No arbitrage as the existence of positive state prices, the volatility
+a discount factor needs to price the assets, and Hansen's generalized
+method of moments for estimating and testing it.
 
 
 .. raw:: html
@@ -358,6 +446,23 @@ volatility a discount factor needs to price the assets.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lars Peter Hansen (1982) gave asset pricing its estimator. A model says that some pricing errors have mean zero, here those of a linear discount factor m = 1 - b f on ten excess returns, E[R^e_i (1 - b f)] = 0. GMM picks b to make the ten sample means as small as possible in the metric g_T&#x27; W g_T. There are ten moments and only one parameter, and the leftover nine are a free test of the model: J = T g_T&#x27; \hat S^{-1} g_T is \chi^2_9 when the model is right.">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/sdf/images/thumb/sphx_glr_plot_03_hansen_gmm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/sdf/plot_03_hansen_gmm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hansen's generalized method of moments</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -368,8 +473,8 @@ Valuation
 ---------
 
 What a share is worth: the present value of its dividends, the effect
-of leverage on the cost of capital, and whether prices move more than
-dividends justify.
+of leverage on the cost of capital, whether prices move more than
+dividends justify, and what a moving dividend yield must forecast.
 
 
 .. raw:: html
@@ -448,6 +553,23 @@ dividends justify.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Shiller's excess volatility</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="John Campbell and Robert Shiller (1988) linearised the log return around the average dividend-price ratio,">
+
+.. only:: html
+
+  .. image:: /api/gallery/asset_pricing/valuation/images/thumb/sphx_glr_plot_05_campbell_shiller_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/asset_pricing/valuation/plot_05_campbell_shiller`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Campbell-Shiller log-linear present value</div>
     </div>
 
 

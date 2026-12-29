@@ -89,7 +89,7 @@ every minute of a 390-minute session.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1167fb620>
+    <matplotlib.legend.Legend object at 0x1309967e0>
 
 
 
@@ -100,7 +100,7 @@ Rolling 21-day volatility estimates
 Both estimators are centred on the true 25%, but the range-based one is
 far less noisy.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-65
+.. GENERATED FROM PYTHON SOURCE LINES 49-68
 
 .. code-block:: Python
 
@@ -118,6 +118,9 @@ far less noisy.
 
     print(f"mean annualized vol: close-to-close {100 * np.sqrt(ann * cc.mean()):.1f}%, Parkinson {100 * np.sqrt(ann * pk.mean()):.1f}%")
     print(f"relative efficiency Var(cc) / Var(Parkinson) = {cc.var() / pk.var():.1f} (theory 5.2)")
+    assert abs(np.sqrt(ann * cc.mean()) - sigma) < 0.01
+    assert abs(np.sqrt(ann * pk.mean()) - sigma) < 0.015  # a little low: discrete sampling, below
+    assert 4.0 < cc.var() / pk.var() < 6.5
     plt.show()
 
 
@@ -139,7 +142,7 @@ far less noisy.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-69
+.. GENERATED FROM PYTHON SOURCE LINES 69-72
 
 With one-minute sampling the observed high and low slightly understate the
 true extremes, which biases the Parkinson estimate down by a few percent;
@@ -148,7 +151,7 @@ finer sampling removes the bias.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.059 seconds)
+   **Total running time of the script:** (0 minutes 0.079 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_series_volatility_plot_01_parkinson_range.py:

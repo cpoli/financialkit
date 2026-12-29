@@ -33,7 +33,7 @@ alpha; only returns beyond the security market line count. Over 1945-1964
 Jensen found the average alpha of 115 funds to be negative after fees,
 and no more funds with significant positive alpha than chance allows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-35
+.. GENERATED FROM PYTHON SOURCE LINES 19-40
 
 .. code-block:: Python
 
@@ -52,6 +52,11 @@ and no more funds with significant positive alpha than chance allows.
     res = jensen_alpha(panel.excess_returns, panel.factors[:, 0])
     print(f"mean annual alpha: {12 * res.alphas.mean():+.2%}")
     print(f"funds with alpha t > 2: {(res.alpha_t > 2).sum()} (true skilled: 5)")
+    # The average alpha recovers the -0.78% a year built in, to three standard
+    # errors of the cross-sectional mean, and no more unskilled funds look
+    # significant than the 2.3% one-sided false-positive rate allows.
+    assert abs(res.alphas.mean() - true_alpha.mean()) < 3 * res.alpha_se.mean() / np.sqrt(n_funds)
+    assert (res.alpha_t[5:] > 2).sum() <= 5
 
 
 
@@ -67,7 +72,7 @@ and no more funds with significant positive alpha than chance allows.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-51
+.. GENERATED FROM PYTHON SOURCE LINES 41-56
 
 .. code-block:: Python
 
@@ -101,7 +106,7 @@ and no more funds with significant positive alpha than chance allows.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.090 seconds)
+   **Total running time of the script:** (0 minutes 0.078 seconds)
 
 
 .. _sphx_glr_download_api_gallery_asset_pricing_capm_plot_02_jensen_alpha.py:

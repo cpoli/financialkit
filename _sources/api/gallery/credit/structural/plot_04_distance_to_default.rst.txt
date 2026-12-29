@@ -33,7 +33,7 @@ assets and that point,
 
 ranks firms by default risk.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-34
+.. GENERATED FROM PYTHON SOURCE LINES 19-35
 
 .. code-block:: Python
 
@@ -51,6 +51,7 @@ ranks firms by default risk.
 
     res = kmv_iterate(E, D, r=0.03)
     print(f"default point {D:.0f}; converged in {res.n_iter} iterations to sigma_V = {res.asset_volatility:.3f}")
+    assert abs(res.asset_volatility - 0.25) < 0.005 and np.allclose(res.asset_values, V, rtol=1e-3)
 
 
 
@@ -65,12 +66,12 @@ ranks firms by default risk.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 The iteration
 -------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-50
+.. GENERATED FROM PYTHON SOURCE LINES 38-51
 
 .. code-block:: Python
 
@@ -101,11 +102,11 @@ The iteration
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1163b2cf0>
+    <matplotlib.legend.Legend object at 0x11bb40950>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-56
+.. GENERATED FROM PYTHON SOURCE LINES 52-57
 
 A rolling distance to default
 -----------------------------
@@ -113,7 +114,7 @@ A rolling distance to default
 Re-running the estimate on a one-year window each month tracks how the
 firm drifts toward its default point.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-65
+.. GENERATED FROM PYTHON SOURCE LINES 57-66
 
 .. code-block:: Python
 
@@ -141,7 +142,7 @@ firm drifts toward its default point.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.102 seconds)
+   **Total running time of the script:** (0 minutes 0.107 seconds)
 
 
 .. _sphx_glr_download_api_gallery_credit_structural_plot_04_distance_to_default.py:

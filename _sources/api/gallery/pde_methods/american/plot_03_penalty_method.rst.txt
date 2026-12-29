@@ -30,7 +30,7 @@ tridiagonal solves per time step, independently of the grid size --
 unlike PSOR, whose sweep count grows as the grid is refined.
 :func:`~financialkit.pde_methods.penalty_solve` implements it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-33
+.. GENERATED FROM PYTHON SOURCE LINES 16-36
 
 .. code-block:: Python
 
@@ -50,6 +50,9 @@ unlike PSOR, whose sweep count grows as the grid is refined.
             prices[method].append(res.price)
     for m, a, b in zip(ms, prices["penalty"], prices["psor"], strict=True):
         print(f"M = {m:3d}: penalty {a:.6f}, PSOR {b:.6f}")
+    assert np.allclose(prices["penalty"], prices["psor"], atol=1e-5)
+    assert max(iters["penalty"]) < 3.0
+    assert iters["psor"][-1] > 4 * iters["psor"][0]
 
 
 
@@ -67,12 +70,12 @@ unlike PSOR, whose sweep count grows as the grid is refined.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-36
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
 
 Iterations per time step as the grid is refined
 ------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-44
+.. GENERATED FROM PYTHON SOURCE LINES 39-47
 
 .. code-block:: Python
 
@@ -99,7 +102,7 @@ Iterations per time step as the grid is refined
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.068 seconds)
+   **Total running time of the script:** (0 minutes 1.243 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pde_methods_american_plot_03_penalty_method.py:

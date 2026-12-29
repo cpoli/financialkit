@@ -82,7 +82,7 @@ swamp the gain from optimizing.
 Out of sample with a 60-month window
 ------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-59
+.. GENERATED FROM PYTHON SOURCE LINES 49-60
 
 .. code-block:: Python
 
@@ -95,6 +95,7 @@ Out of sample with a 60-month window
     plot_out_of_sample(results)
     for res in results:
         print(f"{res.name:>24}: Sharpe {res.sharpe:.3f}, turnover {res.turnover:.2f}")
+    assert results[0].sharpe > results[1].sharpe
 
 
 
@@ -116,7 +117,7 @@ Out of sample with a 60-month window
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-66
+.. GENERATED FROM PYTHON SOURCE LINES 61-67
 
 How long a window does optimization need?
 -----------------------------------------
@@ -125,7 +126,7 @@ The true Sharpe ratio of the sample mean-variance rule, averaged
 over histories, approaches the optimum only slowly as the window grows.
 Each point evaluates the estimated weights under the true moments.
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-85
+.. GENERATED FROM PYTHON SOURCE LINES 67-88
 
 .. code-block:: Python
 
@@ -139,6 +140,8 @@ Each point evaluates the estimated weights under the true moments.
             w = sample_mean_variance(X)
             vals.append(w @ mu / np.sqrt(w @ cov @ w))
         sr_est.append(np.mean(vals))
+    sr_ew = ew @ mu / np.sqrt(ew @ cov @ ew)
+    assert sr_est[1] < sr_ew < sr_est[-1] < true_t.sharpe_ratio()
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.semilogx(windows, sr_est, "o-", label="sample mean-variance")
     ax.axhline(true_t.sharpe_ratio(), color="C2", ls="--", label="true tangency")
@@ -163,7 +166,7 @@ Each point evaluates the estimated weights under the true moments.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.581 seconds)
+   **Total running time of the script:** (0 minutes 0.577 seconds)
 
 
 .. _sphx_glr_download_api_gallery_portfolio_mean_variance_plot_04_one_over_n.py:
