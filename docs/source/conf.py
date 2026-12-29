@@ -8,6 +8,11 @@ from importlib.metadata import version as _dist_version
 from pathlib import Path
 
 sys.path.insert(0, os.path.abspath("../.."))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+
+import gallery_cache  # noqa: E402  (docs/gallery_cache.py)
+
+gallery_cache.use_numba_cache()
 
 
 def _release():
@@ -201,6 +206,9 @@ sphinx_gallery_conf = {
     "download_all_examples": True,
     "within_subsection_order": "FileNameSortKey",
     "remove_config_comments": True,
+    # Records what each example runs, so that only a change to it reruns the example.
+    "reset_modules": ("matplotlib", "seaborn", "gallery_cache.trace"),
+    "reset_modules_order": "both",
     # Lets ".. minigallery::" (used throughout docs/source/history/) resolve
     # fully-qualified object names in addition to the file paths/globs it
     # already handles, and is required for it to not warn about falling
@@ -346,8 +354,11 @@ def _grouped_grid(link_fn):
 
 
 def _write(path: Path, text: str):
+    # An unchanged file keeps its modification time, or Sphinx rebuilds every page using it.
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
 
 
 def _generate_subpackage_docs(app):
@@ -442,5 +453,9 @@ def _homepage_at_site_root(app, pagename, templatename, context, doctree):
 
 def setup(app):
     app.connect("builder-inited", _generate_subpackage_docs)
+    # Before sphinx-gallery (priority 500) decides which examples to skip.
+    app.connect("builder-inited", gallery_cache.refresh, priority=100)
+    app.connect("env-get-outdated", gallery_cache.refresh_figures)
+    app.connect("build-finished", gallery_cache.save_mtimes)
     # After the theme and sphinxext-opengraph have set their own URLs.
     app.connect("html-page-context", _homepage_at_site_root, priority=900)

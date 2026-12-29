@@ -8,36 +8,54 @@ on:
 
 jobs:
   build:
-    # sphinx-gallery re-executes every examples/*/plot_*.py, so this is the
-    # only check that catches a broken gallery example or a bad
-    # ".. minigallery::" path in docs/source/history/.
+    # sphinx-gallery executes the examples/*/plot_*.py that the cached gallery
+    # does not already cover (docs/gallery_cache.py), so this is the only check
+    # that catches a broken gallery example or a bad ".. minigallery::" path in
+    # docs/source/history/.
     # Built without numba, the slowest install and the one JupyterLite users
     # get, so the per-example time budget below holds for everyone.
     name: Build Sphinx docs (no numba)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # The key covers everything an example's output can depend on, so a
-      # hit means a passing build already ran this exact gallery and
-      # sphinx-gallery skips every example; any change runs them all.
-      - name: Restore executed gallery
-        id: gallery
-        uses: actions/cache@v5
+      # Start from the last passing main build. Each saved example carries
+      # hashes of the code it ran, so only the examples affected by the changes
+      # since then run again. The HTML itself is not cached: writing every page
+      # each time is what checks the cross-references between them.
+      - name: Restore the last build
+        uses: actions/cache/restore@v5
         with:
           path: |
             docs/source/api/gallery
             docs/source/gen_modules
-          key: gallery-${{ hashFiles('financialkit/**', 'examples/**', 'docs/source/conf.py', 'pyproject.toml', '.github/workflows/docs.yml') }}
+            docs/source/_generated
+            docs/build/doctrees
+            docs/build/plot_directive
+          key: docs-${{ github.sha }}-${{ github.run_id }}
+          restore-keys: docs-
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[docs]"
+      # A checkout dates every file now, which Sphinx reads as "changed".
+      - run: python docs/gallery_cache.py restore-mtimes docs/build/doctrees
       - run: python -c "import financialkit.integrators as i; assert not i.HAS_NUMBA"
       # One example at a time, so the timings checked below are not inflated
       # by examples running side by side.
       - run: cd docs && MPLBACKEND=Agg FINANCIALKIT_GALLERY_JOBS=1 make html
-      # Every gallery example must run in under 5 s (CLAUDE.md). A cache hit
-      # runs no example, and the cached gallery already passed this check.
-      - if: steps.gallery.outputs.cache-hit != 'true'
-        run: python docs/check_gallery_times.py
+      # Every gallery example must run in under 5 s (CLAUDE.md). A skipped example
+      # keeps the time of the build that ran it.
+      - run: python docs/check_gallery_times.py
+      # Only after a passing build, so a warning cannot hide in a cached page.
+      - name: Save this build
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            docs/source/api/gallery
+            docs/source/gen_modules
+            docs/source/_generated
+            docs/build/doctrees
+            docs/build/plot_directive
+          key: docs-${{ github.sha }}-${{ github.run_id }}

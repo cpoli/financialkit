@@ -32,8 +32,8 @@ pass — see "Type checking" below.
 
 If you touch anything under `docs/` or add/modify an example in
 `examples/`, also build the docs locally before opening a PR (this
-re-executes every changed `examples/*/plot_*.py` script via
-sphinx-gallery, which is the only way to catch a broken example):
+executes every `examples/*/plot_*.py` script that is new or whose code
+changed via sphinx-gallery, which is the only way to catch a broken example):
 
 ```bash
 pip install -e ".[docs]"

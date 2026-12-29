@@ -34,8 +34,9 @@ MPLBACKEND=Agg pytest --doctest-modules financialkit --ignore-glob="*/tests/*"
 # type check (blocking in CI)
 mypy financialkit
 
-# docs (re-executes examples/*/plot_*.py via sphinx-gallery -- the only way
-# to catch a broken example; do this if you touch docs/ or examples/)
+# docs (executes the new examples/*/plot_*.py and those whose code changed, see
+# docs/gallery_cache.py -- the only way to catch a broken example; do this if you
+# touch docs/ or examples/)
 pip install -e ".[docs]"
 cd docs && make html
 ```
@@ -47,7 +48,7 @@ CI (`.github/workflows/ci.yml`) runs:
 - a no-numba test job, which also uploads coverage because coverage cannot trace `@njit`-compiled bodies;
 - a distribution build and `twine check`.
 
-`.github/workflows/docs.yml` builds the Sphinx site without numba, re-running every gallery example, and `docs/check_gallery_times.py` then fails any example over 5 s. `linkcheck.yml` checks external links weekly. `release.yml` publishes to PyPI when a GitHub release is published. `pytest-xdist` is not a test dependency, so run plain `pytest -q`.
+`.github/workflows/docs.yml` builds the Sphinx site without numba, re-running the gallery examples affected since the last passing main build (`docs/gallery_cache.py`), and `docs/check_gallery_times.py` then fails any example over 5 s. `linkcheck.yml` checks external links weekly. `release.yml` publishes to PyPI when a GitHub release is published. `pytest-xdist` is not a test dependency, so run plain `pytest -q`.
 
 Scope stops at a local, green build. Do not create the GitHub repo, push, tag, release, upload to PyPI or mint a DOI; those steps belong to the author.
 
