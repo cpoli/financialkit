@@ -83,8 +83,10 @@ def barone_adesi_whaley(S: float, K: float, T: float, r: float, sigma: float, q:
         return AmericanApproximationResult(price=european, european_price=european, critical_price=np.inf if sign == 1 else 0.0)
 
     sig2 = sigma**2
-    M, N, KT = 2 * r / sig2, 2 * (r - q) / sig2, -np.expm1(-r * T)
-    root = np.sqrt((N - 1) ** 2 + 4 * M / KT)
+    N = 2 * (r - q) / sig2
+    # M / K = 2r / (sigma^2 (1 - e^{-rT})), which tends to 2 / (sigma^2 T) as r -> 0
+    M_over_K = 2 * r / (sig2 * -np.expm1(-r * T)) if r != 0 else 2 / (sig2 * T)
+    root = np.sqrt((N - 1) ** 2 + 4 * M_over_K)
     power = 0.5 * (-(N - 1) + sign * root)  # q2 > 1 for calls, q1 < 0 for puts
     vt = sigma * np.sqrt(T)
 
@@ -105,6 +107,9 @@ def barone_adesi_whaley(S: float, K: float, T: float, r: float, sigma: float, q:
         s_crit = brentq(pasting, K, hi, xtol=DEFAULT_ATOL, maxiter=DEFAULT_MAX_ITER)
         early = S >= s_crit
     else:
+        if pasting(1e-12 * K) * pasting(K) > 0:
+            # a rate so small that the critical price lies below 1e-12 K: the premium is nil
+            return AmericanApproximationResult(price=european, european_price=european, critical_price=0.0)
         s_crit = brentq(pasting, 1e-12 * K, K, xtol=DEFAULT_ATOL, maxiter=DEFAULT_MAX_ITER)
         early = S <= s_crit
     if early:
@@ -126,8 +131,15 @@ def _bs_phi(S: float, T: float, gamma: float, H: float, I: float, r: float, b: f
 def _bs_call(S: float, K: float, T: float, r: float, b: float, sigma: float) -> tuple[float, float]:
     """Bjerksund-Stensland (1993) American call with cost of carry ``b < r``; returns (price, trigger)."""
     sig2 = sigma**2
-    beta = (0.5 - b / sig2) + np.sqrt((b / sig2 - 0.5) ** 2 + 2 * r / sig2)
-    b_inf = beta / (beta - 1) * K
+    a = b / sig2 - 0.5
+    # beta - 1 = sqrt(a^2 + 2r/sigma^2) - (a + 1), rationalised so it keeps its digits as b -> r
+    beta_minus_1 = 2 * (r - b) / sig2 / (np.sqrt(a * a + 2 * r / sig2) + a + 1)
+    beta = 1 + beta_minus_1
+    with np.errstate(divide="ignore", over="ignore"):
+        b_inf = beta / beta_minus_1 * K
+    if not np.isfinite(b_inf):
+        # the perpetual boundary is out of range: never exercise early, the European call
+        return float(black_scholes_price(S, K, T, r, sigma, r - b)), np.inf
     b_0 = max(K, r / (r - b) * K)
     h = -(b * T + 2 * sigma * np.sqrt(T)) * b_0 / (b_inf - b_0)
     trigger = b_0 + (b_inf - b_0) * (1 - np.exp(h))

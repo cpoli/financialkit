@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Brealey-Myers, Glasserman, McNeil-Frey-Embrechts, Cochrane, MacKinnon
   and the original papers, each held to half a unit in the last printed
   digit or a stated grid or Monte Carlo error.
+- Hypothesis property tests of the no-arbitrage invariants (put-call
+  parity, call monotonicity in spot, maturity and strike, strike
+  convexity, American at least European) on every European pricer:
+  closed forms, trees, finite differences, COS, Carr-Madan, Lewis and
+  Monte Carlo (ROADMAP B8).
 
 ### Changed
 
@@ -24,6 +29,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   nightly and before a release, which is not published if one fails.
 
 ### Fixed
+
+- `barone_adesi_whaley` returned `nan` for a call with `r = 0` and
+  `q > 0` (now the `r -> 0` limit) and raised for a put with a vanishing
+  positive rate (now the European price); `bjerksund_stensland` divided
+  by zero when the carry was within rounding of `r` (now computes
+  `beta - 1` without cancellation). Found by the B8 property tests.
 
 - `implied_volatility` raises the same `ValueError` on every platform for
   a price within 16 ulps of a positive no-arbitrage lower bound. Linux

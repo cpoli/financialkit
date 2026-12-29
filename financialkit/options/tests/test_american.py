@@ -87,3 +87,24 @@ def test_bjerksund_stensland_put_call_transformation():
     put = bjerksund_stensland(90.0, 100.0, 0.5, 0.06, 0.3, q=0.02, option_type="put").price
     call = bjerksund_stensland(100.0, 90.0, 0.5, 0.02, 0.3, q=0.06).price
     assert put == pytest.approx(call, rel=1e-12)
+
+
+def test_barone_adesi_whaley_call_at_zero_rate():
+    """At r = 0, M/K = 2r / (sigma^2 (1 - e^{-rT})) takes its limit 2 / (sigma^2 T) instead of 0/0."""
+    tree = CRRTree(2000).price(50.0, 50.0, 1.0, 0.0, 0.5, 0.03, american=True).price
+    res = barone_adesi_whaley(50.0, 50.0, 1.0, 0.0, 0.5, q=0.03)
+    assert res.price == pytest.approx(barone_adesi_whaley(50.0, 50.0, 1.0, 1e-9, 0.5, q=0.03).price, abs=1e-6)
+    assert res.price == pytest.approx(tree, rel=1e-3)
+
+
+def test_barone_adesi_whaley_put_at_vanishing_rate_is_european():
+    """With r = 1e-38 the critical price is below the bracket's 1e-12 K, so the premium is nil."""
+    res = barone_adesi_whaley(50.0, 50.0, 1.0, 1e-38, 0.5, q=0.03, option_type="put")
+    assert res.price == res.european_price and res.critical_price == 0.0
+
+
+@pytest.mark.parametrize("q", [1e-320, 1e-300, 1e-30, 1e-15])
+def test_bjerksund_stensland_call_at_vanishing_carry(q):
+    """beta - 1 is computed without cancellation, so a call with r = 0 and q -> 0 tends to the European price."""
+    res = bjerksund_stensland(50.0, 50.0, 1.0, 0.0, 0.5, q=q)
+    assert res.price == pytest.approx(black_scholes_price(50.0, 50.0, 1.0, 0.0, 0.5, q), abs=1e-9)

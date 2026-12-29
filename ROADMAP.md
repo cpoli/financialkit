@@ -102,16 +102,30 @@ At a glance (all can start now except G3):
 
 | Item | What | Who |
 |---|---|---|
-| B8 | Property tests for the pricers | |
+| D13 | `fixed_income`: floaters, spread measures, Diebold-Li, monotone convex | |
+| D14 | `options`: perpetual put, Leland, Kim, implied tree, employee options | |
+| D15 | `interest_rate_models`: the LIBOR market model | |
+| D16 | `interest_rate_models`: Black-Karasinski, CIR++, CMS convexity | |
+| D17 | `monte_carlo`: random tree, optimal importance sampling, unbiased MLMC | |
+| D18 | `exotic_options`: static replication, baskets, spreads, dual bounds | |
+| D19 | `pde_methods`: uncertain volatility, convertibles, jumps, Andreasen-Huge | |
+| D20 | `stochastic_volatility`: SVJJ, volatility swaps, LSV, rough Heston | |
+| D21 | `time_series`: SV model, Diebold-Mariano, ACD, bipower variation, GAS | |
+| D22 | `risk`: Archimedean copulas and fitting, spectral measures, CAViaR, VaR bounds | |
+| D23 | `portfolio`: timing, Treynor-Black, attribution, style analysis | |
+| D24 | `asset_pricing`: return and bond-return predictability | |
+| D25 | `asset_pricing`: event studies, Shanken, rare disasters, IPCA | |
+| D26 | `credit`: logit and ROC, generator estimation, CDS options, wrong-way risk | |
+| D27 | `market_microstructure`: Grossman-Stiglitz, information shares, MRR, GLFT | |
 | F1 | Exercises, one domain per session | |
 | F2 | Two tutorials: two-curve swaps, counterparty risk | |
 | F3 | A calibration tutorial | |
 | G2-G3 | conda-forge, 1.0 | author |
 
-Sections A (hygiene), D (curriculum gaps) and E (data) have nothing
-open.
-`time_value`, `exotic_options` and `monte_carlo` have no pressing
-curriculum gaps.
+Sections A (hygiene), B (quality gates) and E (data) have nothing open.
+The 2026-11-15 syllabus audit (section D) confirmed that `time_value`
+has no pressing curriculum gap. It did not confirm this for
+`exotic_options` and `monte_carlo`: see D17 and D18.
 
 ### A. Hygiene and bugs
 
@@ -119,16 +133,7 @@ Nothing open: A1-A4 are done.
 
 ### B. Quality gates
 
-**B8. Property tests for pricers.**
-
-- **Problem:** `hypothesis` is a test dependency but only 3 files use it.
-- **To do:** add property tests for the no-arbitrage invariants:
-  - a call price increases in `S` and `T`, and is convex and decreasing
-    in `K`;
-  - put-call parity holds for every European pricer (closed form, trees,
-    PDE, FFT, COS);
-  - an American price is at least the European one.
-- **Done when** the properties run on every European pricer.
+Nothing open: B1-B8 are done.
 
 ### C. Architecture and composability
 
@@ -136,9 +141,564 @@ Nothing open: C1-C10 are done.
 
 ### D. Curriculum gaps
 
-Nothing open. New entries join their domain's history page in
-chronological order, each with its own gallery example and a `systems/`
-implementation.
+D1-D12 are done. D13-D27 come from the syllabus audit of 2026-11-15,
+which compared each domain's `__all__`, history page and gallery with
+the contents of the text a course would use. New entries join their
+domain's history page in chronological order, each with its own gallery
+example and a `systems/` implementation.
+
+**What the audit found:**
+
+- `time_value` has no gap worth an item (checked against Brealey, Myers
+  and Allen, *Principles of Corporate Finance*, ch. 2, 5 and 6, and
+  Kellison, *The Theory of Interest*). Missing are the payback period,
+  the profitability index, the equivalent annual cost and the
+  time-weighted return: ten-line functions with no dated breakthrough
+  behind them. The page ends in 1998 because the field does.
+- Every other domain has one item, and `interest_rate_models` and
+  `asset_pricing` have two. Nothing listed below exists in
+  `financialkit/` today under another name (searched on 2026-11-15).
+- Five of the six pages that stop in 2011 or earlier stop early:
+  `monte_carlo` (2008; D17 takes it to 2015), `exotic_options` (2001;
+  D18, 2004), `pde_methods` (2010; D19, 2011), `time_series` (2009;
+  D21, 2013) and `credit` (2011; D26, 2012).
+- By how much a lecturer would miss them: D15, D24, D22, D23, D18 and
+  D17 first (a whole chapter or part of the text is absent), then D25,
+  D26, D21, D20, D14, D19, D16, D13 and D27.
+
+**How to read the items:**
+
+- No item needs another. D15 and D16 share `interest_rate_models`, and
+  D24 and D25 share `asset_pricing`, so run each pair one after the
+  other, not in parallel.
+- **Sources.** Contents pages were read online for Hull, 11th ed.
+  (chapters), Brigo and Mercurio, 2nd ed. (sections), McNeil, Frey and
+  Embrechts, revised ed. (sections) and Gatheral (chapters). Everything
+  else is from memory: each paper's year and authors, the section
+  numbers of the other texts, and every reference value. `[check]`
+  marks what is most likely to be wrong. The session that implements an
+  item checks all of it against the primary source and corrects the
+  item if they differ.
+- Each breakthrough below needs its history entry, its own gallery
+  example and the test named after "Check:".
+
+**D13. `fixed_income`: floaters, spread measures and two curve
+methods.** Text: Tuckman and Serrat, *Fixed Income Securities*; Fabozzi,
+*Bond Markets, Analysis, and Strategies*. Imports `time_value` only.
+
+- **To do:** four breakthroughs.
+  - *c. 1970, the floating-rate note* `[check the year and first
+    issuer]` (`systems/floaters.py`): `floating_rate_note_price` and
+    `discount_margin` on a `CurveLike`, plus
+    `forward_rate_agreement_value` (Hull, ch. 4). Check: at a reset date
+    with zero margin the note is at par; a note equals a par bond minus
+    the fixed leg of `interest_rate_swap_value`.
+  - *2004, O'Kane and Sen, "Credit Spreads Explained"* `[check the
+    year]` (`systems/spreads.py`): `z_spread` (a root on
+    `ShiftedCurve`), `i_spread` and `asset_swap_spread`. Check: a bond
+    priced off the curve has zero Z-spread; the par asset-swap spread
+    equals the price gap over `swap_annuity` exactly.
+  - *2006, Diebold and Li* (`systems/dynamic_curve.py`):
+    `diebold_li_factors` (cross-sectional OLS at fixed lambda) and
+    `diebold_li_forecast` (AR(1) by `np.linalg.lstsq`, since
+    `time_series` comes later). Check: lambda = 0.0609 puts the
+    curvature loading's peak at 30 months; on the bundled Treasury
+    yields the three factors track the empirical level, slope and
+    curvature (the paper reports correlations 0.97, -0.99 and 0.99
+    `[check]`).
+  - *2006, Hagan and West* (`systems/curves.py`): `MonotoneConvexCurve`.
+    Check: it reprices its inputs to 1e-12, and its forwards stay
+    positive and continuous on the paper's example, where a cubic
+    spline's go negative `[check the example's data]`.
+- **Done when** the page has 24 entries and each new one has its
+  example.
+
+**D14. `options`: five gaps against Hull.** Text: Hull, *Options,
+Futures, and Other Derivatives*, 11th ed., ch. 16, 19, 20, 26 and 27.
+Imports `time_value`, `fixed_income` and `integrators`.
+
+- **To do:** five breakthroughs.
+  - *1965, McKean: the perpetual American put* (`systems/american.py`):
+    `perpetual_american_price` for calls and puts (Hull, Sec. 26.2
+    `[check]`). Check: value matching and smooth pasting at the
+    boundary; `bjerksund_stensland` and a long-dated tree tend to it as
+    `T` grows.
+  - *1985, Leland: hedging with transaction costs*
+    (`systems/hedging.py`): `leland_volatility` and a `cost=` argument
+    to `delta_hedge`. Check: the adjusted variance is
+    `sigma^2 (1 + sqrt(2/pi) k / (sigma sqrt(dt)))`; hedging at it, the
+    simulated error has mean zero within 4 standard errors, and at
+    `sigma` it is negative.
+  - *1990, Kim: the early-exercise premium* (`systems/american.py`):
+    `kim_boundary` solves the integral equation and
+    `kim_american_price` adds the premium to the European price. Check:
+    within 1e-3 of a 5000-step `CRRTree`; the boundary at expiry is
+    `K min(1, r/q)`.
+  - *1994, Rubinstein (and Derman-Kani): implied binomial trees*
+    (`systems/trees.py`): `ImpliedBinomialTree` from terminal
+    risk-neutral probabilities (Hull, ch. 27, the IVF model). Check: fed
+    the CRR terminal probabilities it gives back the CRR tree node by
+    node; it reprices every European option at expiry; under a skew its
+    local volatility falls as the spot rises.
+  - *2004, Hull and White: employee stock options*
+    (`systems/employee.py`): `employee_option_price` on a tree with a
+    vesting period, an exit rate and an exercise multiple (Hull, ch. 16).
+    Check: no vesting, no exits and an infinite multiple give the
+    `CRRTree` American price; the value falls as the exit rate rises.
+- **Done when** the page has 26 entries.
+- **Left out:** Roll-Geske-Whaley (`discrete_dividend_price` covers
+  cash dividends and Hull dropped the formula), trading strategies
+  (Hull, ch. 12: payoffs only, nothing to price) and Edgeworth
+  expansions.
+
+**D15. `interest_rate_models`: the LIBOR market model.** Text: Brigo and
+Mercurio, *Interest Rate Models: Theory and Practice*, 2nd ed., Part III
+(ch. 6-8); Hull, ch. 33. The domain prices caps by Black's formula but
+cannot simulate the model behind it.
+
+- **To do:** three breakthroughs in `systems/market_models.py`.
+  - *1997, Brace-Gatarek-Musiela and Jamshidian: the model simulated*:
+    `LiborMarketModel` (volatility and correlation structures),
+    `simulate_lmm` (log-Euler and predictor-corrector, spot or terminal
+    measure, any number of factors, noise from `integrators`) and
+    `lmm_swaption_mc` (Brigo-Mercurio, Sec. 6.3 and 6.10). Check:
+    caplets match `cap_floor_price` within 4 standard errors under both
+    measures; each forward is a martingale under its own measure.
+  - *1998, Rebonato's swaption formula* `[check the year]`:
+    `rebonato_swaption_vol` (Brigo-Mercurio, Sec. 6.15). Check: within
+    4 standard errors plus a stated bias of `lmm_swaption_mc`, as in
+    their ch. 8; exact for a one-period swap.
+  - *1999, Rebonato: rank-reduced correlations* `[check the year]`:
+    `rebonato_correlation` (angles) and `reduce_rank` (eigenvalue
+    zeroing) (Brigo-Mercurio, Sec. 6.9). Check: full rank reproduces the
+    input; in the example a ratchet cap (Sec. 13.5) changes price with
+    the number of factors and a cap does not.
+- **Shared code:** `monte_carlo.systems.adjoint` holds a one-factor
+  log-Euler model for its Greeks. `monte_carlo` comes later in the
+  build order, so the model lives here; point `adjoint` at its drift,
+  or add a test that both give the same swaption price on common random
+  numbers.
+- **Done when** the page has 22 entries.
+
+**D16. `interest_rate_models`: two short-rate models and convexity
+adjustments.** Text: Brigo and Mercurio, Sec. 3.5, 3.9, 3.11.4 and
+13.7-13.8; Hull, ch. 30 and 32.
+
+- **To do:** three breakthroughs and one pricer.
+  - *1991, Black and Karasinski* (`systems/curve_fitted.py`):
+    `black_karasinski_tree`, built like `hull_white_tree` on the log
+    rate. Check: it reprices the curve to 1e-12 and every rate is
+    positive.
+  - *2001, Brigo and Mercurio: CIR++* (`systems/short_rate.py`):
+    `CIRPlusPlusModel`, with the deterministic shift, bond options
+    through CIR's noncentral chi-squared and exact simulation. Check:
+    it reprices any curve; when the curve is CIR's own the shift is
+    zero and every price equals `CIRModel`'s.
+  - *2003, Hagan: CMS by replication* (`systems/convexity.py`):
+    `cms_rate_replication` (a swaption integral),
+    `cms_convexity_adjustment`, `libor_in_arrears_adjustment` and
+    `timing_adjustment` (Hull, ch. 30). Check: Hull's examples in
+    ch. 30 `[check the numbers]`; replication with a flat smile agrees
+    with Hull's formula to first order and with Hull-White simulation
+    within 4 standard errors.
+  - No history entry: `bermudan_swaption_price` on `hull_white_tree`
+    (Brigo-Mercurio, Sec. 3.11.4). Check: one exercise date gives
+    `jamshidian_swaption`; the value is at least the dearest
+    co-terminal European.
+- **Done when** the page has 22 entries (25 after D15).
+
+**D17. `monte_carlo`: Glasserman's chapters 8 and 4, and unbiased
+multilevel.** Text: Glasserman, *Monte Carlo Methods in Financial
+Engineering*, Sec. 4.6, 8.3 and 8.7 `[check the section numbers]`. The
+roadmap said this domain had no pressing gap. It has: nothing in it
+prices an early-exercise option, and the page stops in 2008.
+
+- **To do:** three breakthroughs.
+  - *1997, Broadie and Glasserman: the random tree*
+    (`systems/american.py`): `random_tree_bounds` returns the high and
+    low estimators with confidence limits. Check: the interval covers a
+    Bermudan price from a CRR tree restricted to the same exercise
+    dates; the high estimator is above the low one in expectation.
+  - *1999, Glasserman, Heidelberger and Shahabuddin*
+    (`systems/variance_reduction.py`): `optimal_drift` (the mode of the
+    payoff times the density, by `minimize`) and
+    `importance_stratified_estimate`, which stratifies along that
+    direction. Check: the estimate agrees with crude Monte Carlo within
+    4 standard errors, and on an arithmetic Asian call its variance is
+    lower by a factor above 100 `[check against the paper's tables]`.
+  - *2015, Rhee and Glynn: unbiased estimation*
+    (`systems/multilevel.py`): `unbiased_mlmc` randomises the level of
+    `mlmc_level`. Check: on a European call under Milstein coupling the
+    mean is within 4 standard errors of Black-Scholes, where a
+    fixed-level Euler estimate is not.
+- **Done when** the page has 22 entries and ends in 2015.
+- **Left out:** stochastic mesh, Malliavin Greeks, vibrato Monte Carlo,
+  lattice rules, and Glasserman's ch. 2 (scipy samples every
+  distribution the package needs). Dual upper bounds are D18, because
+  Longstaff-Schwartz lives in the later `exotic_options`.
+
+**D18. `exotic_options`: static replication, baskets, spreads and dual
+bounds.** Text: Hull, ch. 26; Haug, *The Complete Guide to Option
+Pricing Formulas*; Glasserman, Sec. 8.7. The roadmap said this domain
+had no pressing gap. Hull's ch. 26 has three sections it cannot do, and
+the page stops in 2001, before the dual bounds that every
+Longstaff-Schwartz price is now quoted with.
+
+- **To do:** four breakthroughs.
+  - *1992, Levy: basket options by moment matching*
+    (`systems/multi_asset.py`): `basket_price` and `basket_option_mc`.
+    Check: one asset gives Black-Scholes; the approximation is within a
+    stated bias of Monte Carlo.
+  - *1995, Kirk: spread options* (`systems/multi_asset.py`):
+    `kirk_spread_price`. Check: at `K = 0` it equals `margrabe_price`
+    exactly; Haug's example gives 2.1670 (futures 28 and 20, strike 7,
+    three months, 5%, volatilities 0.29 and 0.36, correlation 0.42)
+    `[check]`.
+  - *1995, Derman, Ergener and Kani: static replication*
+    (`systems/barriers.py`): `static_replication_portfolio` matches a
+    barrier option on the barrier with vanilla options. Check: Hull's
+    Table 26.1 `[check]`, an up-and-out call (spot and strike 50,
+    barrier 60, nine months, 10%, volatility 30%) worth 0.73 with three
+    options, 0.38 with 18 and 0.32 with 100, against 0.31 from
+    `barrier_price`.
+  - *2004, Andersen and Broadie (with Haugh-Kogan and Rogers): dual
+    upper bounds* (`systems/american.py`):
+    `andersen_broadie_upper_bound` runs nested simulation under the
+    `longstaff_schwartz` policy and takes `paths=`. Check: on a put the
+    bounds bracket a 5000-step tree and the gap is under 1%; a Bermudan
+    max-call on two assets (nine dates, three years) is 8.08, 13.90 and
+    21.34 at spots 90, 100 and 110 `[check against their Table 2]`.
+- **Done when** the page has 21 entries and ends in 2004.
+- **Left out:** cliquets (a sum of `forward_start_price`), shout,
+  Parisian and partial-time barriers (Haug only), autocallables (no
+  canonical text), Curran and Geman-Yor (Turnbull-Wakeman and the
+  Kemna-Vorst control cover Asians).
+
+**D19. `pde_methods`: four equations the theta scheme cannot solve.**
+Text: Tavella and Randall, *Pricing Financial Instruments: The Finite
+Difference Method*; Duffy, *Finite Difference Methods in Financial
+Engineering* `[contents not read online]`; Hull, Sec. 27.4.
+
+- **To do:** four breakthroughs.
+  - *1995, Avellaneda, Levy and Parás: uncertain volatility*
+    (`systems/nonlinear.py`): `uncertain_volatility_price` solves the
+    Black-Scholes-Barenblatt equation, choosing the volatility by the
+    sign of gamma at each node. Check: a convex payoff gives
+    Black-Scholes at the high volatility and a concave one at the low;
+    a call spread's worst case is above its Black-Scholes price at
+    every constant volatility in the band.
+  - *1998, Tsiveriotis and Fernandes: convertible bonds*
+    (`systems/convertible.py`): `convertible_bond_price`, with the cash
+    part discounted at the risky rate, and call and put provisions.
+    Check: with no conversion it is the risky bond; with no coupons, no
+    call and no dividends it is the bond plus the conversion ratio
+    times a European call; it is never below conversion value.
+  - *2005, d'Halluin, Forsyth and Vetzal (after Andersen-Andreasen
+    2000): jump diffusion* (`systems/jump_diffusion.py`): `MertonPIDE`,
+    implicit in the diffusion with the jump integral by FFT and
+    fixed-point iteration. Check: Merton's series, written in the test
+    from `black_scholes_price` because `merton_jump_price` lives in the
+    later `stochastic_volatility`; their test case (spot and strike
+    100, three months, 5%, volatility 0.15, intensity 0.1, jump mean
+    -0.90, jump deviation 0.45) gives 3.149026 European and 3.241251
+    for the American put `[check both and which is the call]`.
+  - *2011, Andreasen and Huge: volatility interpolation*
+    (`systems/interpolation.py`): `andreasen_huge_surface` fits a
+    piecewise-constant local volatility with one implicit step per
+    expiry. Check: it reprices the quotes; the call prices it returns
+    are convex in strike and rise with expiry on every grid; flat input
+    gives flat local volatility.
+- **Done when** the page has 22 entries and ends in 2011.
+- **Left out:** Asian options by PDE (Rogers-Shi, Vecer), finite
+  elements, front fixing, policy iteration and the SABR density PDE.
+
+**D20. `stochastic_volatility`: four models after Heston.** Text:
+Gatheral, *The Volatility Surface*, ch. 5, 9 and 11; Bergomi,
+*Stochastic Volatility Modeling* `[contents not read online]`.
+
+- **To do:** four breakthroughs.
+  - *2000, Duffie, Pan and Singleton: jumps in price and variance*
+    (`systems/jumps.py`): `SVJJModel`, a `CharacteristicFunctionModel`.
+    Check: with no variance jumps it equals `BatesModel` to 1e-10; the
+    forward is a martingale.
+  - *2000, Brockhaus and Long: variance and volatility swaps under
+    Heston* (`systems/heston.py`): `heston_variance_swap_strike` and
+    `heston_volatility_swap_strike`, the second by the Laplace
+    transform of integrated variance (Gatheral, ch. 11). Check: the
+    variance strike is `theta + (v0 - theta)(1 - e^(-kappa T))/(kappa
+    T)`, and equals `exotic_options.variance_swap_strike` on Heston
+    prices and `heston_paths` within 4 standard errors; the volatility
+    strike is below its square root and near their convexity formula.
+  - *2012, Guyon and Henry-Labordère: the particle method*
+    (`systems/local_stochastic.py`): `calibrate_leverage` and
+    `lsv_paths` for Heston variance times a leverage function. Check:
+    with no volatility of volatility the leverage is the Dupire local
+    volatility over the root of the variance; the simulated model
+    reprices the smile of an `SVISurface` at three expiries within 4
+    standard errors; in the example a barrier price lies between the
+    local-volatility and Heston prices.
+  - *2019, El Euch and Rosenbaum: rough Heston* (`systems/rough.py`):
+    `RoughHestonModel`, whose characteristic function solves a
+    fractional Riccati equation by the Adams scheme. Check: at
+    `H = 1/2` it equals `HestonModel`'s to the scheme's error; the
+    at-the-money skew scales as `tau^(H - 1/2)`.
+- **Done when** the page has 25 entries and ends in 2019.
+- **Left out:** the 3/2 model, CGMY and NIG, Schöbel-Zhu, arbitrage-free
+  SABR, Broadie-Kaya exact simulation, sticky-strike and sticky-delta
+  rules (Gatheral, ch. 8: a comparison, not a model), and Gatheral's
+  ch. 4 (Heston at correlation -1) and ch. 6 (credit).
+
+**D21. `time_series`: five gaps against Tsay.** Text: Tsay, *Analysis of
+Financial Time Series*, 3rd ed., ch. 3, 5 and 12 `[section numbers not
+read online]`. The page stops in 2009.
+
+- **To do:** five breakthroughs.
+  - *1994, Harvey, Ruiz and Shephard: the stochastic volatility model*
+    (`systems/stochastic_volatility.py`): `simulate_sv` and
+    `fit_sv_qml`, quasi-likelihood on `log r^2` through
+    `kalman_filter`. Check: it recovers persistence and the volatility
+    of volatility within 3 standard errors on simulated data.
+  - *1995, Diebold and Mariano* (`systems/forecast_evaluation.py`):
+    `diebold_mariano`, with the Harvey-Leybourne-Newbold correction.
+    Check: 5% size under equal accuracy; the example compares GARCH
+    and EWMA variance forecasts on the bundled daily returns.
+  - *1998, Engle and Russell: autoregressive conditional duration*
+    (`systems/durations.py`): `simulate_acd` and `fit_acd`. Check: the
+    exponential ACD(1,1) estimates equal `GARCH`'s on the square roots
+    of the durations, as the paper shows.
+  - *2004, Barndorff-Nielsen and Shephard: bipower variation and
+    jumps* (`systems/realized.py`): `bipower_variation` and
+    `jump_test`. Check: without jumps bipower and realized variance
+    agree and the test has 5% size; with jumps their difference is the
+    sum of squared jumps within its standard error.
+  - *2013, Creal, Koopman and Lucas: score-driven models*
+    (`systems/score_driven.py`): `fit_gas_volatility` with Gaussian or
+    Student-t scores. Check: the Gaussian case with inverse-information
+    scaling is GARCH(1,1) with `alpha = A` and `beta = B - A`
+    `[check]`; the Student-t case moves less than GARCH after an
+    outlier.
+- **Done when** the page has 31 entries and ends in 2013.
+- **Left out:** threshold autoregression and the BDS test (Tsay, ch.
+  4), BEKK (DCC carries the lesson), Realized GARCH, the model
+  confidence set, two-scale and kernel estimators, ARFIMA,
+  Phillips-Perron, and the Garman-Klass family (the Parkinson entry
+  names them; three one-line functions).
+
+**D22. `risk`: copulas beyond the elliptical, and aggregate risk.** Text:
+McNeil, Frey and Embrechts, *Quantitative Risk Management*, revised
+ed., Sec. 7.4, 7.5, 8.2 and 8.4. `systems/copulas.py` samples the
+Gaussian and t copulas and fits neither.
+
+- **To do:** five breakthroughs.
+  - *1986, Genest and MacKay: Archimedean copulas*
+    (`systems/copulas.py`): `clayton_copula_sample`,
+    `gumbel_copula_sample` and `frank_copula_sample` (Marshall-Olkin
+    frailty sampling), `archimedean_kendall_tau` and
+    `archimedean_tail_dependence`. Check: tau is `theta/(theta + 2)`
+    for Clayton and `1 - 1/theta` for Gumbel; the lower tail dependence
+    of Clayton is `2^(-1/theta)` and the upper of Gumbel
+    `2 - 2^(1/theta)`, each within sampling error.
+  - *1995, Genest, Ghoudi and Rivest: fitting by pseudo-likelihood*
+    (`systems/copulas.py`): `fit_copula` on `pseudo_observations`.
+    Check: it recovers each family's parameter within 3 standard
+    errors, and AIC picks the family that generated the data.
+  - *2002, Acerbi: spectral risk measures* (`systems/coherence.py`):
+    `SpectralRiskMeasure`. Check: a step spectrum equals
+    `expected_shortfall` exactly; it passes `check_coherence`; a
+    spectrum that puts less weight on worse losses fails
+    subadditivity.
+  - *2004, Engle and Manganelli: CAViaR*
+    (`systems/quantile_models.py`): `fit_caviar` and
+    `dynamic_quantile_test`. Check: the in-sample hit rate is alpha;
+    the test has 5% size on a correct model and rejects
+    `historical_var` on the bundled daily returns.
+  - *2013, Embrechts, Puccetti and Rüschendorf: the rearrangement
+    algorithm* (`systems/aggregation.py`): `rearrangement_algorithm`
+    and `var_bounds`. Check: for two risks it gives Makarov's bound;
+    the worst-case VaR is above the comonotonic sum; their Pareto
+    example `[check the table]`.
+- **Done when** the page has 26 entries.
+- **Left out:** Fissler-Ziegel scoring (the Acerbi-Szekely example
+  already tells the elicitability story), CoVaR and SRISK, conditional
+  EVT (filtered historical simulation is its neighbour), operational
+  risk (Sec. 13: Panjer lives in the later `credit`) and elliptical
+  mixtures (Sec. 6.2).
+
+**D23. `portfolio`: performance evaluation.** Text: Bodie, Kane and
+Marcus, *Investments*, ch. 8, 24 and 27 `[chapter numbers not read
+online]`; Grinold and Kahn, *Active Portfolio Management*. The domain
+has ratios but no timing test, no attribution and no active portfolio.
+
+- **To do:** four breakthroughs.
+  - *1966, Treynor and Mazuy: market timing*
+    (`systems/performance.py`): `treynor_ratio`, `m_squared`,
+    `treynor_mazuy` and `henriksson_merton`, by `np.linalg.lstsq`
+    because `jensen_alpha` lives in the later `asset_pricing`. Check: a
+    simulated timer has a positive quadratic coefficient and a
+    stock-picker has none, each within 3 standard errors.
+  - *1973, Treynor and Black* (`systems/active.py`): `treynor_black`.
+    Check: the squared Sharpe ratio is the market's plus the sum of
+    squared appraisal ratios, and the weights equal
+    `tangency_portfolio` on `single_index_covariance` to 1e-10.
+  - *1986, Brinson, Hood and Beebower: attribution*
+    (`systems/attribution.py`): `brinson_attribution`. Check: the
+    effects sum to the active return exactly; Bodie-Kane-Marcus's
+    example gives 1.37% = 0.31% allocation + 1.06% selection
+    `[check]`.
+  - *1992, Sharpe: style analysis* (`systems/attribution.py`):
+    `style_analysis`, least squares with weights that are positive and
+    sum to one. Check: it recovers a fund built from four of the
+    bundled size-value portfolios.
+- **Done when** the page has 25 entries.
+- **Left out:** Jorion's Bayes-Stein and Jagannathan-Ma (Ledoit-Wolf,
+  Michaud, the robust portfolio and DeMiguel already teach estimation
+  risk), Cover's universal portfolios, Campbell-Viceira, nonlinear
+  shrinkage, the deflated Sharpe ratio and the critical line algorithm.
+
+**D24. `asset_pricing`: predictability.** Text: Cochrane, *Asset
+Pricing*, revised ed., ch. 19 and 20. The domain has no predictive
+regression, though both bundled datasets were made for one.
+
+- **To do:** five breakthroughs. Before writing, check that the bundled
+  constant-maturity yields (1, 2, 3, 5, 7 and 10 years, par)
+  bootstrap through `fixed_income.bootstrap_par_curve` to usable
+  one- to five-year zeros; the four-year point is interpolated.
+  - *1987, Fama and Bliss (and Campbell-Shiller 1991): the
+    expectations hypothesis fails* (`systems/term_structure.py`):
+    `fama_bliss_regression` and `campbell_shiller_yield_regression`.
+    Check: on a simulated expectations-hypothesis economy the slopes
+    are 0 and 1; on the bundled yields the forward spread forecasts
+    excess returns (Cochrane's Table 20.9 `[check the table number]`).
+  - *1988, Fama and French: long-horizon regressions*
+    (`systems/predictability.py`): `predictive_regression` with
+    overlapping returns and Newey-West or Hodrick errors. Check: on
+    Shiller's data the slope and R-squared on the dividend yield rise
+    with the horizon, as in Cochrane's Table 20.1 (R-squared 0.15 at
+    one year and 0.60 at five, on another sample) `[check]`.
+  - *1999, Stambaugh: the bias* (`systems/predictability.py`):
+    `stambaugh_bias`. Check: simulation matches
+    `-(sigma_uv / sigma_v^2)(1 + 3 rho)/T` within 3 standard errors.
+  - *2005, Cochrane and Piazzesi: one factor for bond premia*
+    (`systems/term_structure.py`): `cochrane_piazzesi_factor`. Check:
+    the restricted R-squared is close to the unrestricted one at every
+    maturity; on the bundled yields the loadings are tent-shaped. Say
+    in the example how par yields differ from their Fama-Bliss data.
+  - *2008, Goyal and Welch: out of sample*
+    (`systems/predictability.py`): `out_of_sample_r2`, with Campbell
+    and Thompson's sign restrictions. Check: zero for the historical
+    mean against itself; on Shiller's data it is far below the
+    in-sample value.
+- **Done when** the page has 29 entries.
+
+**D25. `asset_pricing`: event studies, Shanken, rare disasters and
+IPCA.** Text: Campbell, Lo and MacKinlay, *The Econometrics of
+Financial Markets*, ch. 4 `[not read online]`; Cochrane, ch. 12 and
+21. The page stops in 2016.
+
+- **To do:** four breakthroughs.
+  - *1969, Fama, Fisher, Jensen and Roll (and Brown-Warner 1985):
+    the event study* (`systems/event_study.py`):
+    `market_model_abnormal_returns`, `cumulative_abnormal_return` and
+    `event_study_test`. Check: 5% size with no event on synthetic
+    stocks around the bundled daily market return; power rises with
+    the abnormal return as in Brown and Warner's tables `[check]`;
+    events on one date break the test and the cross-sectional
+    statistic repairs it.
+  - *1992, Shanken: errors in variables* (`systems/factors.py`): a
+    `shanken=` argument to `fama_macbeth`. Check: the variance is
+    scaled by `1 + lambda' Sigma_f^-1 lambda` (Cochrane, Sec. 12.2),
+    and coverage is nominal in simulation where the uncorrected errors
+    under-cover.
+  - *2006, Barro (after Rietz 1988): rare disasters*
+    (`systems/consumption.py`): `RareDisasters`. Check: with no
+    disasters it is the i.i.d. `LucasTree` premium
+    `gamma sigma^2`; the Euler equations hold in simulation; Barro's
+    calibration gives a premium near the data's at a risk aversion of
+    4 `[check]`.
+  - *2019, Kelly, Pruitt and Su: IPCA* (`systems/factors.py`): `ipca`
+    by alternating least squares. Check: it recovers the loading
+    matrix up to rotation on a simulated panel; with constant
+    characteristics it is PCA.
+- **Done when** the page has 28 entries (33 after D24) and ends in
+  2019.
+- **Left out:** good-deal bounds (Cochrane, ch. 18), the forward
+  premium puzzle (no bundled currency data), Hansen-Jagannathan
+  distance, q-factors, betting against beta, and the 2020
+  machine-learning papers (trees and networks are out of scope).
+
+**D26. `credit`: scoring, rating histories, CDS options and wrong-way
+risk.** Text: Lando, *Credit Risk Modeling*, ch. 4 `[not read
+online]`; McNeil, Frey and Embrechts, Sec. 10.2 and 17.2; Brigo and
+Mercurio, Sec. 21.4 and 23.2; Hull, ch. 9 and 25. The page stops in
+2011.
+
+- **To do:** four breakthroughs.
+  - *1980, Ohlson: logit default prediction* (`systems/scoring.py`):
+    `fit_logit` (iteratively reweighted least squares), `roc_curve`
+    and `accuracy_ratio` (Engelmann, Hayden and Tasche 2003). Check:
+    it recovers its coefficients; the accuracy ratio is `2 AUC - 1`;
+    on Gaussian classes the logit and `linear_discriminant` rank
+    borrowers alike.
+  - *2002, Lando and Skødeberg: generators from rating histories*
+    (`systems/migration.py`): `simulate_rating_histories`,
+    `cohort_transition_matrix` and `duration_generator`
+    (`q_ij = N_ij / time spent in i`). Check: it recovers the
+    generator within 3 standard errors; where no top-rated borrower
+    defaults, the cohort default probability is zero and the duration
+    one is positive.
+  - *2003, Hull and White: CDS options* (`systems/cds.py`):
+    `forward_cds_spread` and `cds_option_price`, Black's formula on
+    the risky annuity through `options.black76_price`. Check: payer
+    minus receiver is the forward CDS value; a knock-out payer plus
+    front-end protection is the non-knock-out one.
+  - *2012, Hull and White: CVA with wrong-way risk*
+    (`systems/xva.py`): `wrong_way_cva`, with the hazard rate an
+    exponential function of the exposure. Check: at zero dependence it
+    equals `unilateral_cva`; the calibrated intercept reprices the
+    survival curve within 4 standard errors; CVA rises with the
+    dependence.
+- **Done when** the page has 26 entries and ends in 2012.
+- **Left out:** netting, collateral and margin period of risk (worth
+  an item of its own if XVA grows), MVA and KVA, IFRS 9 provisioning,
+  contagion models, the granularity adjustment and Glasserman-Li
+  importance sampling.
+
+**D27. `market_microstructure`: information and price discovery.** Text:
+O'Hara, *Market Microstructure Theory*; Hasbrouck, *Empirical Market
+Microstructure*; Foucault, Pagano and Röell, *Market Liquidity*
+`[none read online]`.
+
+- **To do:** four breakthroughs and one extension.
+  - *1980, Grossman and Stiglitz* (`systems/information.py`):
+    `grossman_stiglitz_equilibrium`, the price's informativeness and
+    the share of traders who buy the signal. Check: the informed and
+    uninformed expected utilities are equal at the root; as noise
+    vanishes the share of informed traders goes to zero.
+  - *1995, Hasbrouck: information shares*
+    (`systems/price_discovery.py`): `information_shares` (upper and
+    lower bounds over Cholesky orderings) and `gonzalo_granger_weights`,
+    on `time_series.fit_var`. Check: when one market leads, its bounds
+    bracket its true share of the efficient-price variance.
+  - *1997, Madhavan, Richardson and Roomans*
+    (`systems/spreads.py`): `mrr_decomposition`. Check: it recovers the
+    adverse-selection and cost parameters and the order-flow
+    autocorrelation; with neither information nor autocorrelation the
+    implied spread is `roll_spread`'s.
+  - *2013, Guéant, Lehalle and Fernandez-Tapia*
+    (`systems/dealers.py`): `glft_quotes`, exact by a matrix
+    exponential with inventory limits, and the asymptotic closed form.
+    Check: the two agree far from the horizon and the limits; a
+    simulation against `AvellanedaStoikov` shows the bounded inventory.
+  - No history entry: `kyle_sequential_equilibrium`, the N-auction
+    recursion of Kyle's 1985 paper. Check: one auction gives
+    `kyle_equilibrium`; the insider's information is fully in the
+    price at the last auction as N grows.
+- **Done when** the page has 24 entries.
+- **Left out:** Glosten-Harris and Huang-Stoll (MRR carries the
+  lesson), Grossman-Miller, Admati-Pfleiderer, frequent batch
+  auctions, the queue-reactive model, and automated market makers
+  (they belong with decentralized finance in blockchainkit, if
+  anywhere).
 
 ### E. Data
 
@@ -187,21 +747,121 @@ done.
   - market-data fetching;
   - wrappers around QuantLib.
 - **Candidate domains**, not scheduled. CLAUDE.md forbids adding a
-  domain without the author's decision, and each would need 15 or more
-  breakthroughs:
-  - `commodities`: Gibson-Schwartz (1990), Schwartz's one-, two- and
-    three-factor models (1997), Schwartz-Smith (2000), seasonality,
-    storage and spark-spread options;
-  - `inflation`: Jarrow-Yildirim (2003), zero-coupon and year-on-year
-    inflation swaps, inflation caps;
-  - `real_options`: McDonald-Siegel (1986), Dixit-Pindyck (1994),
-    Trigeorgis's expansion and abandonment options, Myers's
-    underinvestment (1977).
+  domain without the author's decision, and each needs 15 or more
+  breakthroughs. The 2026-11-15 audit kept the three candidates and
+  added two. They are listed strongest first. Each would be built last
+  in the order, so it can call every existing domain. Every year and
+  attribution in these drafts is from memory and unchecked.
+  - `commodities` (not scheduled; keep). Hull's ch. 35 is a whole
+    chapter the package cannot touch. Texts: Hull, ch. 35; Geman,
+    *Commodities and Commodity Derivatives*; Clewlow and Strickland,
+    *Energy Derivatives*. It reuses `kalman_filter`,
+    `longstaff_schwartz`, the trees and D18's Kirk formula. Draft:
+    1930 Keynes, normal backwardation; 1939 Kaldor, the convenience
+    yield; 1949 Working, the theory of storage; 1965 Samuelson, futures
+    volatility rising toward expiry; 1985 Brennan-Schwartz, a mine as an
+    option on its commodity; 1990 Gibson-Schwartz, stochastic
+    convenience yield; 1997 Schwartz, one, two and three factors fitted
+    by the Kalman filter; 1998 Miltersen-Schwartz, futures options with
+    stochastic convenience yield and rates; 1999 Clewlow-Strickland, a
+    tree fitted to the futures curve; 2000 Schwartz-Smith, short-term
+    and long-term factors; 2000 Deng, jumps and spikes in electricity;
+    2002 Lucia-Schwartz, seasonality; 2002 Alaton-Djehiche-Stillberger,
+    weather derivatives on degree days; 2003 Carmona-Durrleman, spark
+    and crack spreads; 2004 Jaillet-Ronn-Tompaidis, swing options; 2006
+    Gorton-Rouwenhorst, roll yield and futures returns; 2008
+    Boogert-de Jong, gas storage by least-squares Monte Carlo; 2009
+    Trolle-Schwartz, unspanned stochastic volatility.
+  - `real_options` (not scheduled; keep). Hull's ch. 36 is a whole
+    chapter too. Texts: Hull, ch. 36; Dixit and Pindyck, *Investment
+    under Uncertainty*; Trigeorgis, *Real Options*. Most entries are
+    perpetual-option closed forms (D14's perpetual put comes first) and
+    trees. Draft: 1977 Myers, growth options and underinvestment; 1979
+    Tourinho, reserves as options; 1985 Brennan-Schwartz, opening and
+    closing a mine; 1985 McDonald-Siegel, the option to shut down; 1986
+    McDonald-Siegel, the value of waiting; 1987 Majd-Pindyck, time to
+    build; 1988 Paddock-Siegel-Smith, offshore leases; 1988 Pindyck,
+    irreversible capacity; 1989 Dixit, entry, exit and hysteresis; 1991
+    Trigeorgis, a log-transformed tree for several options; 1992
+    Ingersoll-Ross, waiting under interest-rate uncertainty; 1993
+    Trigeorgis, options that interact; 1994 Dixit-Pindyck, the
+    investment trigger; 1996 Grenadier, strategic exercise; 1999
+    Berk-Green-Naik, growth options and expected returns; 2000
+    Schwartz-Moon, valuing a growth company; 2001 Copeland-Antikarov,
+    the marketed-asset disclaimer.
+  - `systematic_strategies` (not scheduled; new). Trading rules and
+    their backtests have no home: momentum is a factor in
+    `asset_pricing`, cointegration a test in `time_series`, and nothing
+    trades on either. Texts: Pedersen, *Efficiently Inefficient*; Chan,
+    *Algorithmic Trading*. Data: the bundled French factors (momentum
+    and the daily market) and seeded synthetic prices. Draft: 1961
+    Alexander, filter rules; 1966 Fama-Blume, filter rules after costs;
+    1985 De Bondt-Thaler, long-term reversal; 1990 Lo-MacKinlay,
+    contrarian profits and lead-lag; 1992 Brock-Lakonishok-LeBaron,
+    technical rules under the bootstrap; 1993 Jegadeesh-Titman,
+    momentum; 2000 White, the reality check for data snooping; 2005
+    Elliott-van der Hoek-Malcolm, pairs as an Ornstein-Uhlenbeck spread;
+    2006 Gatev-Goetzmann-Rouwenhorst, pairs by distance; 2010
+    Avellaneda-Lee, statistical arbitrage on PCA residuals; 2010
+    Bertram, optimal entry and exit thresholds; 2012
+    Moskowitz-Ooi-Pedersen, time-series momentum; 2013
+    Asness-Moskowitz-Pedersen, value and momentum everywhere; 2014
+    Frazzini-Pedersen, betting against beta; 2014
+    Bailey-Borwein-López de Prado-Zhu, the probability of backtest
+    overfitting; 2015 Leung-Li, mean reversion with a stop-loss; 2016
+    Daniel-Moskowitz, momentum crashes; 2017 Moreira-Muir,
+    volatility-managed portfolios.
+  - `inflation` (not scheduled; keep, but it is the thinnest). Brigo
+    and Mercurio's Part VI is six short chapters (read online), and
+    only about half the draft is models; the rest is instruments and
+    empirical findings. The alternative is two entries in existing
+    domains: linkers and breakevens in `fixed_income`, Jarrow-Yildirim
+    in `interest_rate_models`. Shiller's CPI is bundled. Draft: 1896
+    Fisher, real and nominal rates (in `time_value`); 1981 index-linked
+    gilts, the indexation lag and the real yield; 1997 TIPS, the index
+    ratio and the deflation floor; 1998 breakeven inflation and its
+    risk premium; 1999 Kazziha, forward CPI; 2003 Jarrow-Yildirim, the
+    foreign-currency analogy; 2004 Belgrade-Benhamou-Koehler, a market
+    model; 2005 Mercurio, zero-coupon and year-on-year swaps; 2005 the
+    year-on-year convexity adjustment; 2005 inflation caplets and
+    floorlets; 2006 Mercurio-Moreni, stochastic volatility; 2007
+    seasonality in the CPI curve; 2008 limited price indexation; 2010
+    Gürkaynak-Sack-Wright, the TIPS curve; 2014
+    Fleckenstein-Longstaff-Lustig, the TIPS-Treasury puzzle; 2018
+    D'Amico-Kim-Wei, the TIPS liquidity premium.
+  - `insurance` (not scheduled; new, and the weakest fit: it is
+    actuarial science more than quantitative finance). It is listed
+    because McNeil, Frey and Embrechts's Sec. 13.2 and Kellison lead
+    to it, and de Witt's annuity and Panjer's recursion are already
+    in the package. Texts: Bowers et al., *Actuarial Mathematics*;
+    Kellison. Draft: 1693 Halley, the life table; 1725 de Moivre,
+    annuities on lives; 1825 Gompertz, the law of mortality; 1860
+    Makeham, the age-independent term; 1875 Thiele, the reserve's
+    differential equation; 1903 Lundberg, the ruin probability; 1930
+    Cramér, the adjustment coefficient; 1932 Esscher, the transform;
+    1967 Bühlmann, credibility; 1972 Bornhuetter-Ferguson, loss
+    reserving; 1976 Brennan-Schwartz, equity-linked guarantees; 1981
+    Panjer, the recursion (in `credit`); 1992 Lee-Carter, mortality
+    forecasting; 1993 Mack, the chain ladder's standard error; 2000
+    Wang, the distortion transform; 2006 Cairns-Blake-Dowd, two-factor
+    mortality; 2006 Milevsky-Salisbury, guaranteed withdrawal
+    benefits.
 
 ## Done
 
 ### Since 0.2.0
 
+- B8 (2026-11-02): Hypothesis property tests (`tests/test_properties.py`
+  in `options`, `monte_carlo`, `pde_methods` and `stochastic_volatility`)
+  check Merton's no-arbitrage invariants on every European pricer: put-call
+  parity for the closed forms, the four trees, the theta schemes, the heat
+  and log-explicit grids, Heston ADI, COS, Carr-Madan, Lewis, the Heston,
+  Merton and Hull-White series and Monte Carlo on common random numbers;
+  a call rising in `S` and `T` and falling convexly in `K`; and American
+  at least European for the trees, the PDE solvers and both
+  approximations. Grid pricers are held to their derived time- and
+  space-step error. The tests found three edge-case bugs in the American
+  approximations, now fixed.
 - B7 (2026-11-02): every domain has a `tests/test_reference_values.py`
   with at least five published values, each held to half a unit in its
   last printed digit (or a stated grid or Monte Carlo error). The 13 new
