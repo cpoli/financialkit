@@ -57,7 +57,7 @@ dependencies = [
 # Numba JIT-compiles the integrators/monte_carlo/pde_methods/options-tree kernels;
 # without it they run as plain Python (same results, slower). See financialkit/_jit.py.
 fast = ["numba>=0.58"]
-test = ["pytest>=7.0", "pytest-cov", "hypothesis>=6.90", "pillow>=9.0"]
+test = ["pytest>=7.0", "pytest-cov", "pytest-xdist>=3.2", "hypothesis>=6.90", "pillow>=9.0"]
 docs = [
     "sphinx>=7.0",
     "pydata-sphinx-theme>=0.15",

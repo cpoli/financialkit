@@ -22,8 +22,8 @@ pre-commit install
 ```bash
 ruff check .                 # lint
 ruff format .                # format
-MPLBACKEND=Agg pytest -q     # unit tests
-MPLBACKEND=Agg pytest --doctest-modules financialkit --ignore-glob="*/tests/*"   # docstring examples
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal  # unit tests
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules financialkit --ignore-glob="*/tests/*"  # docstring examples
 ```
 
 All three run in CI (`.github/workflows/ci.yml`) on every PR, across

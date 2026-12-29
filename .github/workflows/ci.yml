@@ -35,7 +35,11 @@ jobs:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
     # Set here rather than as a `VAR=value cmd` prefix, which Windows'
     # PowerShell does not understand.
+    # One BLAS thread per pytest-xdist worker, or the workers compete for the cores.
     env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v7
@@ -45,7 +49,8 @@ jobs:
           allow-prereleases: true
           cache: pip
       - run: pip install -e ".[fast,test]"
-      - run: pytest -q --cov=financialkit --cov-report=xml
+      # Coverage is measured once, on 3.14, where tracing is cheapest.
+      - run: pytest -q -n auto --dist worksteal ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' && '--cov=financialkit --cov-report=xml' || '' }}
       - name: Upload coverage to Codecov
         if: always() && (matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14')
         uses: codecov/codecov-action@v7
@@ -53,7 +58,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           fail_ci_if_error: false
-      - run: pytest --doctest-modules financialkit --ignore-glob="*/tests/*" -q
+      - run: pytest -n auto --dist worksteal --doctest-modules financialkit --ignore-glob="*/tests/*" -q
 
   test-min-deps:
     # The other jobs install the latest releases; this one holds every
@@ -64,7 +69,11 @@ jobs:
     # warnings-as-errors suite would reject.
     name: Test minimum dependencies (py3.10)
     runs-on: ubuntu-latest
+    # One BLAS thread per pytest-xdist worker, or the workers compete for the cores.
     env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v7
@@ -77,8 +86,8 @@ jobs:
           "numpy==1.24.*" "scipy==1.11.*" "matplotlib==3.6.*" "numba==0.58.*"
           "pyparsing==3.0.*"
       - run: pip list
-      - run: pytest -q
-      - run: pytest --doctest-modules financialkit --ignore-glob="*/tests/*" -q
+      - run: pytest -q -n auto --dist worksteal
+      - run: pytest -n auto --dist worksteal --doctest-modules financialkit --ignore-glob="*/tests/*" -q
 
   test-no-numba:
     # numba is optional (the `fast` extra); without it every @njit kernel
@@ -86,6 +95,12 @@ jobs:
     # JupyterLite/Pyodide users get.
     name: Test without numba (py3.12)
     runs-on: ubuntu-latest
+    # One BLAS thread per pytest-xdist worker, or the workers compete for the cores.
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      COVERAGE_CORE: sysmon # much cheaper tracing than the default on 3.12
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -99,7 +114,7 @@ jobs:
       # covered here, where they run as plain Python. Codecov merges this
       # report with the numba job's. That also makes this the job that
       # enforces 100% line coverage; the report lists any line that slips.
-      - run: MPLBACKEND=Agg pytest -q --cov=financialkit --cov-report=xml --cov-report=term-missing:skip-covered --cov-fail-under=100
+      - run: MPLBACKEND=Agg pytest -q -n auto --dist worksteal --cov=financialkit --cov-report=xml --cov-report=term-missing:skip-covered --cov-fail-under=100
       - name: Upload coverage to Codecov
         if: always()
         uses: codecov/codecov-action@v7
@@ -108,7 +123,7 @@ jobs:
           files: ./coverage.xml
           flags: no-numba
           fail_ci_if_error: false
-      - run: MPLBACKEND=Agg pytest --doctest-modules financialkit --ignore-glob="*/tests/*" -q
+      - run: MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules financialkit --ignore-glob="*/tests/*" -q
 
   package:
     name: Build and check distributions

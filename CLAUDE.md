@@ -21,15 +21,15 @@ ruff check .
 ruff format .
 
 # unit tests -- everything, or a single subpackage / file / test
-MPLBACKEND=Agg pytest -q
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal
 pytest financialkit/integrators/tests
 pytest financialkit/integrators/tests/test_sde.py::test_gbm_paths_log_moments -q
 
 # the same without the JIT (approximates CI's no-numba job)
-NUMBA_DISABLE_JIT=1 MPLBACKEND=Agg pytest -q
+NUMBA_DISABLE_JIT=1 MPLBACKEND=Agg pytest -q -n auto --dist worksteal
 
 # docstring examples (every subpackage's doctests)
-MPLBACKEND=Agg pytest --doctest-modules financialkit --ignore-glob="*/tests/*"
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules financialkit --ignore-glob="*/tests/*"
 
 # type check (blocking in CI)
 mypy financialkit

@@ -190,11 +190,11 @@ The public API follows the [stability and deprecation policy](CONTRIBUTING.md#ap
 Tests live alongside each subpackage, at `financialkit/<name>/tests/`.
 
 ```bash
-pytest                                              # everything
+pytest -n auto --dist worksteal                     # everything
 pytest financialkit/options/tests                   # a single subpackage
 
 # docstring examples, across every subpackage:
-MPLBACKEND=Agg pytest --doctest-modules financialkit --ignore-glob="*/tests/*"
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules financialkit --ignore-glob="*/tests/*"
 ```
 
 Monte Carlo tests are seeded and assert agreement within a few standard
@@ -207,8 +207,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 ### Coverage
 
 ```bash
-MPLBACKEND=Agg pytest -q --cov=financialkit --cov-report=
-NUMBA_DISABLE_JIT=1 MPLBACKEND=Agg pytest -q --cov=financialkit --cov-append --cov-report=term
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal --cov=financialkit --cov-report=
+NUMBA_DISABLE_JIT=1 MPLBACKEND=Agg pytest -q -n auto --dist worksteal --cov=financialkit --cov-append --cov-report=term
 ```
 
 Coverage cannot trace `@njit`-compiled code, so the kernel bodies are only
