@@ -27,8 +27,10 @@ MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules financialkit --
 ```
 
 All three run in CI (`.github/workflows/ci.yml`) on every PR, across
-Python 3.10-3.15 on Linux and macOS. `mypy` also runs in CI and must
-pass — see "Type checking" below.
+Python 3.10-3.15. On Linux, a PR runs only the tests that its changes
+affect (`docs/affected_tests.py`); every test runs nightly and before a
+release, on macOS too. `mypy` also runs in CI and must pass — see "Type
+checking" below.
 
 If you touch anything under `docs/` or add/modify an example in
 `examples/`, also build the docs locally before opening a PR (this

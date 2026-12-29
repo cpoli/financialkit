@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Building the documentation runs only the new gallery examples and those that ran code
   changed since; the other plots are reused.
+- CI runs only the tests affected by a push or pull request (`docs/affected_tests.py`),
+  on Linux; Windows runs every test. Every test, with coverage and on macOS too, runs
+  nightly and before a release, which is not published if one fails.
 
 ### Fixed
 

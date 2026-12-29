@@ -22,6 +22,9 @@ ruff format .
 
 # unit tests -- everything, or a single subpackage / file / test
 MPLBACKEND=Agg pytest -q -n auto --dist worksteal
+# only the tests affected by your changes since the record was written (what CI runs on a
+# push; add the same two options to the doctest command, with another record)
+MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal
 pytest financialkit/integrators/tests
 pytest financialkit/integrators/tests/test_sde.py::test_gbm_paths_log_moments -q
 
@@ -43,12 +46,12 @@ cd docs && make html
 
 CI (`.github/workflows/ci.yml`) runs:
 
-- lint, unit tests, doctests and mypy on Python 3.10-3.15, on Linux, macOS and Windows;
+- lint, unit tests, doctests and mypy on Python 3.10-3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`) on Linux and every test on Windows; the full suite, with coverage and on macOS too, runs nightly and before a release;
 - a minimum-dependencies job on Python 3.10 with numpy, scipy, matplotlib and numba pinned to the floors in `pyproject.toml`;
 - a no-numba test job, which also uploads coverage because coverage cannot trace `@njit`-compiled bodies;
 - a distribution build and `twine check`.
 
-`.github/workflows/docs.yml` builds the Sphinx site without numba, re-running the gallery examples affected since the last passing main build (`docs/gallery_cache.py`), and `docs/check_gallery_times.py` then fails any example over 5 s. `linkcheck.yml` checks external links weekly. `release.yml` publishes to PyPI when a GitHub release is published. `pytest-xdist` is not a test dependency, so run plain `pytest -q`.
+`.github/workflows/docs.yml` builds the Sphinx site without numba, re-running the gallery examples affected since the last passing main build (`docs/gallery_cache.py`), and `docs/check_gallery_times.py` then fails any example over 5 s. `linkcheck.yml` checks external links weekly. `release.yml` publishes to PyPI when a GitHub release is published.
 
 Scope stops at a local, green build. Do not create the GitHub repo, push, tag, release, upload to PyPI or mint a DOI; those steps belong to the author.
 

@@ -200,9 +200,11 @@ MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules financialkit --
 Monte Carlo tests are seeded and assert agreement within a few standard
 errors; deterministic tests check closed forms, parity relations and
 published values from Hull, Haug and the original papers. Both commands,
-plus `ruff check`/`ruff format --check` and `mypy`, run in CI on every PR
-(`.github/workflows/ci.yml`) across Python 3.10-3.15 on Linux and macOS.
-See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
+plus `ruff check`/`ruff format --check` and `mypy`, run in CI on every
+PR (`.github/workflows/ci.yml`) across Python 3.10-3.15. On Linux, a PR
+runs only the tests that its changes affect (`docs/affected_tests.py`);
+every test runs nightly and before a release, on macOS too. See
+[CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
 ### Coverage
 
