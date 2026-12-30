@@ -31,8 +31,8 @@ assert np.isclose(year_fraction("2003-11-01", "2004-05-01", DayCount.ACT_ACT_ISD
 # -------------------------------------
 # The same calendar period earns different interest under each convention.
 
-starts = np.arange(np.datetime64("2023-01-01"), np.datetime64("2025-01-01"), 7)
-ends = (starts.astype("datetime64[M]") + 6).astype("datetime64[D]") + (starts - starts.astype("datetime64[M]").astype("datetime64[D]"))
+starts = np.arange(np.datetime64("2023-01-01"), np.datetime64("2025-01-01"), np.timedelta64(7, "D"))
+ends = (starts.astype("datetime64[M]") + np.timedelta64(6, "M")).astype("datetime64[D]") + (starts - starts.astype("datetime64[M]").astype("datetime64[D]"))
 fig, ax = plt.subplots(figsize=(8, 4.5))
 fractions = np.array([year_fraction(starts, ends, dc) for dc in DayCount])
 for dc, f in zip(DayCount, fractions, strict=True):
