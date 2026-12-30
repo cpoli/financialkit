@@ -99,6 +99,14 @@ def test_generator_semigroup_and_jlt():
     assert len(RATINGS) == 8
 
 
+def test_two_state_generator_at_a_long_horizon():
+    """Default is certain in the end; nan with SciPy 1.11 before the 2x2 case was avoided."""
+    G, default = [[-0.1, 0.1], [0.0, 0.0]], [[0.0, 1.0], [0.0, 1.0]]
+    np.testing.assert_allclose(transition_from_generator(G, 1e5), default, atol=1e-12)
+    np.testing.assert_allclose(transition_from_generator(G, [1e5, 2e5]), [default, default], atol=1e-12)
+    assert jlt_risky_zero(1e5, 0.0, G, 0, 0.4) == pytest.approx(0.4)
+
+
 def test_migration_inputs_are_validated():
     with pytest.raises(ValueError, match="same shape"):
         creditmetrics_bond([0.5, 0.5], [100.0, 90.0, 0.0])

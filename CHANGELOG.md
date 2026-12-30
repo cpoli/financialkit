@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `transition_from_generator` and `jlt_risky_zero` returned `nan` for a
+  two-state generator at very long horizons with SciPy 1.11.
 - `barone_adesi_whaley` returned `nan` for a call with `r = 0` and
   `q > 0` (now the `r -> 0` limit) and raised for a put with a vanishing
   positive rate (now the European price); `bjerksund_stensland` divided

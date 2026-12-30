@@ -247,9 +247,14 @@ def transition_from_generator(Q: ArrayLike, t: ArrayLike = 1.0) -> np.ndarray:
     """
     Q = np.asarray(Q, dtype=np.float64)
     ts = np.asarray(t, dtype=np.float64)
+    k = len(Q)
+    if k == 2:
+        # SciPy 1.11 overflows to nan on 2x2 matrices at long horizons; an
+        # empty, unreachable third state avoids it.
+        Q = np.pad(Q, (0, 1))
     if ts.ndim == 0:
-        return linalg.expm(Q * float(ts))
-    return np.stack([linalg.expm(Q * float(s)) for s in ts])
+        return linalg.expm(Q * float(ts))[:k, :k]
+    return np.stack([linalg.expm(Q * float(s))[:k, :k] for s in ts])
 
 
 def is_valid_generator(Q: ArrayLike, atol: float = 1e-12) -> bool:
@@ -341,6 +346,6 @@ def jlt_risky_zero(T: ArrayLike, r: CurveLike, Q: ArrayLike, rating: int, recove
     if premia is not None:
         Q = np.asarray(premia, dtype=np.float64)[:, None] * Q
     Ts = np.atleast_1d(np.asarray(T, dtype=np.float64))
-    pd = np.array([linalg.expm(Q * t)[rating, -1] for t in Ts])
+    pd = np.array([transition_from_generator(Q, t)[rating, -1] for t in Ts])
     out = discount_factors(r, Ts) * (recovery + (1.0 - recovery) * (1.0 - pd))
     return float(out[0]) if np.ndim(T) == 0 else out
