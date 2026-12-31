@@ -32,7 +32,7 @@ can be any callable.
 
 :func:`njit` is still re-exported here, for backward compatibility and
 for user code that compiles its own loops: it is :func:`numba.njit` when
-Numba is installed (``pip install financialkit[fast]``) and a no-op
+Numba is installed (``pip install "financialkit[fast]"``) and a no-op
 decorator otherwise, with :data:`HAS_NUMBA` reporting which. Callbacks
 decorated with it keep working.
 """

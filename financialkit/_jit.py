@@ -1,6 +1,6 @@
 """Optional Numba acceleration.
 
-Numba is an optional dependency (``pip install financialkit[fast]``).
+Numba is an optional dependency (``pip install "financialkit[fast]"``).
 When it is installed, :func:`njit` is :func:`numba.njit`. When it is not
 (including in Pyodide/JupyterLite, where Numba cannot run), :func:`njit`
 is a no-op decorator: every kernel runs as plain Python/NumPy with
