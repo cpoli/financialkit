@@ -576,7 +576,7 @@ axis into four branches.</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axes</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">normalised call price</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axes</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../../_images/sphx_glr_plot_05_jaeckel_lets_be_rational_001.png" srcset="../../../../_images/sphx_glr_plot_05_jaeckel_lets_be_rational_001.png" alt="plot 05 jaeckel lets be rational" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x1275b7260&gt;
+<img src="../../../../_images/sphx_glr_plot_05_jaeckel_lets_be_rational_001.png" srcset="../../../../_images/sphx_glr_plot_05_jaeckel_lets_be_rational_001.png" alt="plot 05 jaeckel lets be rational" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x7f26f4a7f2c0&gt;
 </pre></div>
 </div>
 </section>
@@ -595,8 +595,8 @@ eight digits, and two land on the last bit.</p>
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.median.html#numpy.median" title="numpy.median"><span class="n">np</span><span class="o">.</span><span class="n">median</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rel</span></a><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#numpy.finfo" title="numpy.finfo"><span class="n">np</span><span class="o">.</span><span class="n">finfo</span></a><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span> <span class="ow">and</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rel</span></a><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>0 iterations: median relative error 2.0e-04, max 9.1e-02
-1 iterations: median relative error 2.5e-16, max 8.7e-07
-2 iterations: median relative error 0.0e+00, max 3.3e-15
+1 iterations: median relative error 2.3e-16, max 8.7e-07
+2 iterations: median relative error 0.0e+00, max 3.7e-15
 </pre></div>
 </div>
 </section>
@@ -643,11 +643,11 @@ of its own. It is just as accurate on a price of order 1e-75.</p>
 </span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Newton 17.3 ms, Jäckel 57.8 ms, max difference 9.9e-11
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Newton 5.7 ms, Jäckel 12.1 ms, max difference 9.0e-11
 a price of 8.56e-76 has implied volatility 0.020000000000004
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.609 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.246 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-options-implied-vol-plot-05-jaeckel-lets-be-rational-py">
 <div class="lite-badge docutils container">
 <a class="reference external image-reference" href="../../../../lite/lab/index.html?path=api/gallery/options/implied_vol/plot_05_jaeckel_lets_be_rational.ipynb"><img alt="Launch JupyterLite" src="../../../../_images/jupyterlite_badge_logo44.svg" style="width: 150px;" />

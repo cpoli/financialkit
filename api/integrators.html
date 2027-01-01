@@ -864,12 +864,17 @@ are dropped.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="financialkit.integrators.njit">
-<span class="sig-prename descclassname"><span class="pre">financialkit.integrators.</span></span><span class="sig-name descname"><span class="pre">njit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kws</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/numba/core/decorators.html#njit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#financialkit.integrators.njit" title="Link to this definition">#</a></dt>
-<dd><p>Legacy decorator that is equivalent to the preferred API: jit().</p>
-<p>See documentation for jit function/decorator for full description.</p>
+<span class="sig-prename descclassname"><span class="pre">financialkit.integrators.</span></span><span class="sig-name descname"><span class="pre">njit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#financialkit.integrators.njit" title="Link to this definition">#</a></dt>
+<dd><p>Stand-in for <code class="xref py py-func docutils literal notranslate"><span class="pre">numba.njit()</span></code> that returns the function unchanged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type">_JITWrapper | Dispatcher[_FunctionT]</span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>args</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>)</p></li>
+<li><p><strong>kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>)</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
