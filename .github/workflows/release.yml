@@ -111,6 +111,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    # Shared with docs.yml, so that two deploys never run at once.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

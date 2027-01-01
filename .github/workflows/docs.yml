@@ -16,6 +16,13 @@ jobs:
     # get, so the per-example time budget below holds for everyone.
     name: Build Sphinx docs (no numba)
     runs-on: ubuntu-latest
+    # Pushes to main also deploy to gh-pages, so the hosted docs follow
+    # main between releases. The group is shared with release.yml.
+    permissions:
+      contents: write
+    concurrency:
+      group: ${{ github.event_name == 'push' && 'gh-pages' || format('docs-{0}', github.ref) }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
       # Start from the last passing main build. Each saved example carries
@@ -59,3 +66,11 @@ jobs:
             docs/build/doctrees
             docs/build/plot_directive
           key: docs-${{ github.sha }}-${{ github.run_id }}
+      - if: github.event_name == 'push'
+        run: touch docs/build/html/.nojekyll
+      - if: github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: docs/build/html
+          commit_message: "Deploy docs for ${{ github.sha }}"
