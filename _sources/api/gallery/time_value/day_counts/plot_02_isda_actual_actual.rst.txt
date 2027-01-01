@@ -88,8 +88,8 @@ The same calendar period earns different interest under each convention.
 .. code-block:: Python
 
 
-    starts = np.arange(np.datetime64("2023-01-01"), np.datetime64("2025-01-01"), 7)
-    ends = (starts.astype("datetime64[M]") + 6).astype("datetime64[D]") + (starts - starts.astype("datetime64[M]").astype("datetime64[D]"))
+    starts = np.arange(np.datetime64("2023-01-01"), np.datetime64("2025-01-01"), np.timedelta64(7, "D"))
+    ends = (starts.astype("datetime64[M]") + np.timedelta64(6, "M")).astype("datetime64[D]") + (starts - starts.astype("datetime64[M]").astype("datetime64[D]"))
     fig, ax = plt.subplots(figsize=(8, 4.5))
     fractions = np.array([year_fraction(starts, ends, dc) for dc in DayCount])
     for dc, f in zip(DayCount, fractions, strict=True):
@@ -112,22 +112,13 @@ The same calendar period earns different interest under each convention.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    /private/tmp/claude-501/s/975042113111/scratchpad/fk/examples/time_value/day_counts/plot_02_isda_actual_actual.py:34: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-      starts = np.arange(np.datetime64("2023-01-01"), np.datetime64("2025-01-01"), 7)
-    /private/tmp/claude-501/s/975042113111/scratchpad/fk/examples/time_value/day_counts/plot_02_isda_actual_actual.py:35: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
-      ends = (starts.astype("datetime64[M]") + 6).astype("datetime64[D]") + (starts - starts.astype("datetime64[M]").astype("datetime64[D]"))
-
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.046 seconds)
+   **Total running time of the script:** (0 minutes 0.287 seconds)
 
 
 .. _sphx_glr_download_api_gallery_time_value_day_counts_plot_02_isda_actual_actual.py:

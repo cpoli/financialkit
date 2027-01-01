@@ -530,7 +530,7 @@ Bergomi prices agree, and plots paths for three Hurst exponents.</p>
 </span></pre></div></div>
 <img src="../../../../_images/sphx_glr_plot_02_hybrid_scheme_001.png" srcset="../../../../_images/sphx_glr_plot_02_hybrid_scheme_001.png" alt="H = 0.07, 50 steps" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Var at T: exact 1, hybrid 0.9994, Riemann 0.4690
 
-&lt;matplotlib.legend.Legend object at 0x10cbaaff0&gt;
+&lt;matplotlib.legend.Legend object at 0x118797b00&gt;
 </pre></div>
 </div>
 <p>Prices of an at-the-money call under rough Bergomi, on independent
@@ -549,9 +549,9 @@ steps that short maturities and path-dependent payoffs need.</p>
 </span><a class="sphx-glr-backref-module-financialkit-monte_carlo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../monte_carlo.html#financialkit.monte_carlo.MonteCarloResult" title="financialkit.monte_carlo.MonteCarloResult"><span class="n">c</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-financialkit-monte_carlo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../monte_carlo.html#financialkit.monte_carlo.MonteCarloResult" title="financialkit.monte_carlo.MonteCarloResult"><span class="n">h</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">results</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">cholesky</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">results</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hybrid</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
 </span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">c</span><span class="o">.</span><span class="n">estimate</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">h</span><span class="o">.</span><span class="n">estimate</span></a><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">hypot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">c</span><span class="o">.</span><span class="n">std_error</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">h</span><span class="o">.</span><span class="n">std_error</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>cholesky: 0.05640 +/- 0.00042  (0.06 s)
-hybrid  : 0.05696 +/- 0.00043  (0.16 s)
-riemann : 0.03848 +/- 0.00026  (0.11 s)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>cholesky: 0.05640 +/- 0.00042  (0.13 s)
+hybrid  : 0.05696 +/- 0.00043  (0.29 s)
+riemann : 0.03848 +/- 0.00026  (0.23 s)
 </pre></div>
 </div>
 <p>The same Brownian increments (the hybrid scheme with one seed) drive
@@ -568,7 +568,7 @@ rough, rapidly varying paths that the model needs.</p>
 </span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.391 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.841 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-stochastic-volatility-rough-plot-02-hybrid-scheme-py">
 <div class="lite-badge docutils container">
 <a class="reference external image-reference" href="../../../../lite/lab/index.html?path=api/gallery/stochastic_volatility/rough/plot_02_hybrid_scheme.ipynb"><img alt="Launch JupyterLite" src="../../../../_images/jupyterlite_badge_logo67.svg" style="width: 150px;" />
