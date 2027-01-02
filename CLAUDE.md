@@ -46,7 +46,7 @@ cd docs && make html
 
 CI (`.github/workflows/ci.yml`) runs:
 
-- lint, unit tests, doctests and mypy on Python 3.10-3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`) on Linux and every test on Windows; the full suite, with coverage and on macOS too, runs nightly and before a release;
+- lint, unit tests, doctests and mypy on Python 3.10 and 3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`) on Linux and every test on Windows; the full suite, with coverage and on macOS too, runs nightly and before a release;
 - a minimum-dependencies job on Python 3.10 with numpy, scipy, matplotlib and numba pinned to the floors in `pyproject.toml`;
 - a no-numba test job, which also uploads coverage because coverage cannot trace `@njit`-compiled bodies;
 - a distribution build and `twine check`.
