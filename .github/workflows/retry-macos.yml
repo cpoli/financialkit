@@ -1,0 +1,35 @@
+name: Retry macOS
+
+# GitHub cancels a macOS job that waits 15 minutes without getting a Mac, and
+# the full CI run then fails although no test did. This starts such jobs again,
+# up to three times. A run where only tests failed is left alone.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    name: Retry jobs that got no Mac
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event.workflow_run.event) &&
+      github.event.workflow_run.run_attempt <= 3
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+    steps:
+      # A job that never got a machine is cancelled and has no steps.
+      - run: |
+          jobs=$(gh api --paginate "$RUN/jobs?filter=latest" --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .name')
+          if [ -z "$jobs" ]; then
+            echo "Every job got a machine: nothing to retry."
+            exit 0
+          fi
+          echo "Retrying, no machine was available for:"
+          echo "$jobs"
+          gh api -X POST "$RUN/rerun-failed-jobs"
